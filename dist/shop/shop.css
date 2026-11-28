@@ -318,3 +318,5 @@ html body :is(main h2,.modal h2,main h2 *):not(#x){font-weight:800!important}
 /* Header breathing room. */
 html body .site-header:not(#x){padding-top:calc(1.9vw + 12px);padding-bottom:calc(1.9vw + 12px)}
 @media(max-width:799px){html body .site-header:not(#x){padding-top:calc(min(6.5vw,32px) + 5px);padding-bottom:calc(min(6.5vw,32px) + 5px)}}
+/* Shop intro paragraph, a few points smaller. */
+html body main .shop-intro .section-head p:not(#x):not(#y){font-size:clamp(17px,calc(.5vw + 13px),20px)!important;line-height:1.4!important}
