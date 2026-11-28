@@ -54,3 +54,8 @@ html body .site-marquee .site-marquee-group span:not(#x){font-family:area-normal
 /* Header breathing room. */
 @media(min-width:768px){html body .header .header-announcement-bar-wrapper:not(#x){padding-top:calc(1.9vw + 12px)!important;padding-bottom:calc(1.9vw + 12px)!important}}
 @media(max-width:767px){html body .header .header-announcement-bar-wrapper:not(#x){padding-top:calc(6.5vw + 5px)!important;padding-bottom:calc(6.5vw + 5px)!important}}
+/* Blog titles: Work page cards, post titles (class post-title, add it to each new post) and previous/next links. */
+html body h3.portfolio-title:not(#x):not(#y),html body h3.portfolio-title:not(#x):not(#y) *{font-size:clamp(19px,calc(.9vw + 12px),24px)!important;line-height:1.22!important}
+html body :is(h2,h3).post-title:not(#x):not(#y){font-size:clamp(28px,calc(2.2vw + 13px),42px)!important;line-height:1.14!important}
+html body :is(h2,h3).post-title:not(#x):not(#y) *{font-size:inherit!important;line-height:inherit!important}
+html body h2.item-pagination-title:not(#x):not(#y),html body h2.item-pagination-title:not(#x):not(#y) *{font-size:clamp(20px,calc(1.2vw + 14px),30px)!important;line-height:1.2!important}
