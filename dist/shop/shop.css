@@ -300,10 +300,10 @@ html body main :is(h1,h2):not(#x) *{font-size:inherit!important;line-height:inhe
 html body :is(.site-nav a,.mobile-menu a,.filter,.button,.textlink,.card button,.eyebrow):not(#x){text-transform:uppercase!important;letter-spacing:.07em!important;font-weight:700!important}
 html body .site-nav a:not(#x){font-size:calc(.78rem + 1px)!important}
 html body :is(.filter,.button,.textlink,.card button):not(#x){font-size:.78rem!important}
-/* Shop headline, on one line in Area. The shop signature font and accent are not decided. */
-html body main .shop-intro h2:not(#x),html body main .shop-intro h2:not(#x) *{font-family:area-normal,"Helvetica Neue",Arial,sans-serif!important;font-weight:800!important;text-transform:none!important;letter-spacing:-.035em!important}
-html body main .shop-intro h2:not(#x){font-size:min(4.5vw,64px)!important;line-height:1.1!important;white-space:nowrap}
-@media(max-width:899px){html body main .shop-intro h2:not(#x){font-size:min(8vw,58px)!important}}
+/* Shop headline, on one line in Avant Garde capitals like the logo (trial). The shop signature font and accent are not decided. */
+html body main .shop-intro h2:not(#x),html body main .shop-intro h2:not(#x) *{font-family:itc-avant-garde-gothic-pro,"Century Gothic",sans-serif!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:0!important}
+html body main .shop-intro h2:not(#x){font-size:min(3.8vw,54px)!important;line-height:1.15!important;white-space:nowrap}
+@media(max-width:899px){html body main .shop-intro h2:not(#x){font-size:min(6.4vw,50px)!important}}
 @media(min-width:900px){html body[data-variation] main .shop-intro .section-head:not(#x){display:grid;grid-template-columns:max-content minmax(0,480px);justify-content:start;align-items:last baseline;column-gap:56px}html body[data-variation] main .shop-intro .section-head p:not(#x){margin:0}}
 @media(max-width:899px){html body[data-variation] main .shop-intro .section-head:not(#x){display:block}html body[data-variation] main .shop-intro .section-head p:not(#x){margin-top:24px}}
 /* Footer: smaller text; all-capitals lines in Avant Garde. */
