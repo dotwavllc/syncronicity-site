@@ -1,5 +1,6 @@
 // Questions and branching copied from the live Typeform contact form on 2026-11-28.
-const FORM = {
+// One change: the résumé question also accepts a PDF upload.
+export default {
  "welcome": {
   "title": "From arena tours to one-offs, rig rentals to road packages, and everything in between, let us know how we can elevate your project.",
   "button": "Start"
@@ -313,7 +314,7 @@ const FORM = {
   {
    "ref": "baf4b2e8-c8cb-40aa-9d32-c410ddb00099",
    "type": "long_text",
-   "title": "What gear needs do you have?\u2028Let us know if there's anything you want to use in particular or if there's anything you'd like us to source.",
+   "title": "What gear needs do you have? Let us know if there's anything you want to use in particular or if there's anything you'd like us to source.",
    "description": "Feel free to review our *[gear list](https://brickhousehollywood.carrd.co/)*."
   },
   {
@@ -382,8 +383,10 @@ const FORM = {
   {
    "ref": "150d3ea6-0bc5-4044-9c64-a014a8599b13",
    "type": "website",
-   "title": "Please put a link to your latest resumé",
-   "required": true
+   "title": "Please share your latest résumé",
+   "required": true,
+   "description": "Attach a PDF (10 MB or less) or paste a link.",
+   "upload": true
   },
   {
    "ref": "2fb97af4-3779-4cc1-b244-7b90b96d40c6",
