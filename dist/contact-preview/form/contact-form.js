@@ -5,10 +5,9 @@
 //   turnstile-sitekey="…"              shows the spam check before sending
 //   theme="light"                      for use on a white section
 import form from './definition.js';
-import { OTHER, MAX_FILE_BYTES, questionsOf, nextRef, pathAnswers, problem, checkSubmission } from './rules.js';
+import { OTHER, MAX_FILE_BYTES, PRIVACY, OPT_IN, questionsOf, nextRef, pathAnswers, problem, checkSubmission } from './rules.js';
 
 const STORE = 'syncro-contact-draft';
-const PRIVACY = 'We use these details to reply to your inquiry. Sending this form does not sign you up for marketing.';
 const AUTOCOMPLETE = { 'First name': 'given-name', 'Last name': 'family-name', 'Phone number': 'tel', Email: 'email', Company: 'organization' };
 const MARK = '<svg viewBox="0 0 92 80" aria-hidden="true"><path d="M0 0 46 27 0 54zM46 26l46 27-46 27z" fill="currentColor"/></svg>';
 
@@ -73,7 +72,10 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .center svg{width:92px;height:80px;margin:0 auto 32px;display:block}
 .lead{font-size:clamp(19px,calc(.5vw + 16px),22px);line-height:1.5;max-width:560px;margin:0 auto 36px;text-wrap:balance}
 .center .actions{justify-content:center}
-.privacy{margin-top:20px}
+.optin{display:flex;gap:14px;align-items:flex-start;margin-top:28px;cursor:pointer;font-size:16px;line-height:1.4}
+.optin input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--accent);cursor:pointer}
+.optin input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.privacy{margin-top:16px}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .check{margin-top:24px}
 dl{margin:0}
@@ -136,12 +138,13 @@ class SyncroContactForm extends HTMLElement {
     this.other = {};
     this.path = [];
     this.file = null;
+    this.marketing = false;
     this.trap = '';
     this.id = newId();
   }
 
   save() {
-    try { sessionStorage.setItem(STORE, JSON.stringify({ answers: this.answers, other: this.other, path: this.path, id: this.id })); } catch {}
+    try { sessionStorage.setItem(STORE, JSON.stringify({ answers: this.answers, other: this.other, path: this.path, id: this.id, marketing: this.marketing })); } catch {}
   }
 
   restore() {
@@ -307,6 +310,7 @@ class SyncroContactForm extends HTMLElement {
     const last = !this.nextOf(ref);
     if (last) {
       step.append(el('input', { type: 'text', class: 'trap', tabindex: -1, autocomplete: 'off', 'aria-hidden': 'true', name: 'referral_code', oninput: e => { this.trap = e.target.value; } }),
+        this.optIn(),
         el('p', { class: 'note privacy' }, PRIVACY));
       this.challenge = this.getAttribute('turnstile-sitekey') ? el('div', { class: 'check' }) : null;
       if (this.challenge) step.append(this.challenge);
@@ -319,6 +323,13 @@ class SyncroContactForm extends HTMLElement {
     this.setProgress(last ? 92 : Math.min(85, Math.round(100 * (1 - Math.pow(0.78, this.path.length)))));
     this.swap(step, focus);
     if (last && this.challenge) this.mountChallenge(this.challenge);
+  }
+
+  // Optional and never ticked in advance.
+  optIn() {
+    const box = el('input', { type: 'checkbox', onchange: e => { this.marketing = e.target.checked; this.save(); } });
+    box.checked = this.marketing === true;
+    return el('label', { class: 'optin' }, box, el('span', {}, OPT_IN.text));
   }
 
   mountChallenge(box) {
@@ -336,13 +347,13 @@ class SyncroContactForm extends HTMLElement {
   }
 
   async send(step) {
-    const payload = { id: this.id, path: this.path, answers: pathAnswers(form, this.path, this.answers), other: this.other, page: location.pathname };
+    const payload = { id: this.id, path: this.path, answers: pathAnswers(form, this.path, this.answers), other: this.other, page: location.pathname, marketing: this.marketing === true, optInVersion: OPT_IN.version };
     const check = checkSubmission(form, payload, Boolean(this.file));
     // A file left over from a path the visitor backed out of is not sent.
     if (check.errors.includes('file')) { this.file = null; return this.send(step); }
     if (check.errors.length) { this.failure.textContent = 'Something is missing. Use Back to check your answers.'; return; }
     const endpoint = this.getAttribute('endpoint');
-    if (!endpoint) return this.preview(check.rows);
+    if (!endpoint) return this.preview([...check.rows, { question: 'Email sign-up', answer: payload.marketing ? 'Yes' : 'No' }]);
     if (this.challenge && !this.token) { this.failure.textContent = 'Please complete the check above, then send.'; return; }
     const button = step.querySelector('.primary');
     if (button.disabled) return;
