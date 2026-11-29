@@ -1,23 +1,21 @@
-// <syncro-contact-form> — the contact form as one self-contained element.
-// Shadow DOM keeps the site's page styles and the form's styles apart; the
-// brand font and text colour come from the section it sits in.
-//   endpoint="https://…/api/contact"   without it, the form is a preview and sends nothing
+// <web-form form="contact"> — any form in ./forms/ as one self-contained element.
+// Shadow DOM keeps the site's page styles and the form's styles apart.
+//   form="contact"                     which file in ./forms/ to show
+//   endpoint="https://…/api/forms/contact"   without it, the form is a preview and sends nothing
 //   turnstile-sitekey="…"              shows the spam check before sending
 //   theme="light"                      for use on a white section
-import form from './definition.js';
-import { OTHER, MAX_FILE_BYTES, PRIVACY, OPT_IN, questionsOf, nextRef, pathAnswers, problem, checkSubmission } from './rules.js';
+// A brand sets --web-form-accent, --web-form-on-accent and --web-form-font on the element.
+import { OTHER, MAX_FILE_BYTES, questionsOf, nextRef, pathAnswers, problem, checkSubmission } from './rules.js';
 
-const STORE = 'syncro-contact-draft';
 const AUTOCOMPLETE = { 'First name': 'given-name', 'Last name': 'family-name', 'Phone number': 'tel', Email: 'email', Company: 'organization' };
-const MARK = '<svg viewBox="0 0 92 80" aria-hidden="true"><path d="M0 0 46 27 0 54zM46 26l46 27-46 27z" fill="currentColor"/></svg>';
 
 const CSS = `
 :host{display:block;width:100%}
 /* Colour and type live on .frame, inside the shadow root, where page styles cannot reach them. */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-.frame{--accent:#D2A641;--on-accent:#000;--muted:color-mix(in srgb,#f5f5f5 68%,transparent);--line:color-mix(in srgb,#f5f5f5 38%,transparent);
- font-family:area-normal,"Helvetica Neue",Arial,sans-serif;font-size:18px;font-weight:400;font-style:normal;line-height:1.45;letter-spacing:.008em;text-transform:none;color:#f5f5f5;-webkit-text-fill-color:currentColor;text-align:left;
+.frame{--accent:var(--web-form-accent,#D2A641);--on-accent:var(--web-form-on-accent,#000);--muted:color-mix(in srgb,#f5f5f5 68%,transparent);--line:color-mix(in srgb,#f5f5f5 38%,transparent);
+ font-family:var(--web-form-font,area-normal,"Helvetica Neue",Arial,sans-serif);font-size:18px;font-weight:400;font-style:normal;line-height:1.45;letter-spacing:.008em;text-transform:none;color:#f5f5f5;-webkit-text-fill-color:currentColor;text-align:left;
  max-width:720px;margin:0 auto;padding:8px 4px 24px;min-height:520px;display:flex;flex-direction:column;scroll-margin-top:140px}
 .progress{height:2px;background:color-mix(in srgb,currentColor 14%,transparent);margin:0 0 40px}
 .progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
@@ -61,7 +59,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
 .primary,.secondary,.back{font-family:inherit;font-size:13px;font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:.07em;border-radius:0;cursor:pointer}
 .primary{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);min-height:56px;padding:0 40px;transition:background-color .15s,border-color .15s,color .15s}
 .primary:hover{background:#fff;border-color:#fff;color:#000}
-:host([theme=light]) .frame{--accent:#2A7470;--on-accent:#fff;--muted:color-mix(in srgb,#111 68%,transparent);--line:color-mix(in srgb,#111 38%,transparent);color:#111}
+:host([theme=light]) .frame{--accent:var(--web-form-accent,#2A7470);--on-accent:var(--web-form-on-accent,#fff);--muted:color-mix(in srgb,#111 68%,transparent);--line:color-mix(in srgb,#111 38%,transparent);color:#111}
 :host([theme=light]) .primary:hover{background:#111;border-color:#111;color:#fff}
 .primary:disabled{opacity:.55;cursor:progress}
 .secondary{background:transparent;border:1px solid currentColor;color:inherit;padding:13px 20px;display:inline-block}
@@ -118,9 +116,15 @@ function rich(text) {
 const newId = () => crypto.randomUUID ? crypto.randomUUID()
   : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 
-class SyncroContactForm extends HTMLElement {
-  connectedCallback() {
-    if (this.shadowRoot) return;
+class WebForm extends HTMLElement {
+  async connectedCallback() {
+    const name = this.getAttribute('form') || '';
+    if (this.shadowRoot || this.loading || !/^[a-z0-9-]+$/.test(name)) return;
+    this.loading = true;
+    try { this.form = (await import(`./forms/${name}.js`)).default; }
+    catch { this.loading = false; this.textContent = 'This form could not be loaded. Please refresh the page.'; return; }
+    this.textContent = '';
+    this.store = `web-form-draft-${name}`;
     const root = this.attachShadow({ mode: 'open' });
     this.bar = el('i');
     this.stage = el('div', { class: 'stage' });
@@ -144,12 +148,13 @@ class SyncroContactForm extends HTMLElement {
   }
 
   save() {
-    try { sessionStorage.setItem(STORE, JSON.stringify({ answers: this.answers, other: this.other, path: this.path, id: this.id, marketing: this.marketing })); } catch {}
+    try { sessionStorage.setItem(this.store, JSON.stringify({ answers: this.answers, other: this.other, path: this.path, id: this.id, marketing: this.marketing })); } catch {}
   }
 
   restore() {
+    const form = this.form;
     try {
-      const draft = JSON.parse(sessionStorage.getItem(STORE) || 'null');
+      const draft = JSON.parse(sessionStorage.getItem(this.store) || 'null');
       if (draft?.path?.every(ref => form.fields.some(f => f.ref === ref))) Object.assign(this, draft);
     } catch {}
   }
@@ -170,16 +175,17 @@ class SyncroContactForm extends HTMLElement {
   }
 
   intro(focus = true) {
+    const form = this.form;
     this.path = [];
     this.setProgress(null);
     const mark = el('div');
-    mark.innerHTML = MARK;
+    mark.innerHTML = this.form.mark || '';
     this.swap(el('div', { class: 'step center' }, mark,
       el('p', { class: 'lead', tabindex: -1 }, form.welcome.title),
       el('div', { class: 'actions' }, el('button', { type: 'button', class: 'primary', onclick: () => { this.path = [form.fields[0].ref]; this.show(this.path[0]); } }, form.welcome.button))), focus);
   }
 
-  nextOf(ref) { return nextRef(form, ref, pathAnswers(form, this.path, this.answers)); }
+  nextOf(ref) { return nextRef(this.form, ref, pathAnswers(this.form, this.path, this.answers)); }
 
   choices(q, labelledBy, advance) {
     const options = q.other ? [...q.choices, { ref: OTHER, label: 'Other' }] : q.choices;
@@ -263,6 +269,7 @@ class SyncroContactForm extends HTMLElement {
   }
 
   show(ref, focus = true) {
+    const form = this.form;
     const field = form.fields.find(f => f.ref === ref);
     const questions = questionsOf(field);
     const grouped = Boolean(field.fields);
@@ -311,7 +318,7 @@ class SyncroContactForm extends HTMLElement {
     if (last) {
       step.append(el('input', { type: 'text', class: 'trap', tabindex: -1, autocomplete: 'off', 'aria-hidden': 'true', name: 'referral_code', oninput: e => { this.trap = e.target.value; } }),
         this.optIn(),
-        el('p', { class: 'note privacy' }, PRIVACY));
+        this.form.privacy ? el('p', { class: 'note privacy' }, this.form.privacy) : '');
       this.challenge = this.getAttribute('turnstile-sitekey') ? el('div', { class: 'check' }) : null;
       if (this.challenge) step.append(this.challenge);
     }
@@ -327,9 +334,10 @@ class SyncroContactForm extends HTMLElement {
 
   // Optional and never ticked in advance.
   optIn() {
+    if (!this.form.optIn) return '';
     const box = el('input', { type: 'checkbox', onchange: e => { this.marketing = e.target.checked; this.save(); } });
     box.checked = this.marketing === true;
-    return el('label', { class: 'optin' }, box, el('span', {}, OPT_IN.text));
+    return el('label', { class: 'optin' }, box, el('span', {}, this.form.optIn.text));
   }
 
   mountChallenge(box) {
@@ -347,13 +355,14 @@ class SyncroContactForm extends HTMLElement {
   }
 
   async send(step) {
-    const payload = { id: this.id, path: this.path, answers: pathAnswers(form, this.path, this.answers), other: this.other, page: location.pathname, marketing: this.marketing === true, optInVersion: OPT_IN.version };
+    const form = this.form;
+    const payload = { id: this.id, path: this.path, answers: pathAnswers(form, this.path, this.answers), other: this.other, page: location.pathname, marketing: this.marketing === true, optInVersion: this.form.optIn?.version };
     const check = checkSubmission(form, payload, Boolean(this.file));
     // A file left over from a path the visitor backed out of is not sent.
     if (check.errors.includes('file')) { this.file = null; return this.send(step); }
     if (check.errors.length) { this.failure.textContent = 'Something is missing. Use Back to check your answers.'; return; }
     const endpoint = this.getAttribute('endpoint');
-    if (!endpoint) return this.preview([...check.rows, { question: 'Email sign-up', answer: payload.marketing ? 'Yes' : 'No' }]);
+    if (!endpoint) return this.preview([...check.rows, ...(form.optIn ? [{ question: 'Email sign-up', answer: payload.marketing ? 'Yes' : 'No' }] : [])]);
     if (this.challenge && !this.token) { this.failure.textContent = 'Please complete the check above, then send.'; return; }
     const button = step.querySelector('.primary');
     if (button.disabled) return;
@@ -380,10 +389,11 @@ class SyncroContactForm extends HTMLElement {
   }
 
   finished(...extra) {
-    try { sessionStorage.removeItem(STORE); } catch {}
+    const form = this.form;
+    try { sessionStorage.removeItem(this.store); } catch {}
     this.setProgress(null);
     const mark = el('div');
-    mark.innerHTML = MARK;
+    mark.innerHTML = this.form.mark || '';
     this.swap(el('div', { class: 'step center' }, mark, el('h2', { tabindex: -1 }, form.thanks), ...extra), true);
     this.live.textContent = form.thanks;
   }
@@ -391,7 +401,7 @@ class SyncroContactForm extends HTMLElement {
   done() {
     this.finished();
     this.reset();
-    this.dispatchEvent(new CustomEvent('syncro-form-sent', { bubbles: true }));
+    this.dispatchEvent(new CustomEvent('web-form-sent', { bubbles: true, detail: { form: this.getAttribute('form') } }));
   }
 
   preview(rows) {
@@ -403,4 +413,4 @@ class SyncroContactForm extends HTMLElement {
   }
 }
 
-if (!customElements.get('syncro-contact-form')) customElements.define('syncro-contact-form', SyncroContactForm);
+if (!customElements.get('web-form')) customElements.define('web-form', WebForm);

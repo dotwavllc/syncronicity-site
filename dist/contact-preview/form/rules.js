@@ -1,9 +1,5 @@
 // Branching and validation, shared by the page and the Worker so both agree.
 export const OTHER = '__other__';
-// The wording shown beside the optional sign-up box. The server records it with
-// each yes, so change the version whenever the words change.
-export const PRIVACY = 'We use these details to reply to your inquiry.';
-export const OPT_IN = { version: '2026-11-29', text: 'Email me SYNCRONICITY news, workshops and offers. I can unsubscribe at any time.' };
 export const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_LENGTH = { long_text: 5000, default: 300 };
 

@@ -1,6 +1,11 @@
 // Questions and branching copied from the live Typeform contact form on 2026-11-28.
 // One change: the résumé question also accepts a PDF upload.
 export default {
+ // Wording shown on the last step. The server records the sign-up wording with
+ // each yes, so change its version whenever the words change.
+ "privacy": "We use these details to reply to your inquiry.",
+ "optIn": { "version": "2026-11-29", "text": "Email me SYNCRONICITY news, workshops and offers. I can unsubscribe at any time." },
+ "mark": '<svg viewBox="0 0 92 80" aria-hidden="true"><path d="M0 0 46 27 0 54zM46 26l46 27-46 27z" fill="currentColor"/></svg>',
  "welcome": {
   "title": "From arena tours to one-offs, rig rentals to road packages, and everything in between, let us know how we can elevate your project.",
   "button": "Start"
