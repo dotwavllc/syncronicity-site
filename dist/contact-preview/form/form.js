@@ -276,6 +276,9 @@ class WebForm extends HTMLElement {
     const contact = field.type === 'contact_info';
     const errors = [];
     const next = () => step.requestSubmit();
+    // Picking an answer never sends the form: the last step has the sign-up box
+    // and a Send button.
+    const advance = () => { if (this.nextOf(ref)) next(); };
     const step = el('form', {
       class: 'step', novalidate: true,
       // A message goes away as soon as the visitor starts fixing it.
@@ -311,7 +314,7 @@ class WebForm extends HTMLElement {
       const heading = el(grouped ? 'h3' : 'h2', { id, tabindex: -1, class: !grouped && q.title.length > 90 ? 'long' : null }, rich(q.title), q.required ? null : el('span', { class: 'opt' }, ' (optional)'));
       const error = el('p', { class: 'error', role: 'alert' });
       errors.push(error);
-      holder.append(el('div', { class: 'q' }, heading, !grouped && q.description ? el('p', { class: 'desc' }, rich(q.description)) : null, this.control(q, id, grouped ? null : next), error));
+      holder.append(el('div', { class: 'q' }, heading, !grouped && q.description ? el('p', { class: 'desc' }, rich(q.description)) : null, this.control(q, id, grouped ? null : advance), error));
     });
     step.append(holder);
     const last = !this.nextOf(ref);
