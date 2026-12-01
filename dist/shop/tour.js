@@ -22,16 +22,11 @@
   // Match
   const matches = [
     ['01 Kick.wav', 'KICK', '#b5654a'],
-    ['02 Snare.wav', 'SNARE', '#b5654a'],
-    ['05 Drums Hats.wav', 'HAT', '#b5654a', 'Rule: “hats” is more specific than “drums”'],
-    ['08 808.wav', '808', '#9a6a3c'],
-    ['09 Bass.wav', 'BASS', '#9a6a3c'],
-    ['10 Bass Synth.wav', 'SYNTHS/PADS/ARPS', '#8c8a3f', 'Rule: a bass synth is a synth, not the bass'],
-    ['12 Piano.wav', 'KEYS/PIANO/ORGAN', '#8c8a3f'],
-    ['15 Electric Guitar.wav', 'GUITARS ELEC', '#5d8a4c'],
-    ['19 BGVs.wav', 'BGVS', '#4c7f8a'],
-    ['20 Adlibs.wav', 'ADLIBS', '#4c7f8a'],
-    ['23 Riser.wav', null, '#7a62a0']
+    ['04 Drums Hats.wav', 'HAT', '#b5654a', 'Rule: “hats” is more specific than “drums”'],
+    ['07 Bass Synth.wav', 'SYNTHS/PADS/ARPS', '#8c8a3f', 'Rule: a bass synth is a synth, not the bass'],
+    ['09 Piano.wav', 'KEYS/PIANO/ORGAN', '#8c8a3f'],
+    ['12 BGVs.wav', 'BGVS', '#4c7f8a'],
+    ['14 Riser.wav', null, '#7a62a0']
   ];
   const rows = $('#sa-rows');
   const approve = $('#sa-approve');
@@ -48,7 +43,7 @@
         const pill = el('span', 'tr-dest', dest); pill.style.setProperty('--c', colour); d.append(pill);
         if (note) d.append(el('span', 'n', note));
       } else {
-        const sel = el('select'); sel.setAttribute('aria-label', 'Destination for 23 Riser.wav');
+        const sel = el('select'); sel.setAttribute('aria-label', 'Destination for 14 Riser.wav');
         ['Choose a destination', 'SFX TONAL', 'SFX ATONAL', 'SFX IMPACTS'].forEach((t, n) => { const o = el('option', null, t); o.value = n ? t : ''; sel.append(o); });
         sel.value = riser;
         sel.addEventListener('change', () => { riser = sel.value; matchState(); });
@@ -61,8 +56,8 @@
   function matchState() {
     approve.disabled = !riser;
     matchSay.textContent = riser
-      ? `11 of 11 stems have a destination. Riser goes to ${riser}.`
-      : '10 of 11 stems matched by filename. One needs you before the next step.';
+      ? `6 of 6 stems have a destination. Riser goes to ${riser}.`
+      : '5 of 6 stems matched by filename. One needs you before the next step.';
   }
   if (approve) approve.addEventListener('click', () => showStep(1));
 
@@ -85,7 +80,7 @@
   }));
   if (build) build.addEventListener('click', () => {
     build.dataset.done = '1'; build.textContent = 'Built';
-    buildSay.textContent = 'Set built. Now open it in Live and check every stem, route, level and output yourself before it goes near a stage.';
+    buildSay.textContent = 'Set built. Open it in Live and you are ready to rehearse.';
   });
   showStep(0); buildState();
 
@@ -184,8 +179,8 @@
       music: ['INTRO', 'VERSE', 'CHORUS', 'BRIDGE', 'LAST TIME', 'VAMP'],
       stage: ['STANDBY', '30 SECONDS', 'PLACES', 'BLACKOUT', 'PYRO', 'HAVE A GOOD SHOW']
     };
-    const state = { set: 'music', voice: '1', cue: '', q: '' };
-    const say = $('#cue-say'), count = $('#cue-count'), find = $('#cue-find');
+    const state = { set: 'music', voice: '1', cue: '' };
+    const count = $('#cue-count');
     const names = { music: 'Music Cue Rack', stage: 'Stage Cue Rack' };
     let playing = null;
     function playCue() {
@@ -195,33 +190,24 @@
         if (cue !== state.cue || voice !== state.voice) return;
         if (playing) { try { playing.stop(); } catch (e) {} }
         playing = fire(buf, 0, 0);
-      }).catch(() => { say.textContent = 'That preview did not load. Try again in a moment.'; });
+      }).catch(() => { count.textContent = 'That preview did not load. Try again.'; });
     }
     function drawCues() {
-      const all = cueSets[state.set], can = heard[state.set];
-      const order = [...can, ...all.filter(c => !can.includes(c))];
-      const shown = order.filter(c => c.toLowerCase().includes(state.q));
       cueBox.textContent = '';
-      shown.forEach(c => {
-        const b = el('button', can.includes(c) ? 'play' : null, c); b.type = 'button';
-        b.setAttribute('aria-pressed', String(state.cue === c));
-        if (can.includes(c)) b.setAttribute('aria-label', `Play ${c}`);
-        b.addEventListener('click', () => {
-          if (can.includes(c)) { state.cue = c; drawCues(); playCue(); }
-          else { say.textContent = ''; say.append(el('b', null, c), ' is in the rack. The marked cues are the ones you can hear on this page.'); }
-        });
+      heard[state.set].forEach(c => {
+        const b = el('button', 'play', c); b.type = 'button';
+        b.setAttribute('aria-pressed', String(state.cue === c)); b.setAttribute('aria-label', `Play ${c}`);
+        b.addEventListener('click', () => { state.cue = c; drawCues(); playCue(); });
         cueBox.append(b);
       });
-      count.textContent = state.q ? `${shown.length} of ${all.length} cues` : `${all.length} cues × 4 voices`;
-      say.textContent = '';
-      if (state.cue) say.append(el('b', null, `“${state.cue}”`), ` in voice ${state.voice}. Switch voices to hear the same cue again.`);
-      else say.append('Tap a marked cue to hear it, then switch voices to compare.');
+      count.textContent = `6 of ${cueSets[state.set].length} cues`;
     }
     $$('[data-cueset]').forEach(b => b.addEventListener('click', () => {
       state.set = b.dataset.cueset; state.cue = '';
       if (playing) { try { playing.stop(); } catch (e) {} }
       $$('[data-cueset]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       $('#cue-open').dataset.product = names[state.set];
+      $('#cue-notify').dataset.notify = slug(names[state.set]);
       drawCues();
     }));
     $$('[data-voice]').forEach(b => b.addEventListener('click', () => {
@@ -229,20 +215,27 @@
       $$('[data-voice]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       drawCues(); playCue();
     }));
-    find.addEventListener('input', () => { state.q = find.value.trim().toLowerCase(); drawCues(); });
     drawCues();
   }
 
   // Click Rack: plays the chosen sound, high sample on the downbeat and low on the rest, as the rack does.
   const beats = $('#click-beats');
   if (beats) {
-    const sounds = ['BEEP', 'CLEAN', 'DIGITAL', 'DINK', 'GLASS', 'HARD', 'HAT', 'NEUTRAL', 'RIM', 'SHOT', 'SNARE', 'SOFT', 'STICK', 'TINK', 'TOCK', 'WOOD'];
-    const pick = $('#click-sound'), go = $('#click-play'), bpm = $('#click-bpm'), bpmOut = $('#click-bpm-out');
+    const sounds = ['STICK', 'BEEP', 'WOOD', 'RIM', 'DIGITAL'];
+    const go = $('#click-play'), bank = $('#click-sounds');
     const cells = $$('i', beats);
     const acc = { hi: 2, lo: -1 };
     const db = v => `${v > 0 ? '+' : ''}${v} dB`;
-    sounds.forEach(s => { const o = el('option', null, s.charAt(0) + s.slice(1).toLowerCase()); o.value = s; pick.append(o); });
-    pick.value = 'STICK';
+    const pick = { value: 'STICK' };
+    sounds.forEach(s => {
+      const b = el('button', null, s.charAt(0) + s.slice(1).toLowerCase()); b.type = 'button'; b.setAttribute('aria-pressed', String(s === pick.value));
+      b.addEventListener('click', () => {
+        pick.value = s; $$('button', bank).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        if (audio.ctx) pair().then(p => { bufs = p; }).catch(() => {});
+        if (!timer) start();
+      });
+      bank.append(b);
+    });
     $$('#tour-racks .tr-fader input[data-accent]').forEach(inp => {
       const out = inp.parentElement.querySelector('output');
       const set = () => { acc[inp.dataset.accent] = Number(inp.value); beats.style.setProperty('--' + inp.dataset.accent, inp.value); out.textContent = db(acc[inp.dataset.accent]); };
@@ -255,7 +248,7 @@
         const n = beat % 8, hi = n % 4 === 0;
         if (bufs) fire(hi ? bufs[0] : bufs[1], next, hi ? acc.hi : acc.lo);
         marks.push(setTimeout(() => cells.forEach((c, k) => c.classList.toggle('now', k === n)), Math.max(0, (next - audio.ctx.currentTime) * 1000)));
-        next += 60 / Number(bpm.value); beat++;
+        next += 0.5; beat++;
       }
     }
     function stop() {
@@ -273,36 +266,23 @@
       }).catch(() => { stop(); go.textContent = 'Could not load. Try again'; });
     }
     go.addEventListener('click', () => (timer || go.getAttribute('aria-pressed') === 'true' ? stop() : start()));
-    pick.addEventListener('change', () => { if (audio.ctx) pair().then(b => { bufs = b; }).catch(() => {}); if (!timer) start(); });
-    const showBpm = () => { bpmOut.textContent = bpm.value + ' BPM'; };
-    bpm.addEventListener('input', showBpm); showBpm();
     document.addEventListener('visibilitychange', () => { if (document.hidden && timer) stop(); });
   }
 
-  const ccNote = $('#cc-say');
-  const ccText = {
-    1: 'Retune speed, set per song or per section.',
-    2: 'Key. Drop the clip where the song changes key.',
-    3: 'Scale, alongside the key clip.',
-    4: 'Flex-Tune amount.',
-    5: 'Humanize amount.',
-    16: 'Switches target-note mode on or off; the target-note clips then say which notes.'
-  };
-  $$('#cc-rows tr').forEach(tr => {
-    const pick = () => {
-      $$('#cc-rows tr').forEach(x => x.setAttribute('aria-selected', String(x === tr)));
-      ccNote.textContent = ccText[tr.dataset.cc];
-    };
-    tr.addEventListener('click', pick);
-    tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-  });
-  $$('[data-edition]').forEach(b => b.addEventListener('click', () => {
-    $$('[data-edition]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    $('#cc-edition').textContent = b.dataset.edition;
-  }));
-
-  // ---------- Links into the product list ----------
+  // ---------- Links into the product list and the notify form ----------
+  const notify = $('#notify'), slot = $('#notify-form');
+  function openNotify(choice) {
+    if (!notify) return;
+    const d = $('#dialog'); if (d && d.open) d.close();
+    slot.textContent = '';
+    const f = document.createElement('web-form');
+    f.setAttribute('form', 'notify'); if (choice) f.setAttribute('preselect', choice);
+    slot.append(f); notify.showModal();
+  }
+  if (notify) $('.close', notify).addEventListener('click', () => notify.close());
   document.addEventListener('click', e => {
+    const ask = e.target.closest('[data-notify]');
+    if (ask) { openNotify(ask.dataset.notify); return; }
     const open = e.target.closest('[data-product]');
     if (open && typeof openProduct === 'function') {
       const p = products.find(x => x.name === open.dataset.product);
