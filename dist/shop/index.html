@@ -13,7 +13,7 @@
 <p>Next-era show tech and tools for the modern music director and playback engineer.</p></div>
 </div>
 </section>
-<nav class="tr-nav" aria-label="On this page"><div class="wrap"><a href="#tour-architect"><b>01</b>Set Architect</a><a href="#tour-template"><b>02</b>Core template</a><a href="#tour-racks"><b>03</b>Racks + clips</a><a href="#start"><b>04</b>Where to start</a><a href="#tools"><b>05</b>All tools</a></div></nav>
+<nav class="tr-nav" aria-label="On this page"><div class="wrap"><a href="#tour-architect"><b>01</b>Set Architect</a><a href="#tour-template"><b>02</b>Core template</a><a href="#tour-racks"><b>03</b>Racks + clips</a><a href="#tools"><b>04</b>All tools</a></div></nav>
 
 <section class="tr" id="tour-architect">
 <div class="wrap">
@@ -22,16 +22,8 @@
 <p>Set Architect builds an Ableton Live set from a session template and a folder of song stems. It proposes where everything goes and shows its reasoning, and you approve it before anything is built.</p></div>
 <div class="tr-body">
 <div class="tr-demo" aria-label="Set Architect walkthrough">
-<div class="tr-winbar"><span class="tr-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Set Architect</b><span id="sa-crumb">Library / New project</span><em>Try it</em></div>
-<div class="tr-pane" id="sa-start">
-<h3>Where are you starting from?</h3>
-<p>Three ways in. Pick one.</p>
-<div class="tr-opts" role="radiogroup" aria-label="Starting point">
-<button type="button" class="tr-opt" role="radio" aria-checked="true"><strong>A template</strong><span>The Syncronicity template, or your own.</span></button>
-<button type="button" class="tr-opt" role="radio" aria-checked="false"><strong>An existing set</strong><span>Open an ALS you already run.</span></button>
-<button type="button" class="tr-opt" role="radio" aria-checked="false"><strong>A saved working file</strong><span>Close the app mid-build and come back later.</span></button></div>
-<div class="tr-acts"><output aria-live="polite">New project from SYNCRONICITY TRACKS+TUNE TEMPLATE - 12 CH.als. Matching arrives filled in for its track layout.</output><button type="button" class="button" data-next="1">Next: match stems</button></div></div>
-<div class="tr-pane" id="sa-match" hidden>
+<div class="tr-winbar"><span class="tr-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Set Architect</b><span id="sa-crumb">Edit template / Auto stem mapping</span><em>Try it</em></div>
+<div class="tr-pane" id="sa-match">
 <h3>Auto stem mapping</h3>
 <p>Filenames on the left, template tracks on the right. Anything it is unsure of waits for you.</p>
 <div class="tr-rows" id="sa-rows"></div>
@@ -44,9 +36,8 @@
 <div class="tr-acts"><output aria-live="polite"></output><button type="button" class="button" id="sa-go" disabled>Build the set</button></div></div>
 </div>
 <ol class="tr-steps">
-<li><button type="button" class="tr-step" aria-selected="true"><small>01 / Start</small><strong>Start from what you have</strong><span>A template, a set you already run, or a build you paused yesterday.</span></button></li>
-<li><button type="button" class="tr-step" aria-selected="false"><small>02 / Match</small><strong>Review where each stem goes</strong><span>Matching reads filenames and knows the awkward ones. A bass synth does not land on the bass track.</span></button></li>
-<li><button type="button" class="tr-step" aria-selected="false"><small>03 / Build</small><strong>Build, then verify</strong><span>Confirm tempo, key and time signature, read the health check and build the set. The last check is always yours.</span></button></li>
+<li><button type="button" class="tr-step" aria-selected="true"><small>01 / Match</small><strong>Review where each stem goes</strong><span>Start from our template, your own, or a set you already run. Matching reads filenames and knows the awkward ones: a bass synth does not land on the bass track.</span></button></li>
+<li><button type="button" class="tr-step" aria-selected="false"><small>02 / Build</small><strong>Build, then verify</strong><span>Confirm tempo, key and time signature, read the health check and build the set. The last check is always yours.</span></button></li>
 </ol>
 </div>
 <div class="tr-foot"><span class="tr-chip hot">In development</span><span class="tr-chip">Independent app</span><span class="tr-chip">Works with your own template</span><span class="tr-chip">Draft $128</span><button type="button" class="button tr-go" data-product="Set Architect">Set Architect details</button></div>
@@ -70,18 +61,17 @@
 </ol>
 </div>
 <div class="tr-foot"><span class="tr-chip">Ableton Live 11.3 onward and Live 12</span><span class="tr-chip">12-channel beta</span><span class="tr-chip">Click, cue racks and tune clips included</span><span class="tr-chip">Draft $96</span><button type="button" class="button tr-go" data-product="Core Tracks/Tune Template">Template details</button></div>
-<p class="tr-fine">Tap an area of the session to see what it is for. Built and tested in Live 11.3.35; final contents and supported versions are confirmed at release.</p>
 </div></section>
 
 <section class="tr" id="tour-racks">
 <div class="wrap">
-<div class="tr-bar"><span>03 / Racks + clips</span><a href="#start">Where to start ↓</a></div>
+<div class="tr-bar"><span>03 / Racks + clips</span><a href="#tools">All tools ↓</a></div>
 <div class="tr-head"><h2 class="hl-long">Or take one piece at a time.</h2>
 <p>The parts of the template that earn their keep in anyone’s session. Each is sold on its own and drops into the set you already run.</p></div>
 <div class="tr-trio">
 <article class="tr-mini"><small>Music Cue Rack · Stage Cue Rack</small><h3>Spoken cues, ready to place</h3><p>Count-ins and section calls for the band. Standbys and warnings for the crew. Same rack design, separate destinations.</p>
 <div class="tr-seg" role="group" aria-label="Rack"><button type="button" data-cueset="music" aria-pressed="true">Music cues</button><button type="button" data-cueset="stage" aria-pressed="false">Stage cues</button></div>
-<div class="tr-seg" role="group" aria-label="Voice"><button type="button" data-voice="JT" aria-pressed="true">JT</button><button type="button" data-voice="Mia" aria-pressed="false">Mia</button><button type="button" data-voice="AJ" aria-pressed="false">AJ</button><button type="button" data-voice="Mel" aria-pressed="false">Mel</button></div>
+<div class="tr-seg" role="group" aria-label="Voice"><button type="button" data-voice="1" aria-pressed="true">Voice 1</button><button type="button" data-voice="2" aria-pressed="false">Voice 2</button><button type="button" data-voice="3" aria-pressed="false">Voice 3</button><button type="button" data-voice="4" aria-pressed="false">Voice 4</button></div>
 <input class="tr-find" id="cue-find" type="search" placeholder="Find a cue" aria-label="Find a cue">
 <div class="tr-cues" id="cue-list"></div>
 <p class="tr-say" id="cue-say" aria-live="polite"></p>
@@ -99,27 +89,14 @@
 <div class="tr-end"><span>Needs Auto-Tune (not included)</span><button type="button" class="tr-link" data-product="Tune Clip Collection">Details</button></div></article>
 </div>
 <div class="tr-foot"><span class="tr-chip">Ableton Live 11.3 onward and Live 12</span><span class="tr-chip">Draft $16 each</span><span class="tr-chip">All included in the Core template</span></div>
-<p class="tr-fine">These panels show what each piece contains; they do not play sound. Cue lists and voices are from the current build and are confirmed at release.</p>
-</div></section>
-
-<section class="tr" id="start">
-<div class="wrap">
-<div class="tr-bar"><span>04 / Where to start</span><a href="#tools">All tools ↓</a></div>
-<div class="tr-head"><h2 class="hl-long">Which one is yours?</h2>
-<p>Three common situations, and the tool that fits each.</p></div>
-<div class="tr-ways">
-<article><small>A new show</small><h3>You are building the session from nothing</h3><p>Start with the Core template. Add Set Architect when there are a lot of songs to load in.</p><button type="button" class="tr-link" data-show="template">See the template</button></article>
-<article><small>Your own template</small><h3>Your session works and you want to keep it</h3><p>Set Architect opens your template or an existing set and proposes the matching. You review it.</p><button type="button" class="tr-link" data-show="app">See the apps</button></article>
-<article><small>One gap to fill</small><h3>You need a click, cues or tuning clips</h3><p>The racks and clip collections are sold on their own and sit inside any Live set.</p><button type="button" class="tr-link" data-show="asset">See racks + assets</button></article>
-</div>
-<div class="tr-bundle"><p><b>Template + Set Architect bundle, draft $152.</b> The two would be $224 bought separately at the current draft prices.</p><button type="button" class="button" data-product="Core Tracks/Tune Template + Set Architect">Bundle details</button></div>
 </div></section>
 
 <section class="section" id="tools">
 <div class="wrap">
-<div class="tr-bar"><span>05 / All tools</span><span></span></div>
+<div class="tr-bar"><span>04 / All tools</span><span></span></div>
 <div class="filters" aria-label="Product categories"><button class="filter active" aria-pressed="true" data-filter="all">All tools</button><button class="filter" aria-pressed="false" data-filter="template">Templates</button><button class="filter" aria-pressed="false" data-filter="asset">Racks + assets</button><button class="filter" aria-pressed="false" data-filter="app">Apps</button><button class="filter" aria-pressed="false" data-filter="bundle">Bundles</button></div>
 <div class="grid" id="products" aria-live="polite"></div>
+<div class="tr-bundle"><p><b>Template + Set Architect bundle, draft $152.</b> The two would be $224 bought separately at the current draft prices.</p><button type="button" class="button" data-product="Core Tracks/Tune Template + Set Architect">Bundle details</button></div>
 <p class="draft">Product names and draft prices are drawn from the Syncronicity catalog. Availability, details, and pricing are not yet confirmed.</p></div></section>
 <section class="wrap section faq">
 <div class="eyebrow">Good to know</div>

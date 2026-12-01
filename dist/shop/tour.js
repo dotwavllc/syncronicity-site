@@ -9,28 +9,15 @@
   const steps = $$('#tour-architect .tr-step');
   const panes = $$('#tour-architect .tr-pane');
   const crumb = $('#sa-crumb');
-  const crumbs = ['Library / New project', 'Edit template / Auto stem mapping', 'Build settings / Preflight'];
+  const crumbs = ['Edit template / Auto stem mapping', 'Build settings / Preflight'];
   function showStep(i) {
     steps.forEach((b, n) => b.setAttribute('aria-selected', String(n === i)));
     panes.forEach((p, n) => { p.hidden = n !== i; });
     if (crumb) crumb.textContent = crumbs[i];
-    if (i === 1) drawMatches();
+    if (i === 0) drawMatches();
   }
   steps.forEach((b, i) => b.addEventListener('click', () => showStep(i)));
   $$('#tour-architect [data-next]').forEach(b => b.addEventListener('click', () => showStep(Number(b.dataset.next))));
-
-  // Start
-  const opts = $$('#sa-start .tr-opt');
-  const startSay = $('#sa-start output');
-  const startText = [
-    'New project from SYNCRONICITY TRACKS+TUNE TEMPLATE - 12 CH.als. Matching arrives filled in for its track layout.',
-    'Your own set. Set Architect reads it and proposes where stems should go; you review every destination.',
-    'Pick up an unfinished build where you left it.'
-  ];
-  opts.forEach((o, i) => o.addEventListener('click', () => {
-    opts.forEach(x => x.setAttribute('aria-checked', String(x === o)));
-    startSay.textContent = startText[i];
-  }));
 
   // Match
   const matches = [
@@ -77,7 +64,7 @@
       ? `11 of 11 stems have a destination. Riser goes to ${riser}.`
       : '10 of 11 stems matched by filename. One needs you before the next step.';
   }
-  if (approve) approve.addEventListener('click', () => showStep(2));
+  if (approve) approve.addEventListener('click', () => showStep(1));
 
   // Build
   const confs = $$('#sa-build .tr-conf');
@@ -154,7 +141,7 @@
   };
   const cueBox = $('#cue-list');
   if (cueBox) {
-    const state = { set: 'music', voice: 'JT', picked: [], q: '' };
+    const state = { set: 'music', voice: '1', picked: [], q: '' };
     const say = $('#cue-say'), count = $('#cue-count'), find = $('#cue-find');
     const names = { music: 'Music Cue Rack', stage: 'Stage Cue Rack' };
     function drawCues() {
@@ -172,7 +159,7 @@
       count.textContent = state.q ? `${shown.length} of ${all.length} cues` : `${all.length} cues × 4 voices`;
       say.textContent = '';
       if (state.picked.length) {
-        say.append(el('b', null, `“${state.picked.join(' · ')}”`), ` in ${state.voice}’s voice, from the ${names[state.set]}.`);
+        say.append(el('b', null, `“${state.picked.join(' · ')}”`), ` in voice ${state.voice}, from the ${names[state.set]}.`);
       } else say.append('Tap a few cues to string a call together. A MIDI note plays each one in the session.');
     }
     $$('[data-cueset]').forEach(b => b.addEventListener('click', () => {

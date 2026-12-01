@@ -1,5 +1,5 @@
 // Shop catalog: one object per product. type: template | asset | app | bundle. art: core | rack | app | bundle.
-// Optional image (public URL) and imageAlt replace the placeholder art. Optional points: up to three short facts shown on the card.
+// Optional image (public URL) and imageAlt replace the placeholder art.
 const products = [
   {
     "name": "Set Architect",
@@ -8,11 +8,6 @@ const products = [
     "price": "$128",
     "availability": "First release planned — not yet available",
     "description": "Set Architect is a set-planning app for building Ableton Live sets from a session template and song stems, with routing review, stem matching and build preparation.",
-    "points": [
-      "Start from a template, an existing ALS or a saved working file",
-      "Stem matching by filename, reviewed and approved by you",
-      "Routing shown as a details list and a visual canvas"
-    ],
     "art": "app",
     "image": "https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/products/set-architect/sa-promo/sa-1x1-untitledconfigurationstemmapping.png",
     "imageAlt": "Set Architect auto stem mapping screen with stem channels selected",
@@ -29,11 +24,6 @@ const products = [
     "price": "$96",
     "availability": "Draft listing — not yet available",
     "description": "A modular Ableton Live starting point for playback, music cues, stage cues, click and tuning workflows.",
-    "points": [
-      "Added production, buses and physical outputs each clearly marked",
-      "Band reference parts and a practice mix for each player",
-      "Click, cue racks, tune clips, navigation and timecode reference in one session"
-    ],
     "art": "core",
     "format": "Ableton Live template",
     "compat": "Intended for Ableton Live 11.3 onward and Live 12. Final version and system requirements to be confirmed.",
@@ -48,11 +38,6 @@ const products = [
     "price": "$16",
     "availability": "Draft listing — not yet available",
     "description": "A staging cue layer for crew communication, designed around selectable voices.",
-    "points": [
-      "112 crew cues, from STANDBY to PYRO",
-      "Four voices to choose from",
-      "Tone and high-shelf controls for in-ears"
-    ],
     "art": "rack",
     "format": "Ableton rack",
     "compat": "Intended for Ableton Live 11.3 onward and Live 12. Final version and system requirements to be confirmed.",
@@ -67,11 +52,6 @@ const products = [
     "price": "$16",
     "availability": "Draft listing — not yet available",
     "description": "Music-direction cues organized for artist and band workflows.",
-    "points": [
-      "112 cues, from INTRO to VAMP",
-      "Four voices to choose from",
-      "Tone and high-shelf controls for in-ears"
-    ],
     "art": "rack",
     "format": "Ableton rack",
     "compat": "Intended for Ableton Live 11.3 onward and Live 12. Final version and system requirements to be confirmed.",
@@ -86,11 +66,6 @@ const products = [
     "price": "$16",
     "availability": "Draft listing — not yet available",
     "description": "A reusable click and timing layer for live sessions.",
-    "points": [
-      "Selectable click sounds, supplied as WAV",
-      "Tone frequency and high-shelf controls",
-      "High and low accents, ±6 dB each"
-    ],
     "art": "rack",
     "format": "Ableton rack",
     "compat": "Intended for Ableton Live 11.3 onward and Live 12. Final version and system requirements to be confirmed.",
@@ -105,11 +80,6 @@ const products = [
     "price": "$16",
     "availability": "Draft listing — not yet available",
     "description": "Prepared tuning-related clips for playback workflows; final product scope is to be confirmed.",
-    "points": [
-      "Clips for retune, key, scale, Flex-Tune, Humanize and target notes",
-      "Sets for Auto-Tune Real-Time Advance and Real-Time X",
-      "Clip names show the value Auto-Tune will display"
-    ],
     "art": "rack",
     "format": "Clip collection",
     "compat": "Intended for Ableton Live 11.3 onward and Live 12. Requires Auto-Tune (not included) and a configured MIDI route. Final supported versions to be confirmed.",
@@ -138,11 +108,6 @@ const products = [
     "price": "$152",
     "availability": "Not yet available",
     "description": "The planned core template and Set Architect bundle.",
-    "points": [
-      "Core Tracks/Tune Template",
-      "Set Architect",
-      "Planned: Oaktone Line Check Lite and TAZ Lite"
-    ],
     "art": "bundle",
     "format": "Template + app bundle",
     "compat": "Supported operating-system and Ableton Live versions to be confirmed.",
