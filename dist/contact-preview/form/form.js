@@ -5,7 +5,9 @@
 //   turnstile-sitekey="…"              shows the spam check before sending
 //   theme="light"                      for use on a white section
 // A brand sets --web-form-accent, --web-form-on-accent and --web-form-font on the element.
-import { OTHER, MAX_FILE_BYTES, questionsOf, nextRef, pathAnswers, problem, checkSubmission } from './rules.js';
+import { OTHER, NOT_SURE, MAX_FILE_BYTES, earliestDay, latestDay, questionsOf, nextRef, pathAnswers, problem, checkSubmission } from './rules.js';
+
+const DRAFT_DAYS = 7;
 
 const AUTOCOMPLETE = { 'First name': 'given-name', 'Last name': 'family-name', 'Phone number': 'tel', Email: 'email', Company: 'organization' };
 
@@ -14,7 +16,7 @@ const CSS = `
 /* Colour and type live on .frame, inside the shadow root, where page styles cannot reach them. */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-.frame{--accent:var(--web-form-accent,#D2A641);--on-accent:var(--web-form-on-accent,#000);--muted:color-mix(in srgb,#f5f5f5 68%,transparent);--line:color-mix(in srgb,#f5f5f5 38%,transparent);
+.frame{color-scheme:dark;--accent:var(--web-form-accent,#D2A641);--on-accent:var(--web-form-on-accent,#000);--muted:color-mix(in srgb,#f5f5f5 68%,transparent);--line:color-mix(in srgb,#f5f5f5 38%,transparent);
  font-family:var(--web-form-font,area-normal,"Helvetica Neue",Arial,sans-serif);font-size:18px;font-weight:400;font-style:normal;line-height:1.45;letter-spacing:.008em;text-transform:none;color:#f5f5f5;-webkit-text-fill-color:currentColor;text-align:left;
  max-width:720px;margin:0 auto;padding:8px 4px 24px;min-height:520px;display:flex;flex-direction:column;scroll-margin-top:140px}
 .progress{height:2px;background:color-mix(in srgb,currentColor 14%,transparent);margin:0 0 40px}
@@ -41,8 +43,10 @@ p{margin:0}
 .choice:hover{border-color:currentColor}
 .choice[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .choice[aria-checked=true]::before{border-left-color:var(--on-accent)}
-input[type=text],input[type=email],input[type=tel],input[type=url],textarea{display:block;width:100%;font-family:inherit;font-size:19px;font-weight:400;line-height:1.4;letter-spacing:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;transition:border-color .15s}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],textarea{display:block;width:100%;font-family:inherit;font-size:19px;font-weight:400;line-height:1.4;letter-spacing:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;transition:border-color .15s}
 textarea{resize:vertical;min-height:104px}
+.date{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}.date input[type=date]{flex:1 1 11em;min-width:0;min-height:44px}.date input:disabled{opacity:.4}
+.tbd{display:flex;align-items:center;gap:10px;font-size:16px;cursor:pointer;min-height:44px}.tbd input{width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
 input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
 input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
 .other{margin-top:12px}
@@ -59,7 +63,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
 .primary,.secondary,.back{font-family:inherit;font-size:13px;font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:.07em;border-radius:0;cursor:pointer}
 .primary{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);min-height:56px;padding:0 40px;transition:background-color .15s,border-color .15s,color .15s}
 .primary:hover{background:#fff;border-color:#fff;color:#000}
-:host([theme=light]) .frame{--accent:var(--web-form-accent,#2A7470);--on-accent:var(--web-form-on-accent,#fff);--muted:color-mix(in srgb,#111 68%,transparent);--line:color-mix(in srgb,#111 38%,transparent);color:#111}
+:host([theme=light]) .frame{color-scheme:light;--accent:var(--web-form-accent,#2A7470);--on-accent:var(--web-form-on-accent,#fff);--muted:color-mix(in srgb,#111 68%,transparent);--line:color-mix(in srgb,#111 38%,transparent);color:#111}
 :host([theme=light]) .primary:hover{background:#111;border-color:#111;color:#fff}
 .primary:disabled{opacity:.55;cursor:progress}
 .secondary{background:transparent;border:1px solid currentColor;color:inherit;padding:13px 20px;display:inline-block}
@@ -68,7 +72,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .center{text-align:center}
 .center svg{width:92px;height:80px;margin:0 auto 32px;display:block}
-.lead{font-size:clamp(19px,calc(.5vw + 16px),22px);line-height:1.5;max-width:560px;margin:0 auto 36px;text-wrap:balance}
+.lead{overflow-wrap:anywhere;font-size:clamp(19px,calc(.5vw + 16px),22px);line-height:1.5;max-width:560px;margin:0 auto 36px;text-wrap:balance}
 .center .actions{justify-content:center}
 .optin{display:flex;gap:14px;align-items:flex-start;margin-top:28px;cursor:pointer;font-size:16px;line-height:1.4}
 .optin input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--accent);cursor:pointer}
@@ -85,7 +89,7 @@ dd{margin:4px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
  .progress{margin-bottom:28px}
  .actions{gap:16px}
  .primary{flex:1;padding:0 20px}
- input[type=text],input[type=email],input[type=tel],input[type=url],textarea{font-size:17px}
+ input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],textarea{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
@@ -134,7 +138,7 @@ class WebForm extends HTMLElement {
     root.append(el('style', {}, CSS), this.frame);
     this.reset();
     this.restore();
-    this.path.length ? this.show(this.path.at(-1), false) : this.intro(false);
+    this.path.length ? this.show(this.path.at(-1), false, true) : this.begin(false);
   }
 
   reset() {
@@ -147,15 +151,31 @@ class WebForm extends HTMLElement {
     this.id = newId();
   }
 
+  // A draft lives in the visitor's own browser for a week, so a half-finished form
+  // is still there on the next visit. Contact details are never kept in it.
   save() {
-    try { sessionStorage.setItem(this.store, JSON.stringify({ answers: this.answers, other: this.other, path: this.path, id: this.id, marketing: this.marketing })); } catch {}
+    const answers = { ...this.answers };
+    for (const field of this.form.fields) if (field.type === 'contact_info') for (const q of field.fields) delete answers[q.ref];
+    try { localStorage.setItem(this.store, JSON.stringify({ version: this.form.version, savedAt: Date.now(), answers, other: this.other, path: this.path, id: this.id, marketing: this.marketing })); } catch {}
+  }
+
+  forget() {
+    try { localStorage.removeItem(this.store); sessionStorage.removeItem(this.store); } catch {}
   }
 
   restore() {
     const form = this.form;
     try {
-      const draft = JSON.parse(sessionStorage.getItem(this.store) || 'null');
-      if (draft?.path?.every(ref => form.fields.some(f => f.ref === ref))) Object.assign(this, draft);
+      const draft = JSON.parse(localStorage.getItem(this.store) || 'null');
+      if (!draft || draft.version !== form.version || !(Date.now() - draft.savedAt < DRAFT_DAYS * 86_400_000)) return this.forget();
+      if (draft.path?.[0] !== form.fields[0].ref) return;
+      // Keep only the part of the path the rules still agree with.
+      const path = [draft.path[0]];
+      for (const ref of draft.path.slice(1)) {
+        if (nextRef(form, path.at(-1), pathAnswers(form, path, draft.answers || {})) !== ref) break;
+        path.push(ref);
+      }
+      Object.assign(this, { answers: draft.answers || {}, other: draft.other || {}, path, id: draft.id || this.id, marketing: draft.marketing === true });
     } catch {}
   }
 
@@ -174,6 +194,20 @@ class WebForm extends HTMLElement {
     this.progress.setAttribute('aria-valuenow', percent);
   }
 
+  begin(focus = true) { this.form.welcome ? this.intro(focus) : this.start(focus); }
+
+  // The service the visitor most likely wants: set by the page they are on, or by the
+  // element's `preselect` attribute. It is only highlighted; they still press Next.
+  start(focus = true) {
+    const form = this.form;
+    const first = form.fields[0];
+    this.path = [first.ref];
+    const hint = this.getAttribute('preselect') || Object.entries(form.pageHints || {}).find(([path]) => location.pathname.startsWith(path))?.[1];
+    const choice = hint && first.choices?.find(c => c.ref === hint || c.ref.endsWith(':' + hint));
+    if (choice && this.answers[first.ref] == null) this.answers[first.ref] = choice.ref;
+    this.show(first.ref, focus);
+  }
+
   intro(focus = true) {
     const form = this.form;
     this.path = [];
@@ -182,7 +216,7 @@ class WebForm extends HTMLElement {
     mark.innerHTML = this.form.mark || '';
     this.swap(el('div', { class: 'step center' }, mark,
       el('p', { class: 'lead', tabindex: -1 }, form.welcome.title),
-      el('div', { class: 'actions' }, el('button', { type: 'button', class: 'primary', onclick: () => { this.path = [form.fields[0].ref]; this.show(this.path[0]); } }, form.welcome.button))), focus);
+      el('div', { class: 'actions' }, el('button', { type: 'button', class: 'primary', onclick: () => this.start() }, form.welcome.button))), focus);
   }
 
   nextOf(ref) { return nextRef(this.form, ref, pathAnswers(this.form, this.path, this.answers)); }
@@ -257,8 +291,26 @@ class WebForm extends HTMLElement {
     return el('div', {}, drop, error);
   }
 
+  // A native date picker, which phones show as a wheel or calendar. "Not sure yet"
+  // keeps the form moving when the dates are not fixed.
+  date(q, labelledBy) {
+    if (q.prefill && this.answers[q.ref] === undefined && this.answers[q.prefill] !== undefined) this.answers[q.ref] = this.answers[q.prefill];
+    const unsure = this.answers[q.ref] === NOT_SURE;
+    const input = el('input', { type: 'date', min: earliestDay(), max: latestDay(), 'aria-labelledby': labelledBy, value: unsure ? '' : this.answers[q.ref] || '',
+      oninput: e => { this.answers[q.ref] = e.target.value; this.save(); } });
+    input.disabled = unsure;
+    const box = el('input', { type: 'checkbox', 'aria-label': 'Not sure yet', onchange: e => {
+      if (e.target.checked) { this.answers[q.ref] = NOT_SURE; input.value = ''; } else delete this.answers[q.ref];
+      input.disabled = e.target.checked;
+      this.save();
+    } });
+    box.checked = unsure;
+    return el('div', { class: 'date' }, input, q.flexible ? el('label', { class: 'tbd' }, box, 'Not sure yet') : null);
+  }
+
   control(q, labelledBy, advance) {
     if (q.type === 'multiple_choice' || q.type === 'dropdown') return this.choices(q, labelledBy, advance);
+    if (q.type === 'date') return this.date(q, labelledBy);
     const types = { email: 'email', phone_number: 'tel', website: 'url' };
     const set = e => { this.answers[q.ref] = e.target.value; this.save(); };
     const node = q.type === 'long_text'
@@ -268,7 +320,7 @@ class WebForm extends HTMLElement {
     return q.upload ? el('div', {}, this.upload(q), node) : node;
   }
 
-  show(ref, focus = true) {
+  show(ref, focus = true, restored = false) {
     const form = this.form;
     const field = form.fields.find(f => f.ref === ref);
     const questions = questionsOf(field);
@@ -290,7 +342,7 @@ class WebForm extends HTMLElement {
         clearTimeout(this.timer);
         let bad = -1;
         questions.forEach((q, i) => {
-          const message = problem(q, this.answers[q.ref], this.other[q.ref], q.upload && Boolean(this.file));
+          const message = problem(q, this.answers[q.ref], this.other[q.ref], q.upload && Boolean(this.file), this.answers);
           errors[i].textContent = message;
           errors[i].closest('.q').querySelectorAll('input:not([type=file]),textarea').forEach(n => n.setAttribute('aria-invalid', Boolean(message)));
           if (message && bad < 0) bad = i;
@@ -308,7 +360,7 @@ class WebForm extends HTMLElement {
       step.append(el('h2', { tabindex: -1, class: field.title.length > 90 ? 'long' : null }, rich(field.title)));
       if (field.description) step.append(el('p', { class: 'desc' }, rich(field.description)));
     }
-    const holder = el('div', { class: contact ? 'group' : null });
+    const holder = el('div', { class: contact || field.layout === 'row' ? 'group' : null });
     questions.forEach(q => {
       const id = 'l-' + q.ref;
       const heading = el(grouped ? 'h3' : 'h2', { id, tabindex: -1, class: !grouped && q.title.length > 90 ? 'long' : null }, rich(q.title), q.required ? null : el('span', { class: 'opt' }, ' (optional)'));
@@ -328,11 +380,26 @@ class WebForm extends HTMLElement {
     const submit = el('button', { type: 'submit', class: 'primary' }, last ? 'Send' : field.button || 'Next');
     this.failure = el('p', { class: 'error', role: 'alert' });
     step.append(el('div', { class: 'actions' }, submit,
-      el('button', { type: 'button', class: 'back', onclick: () => { this.path.pop(); this.save(); this.path.length ? this.show(this.path.at(-1)) : this.intro(); } }, 'Back')), this.failure);
+      this.path.length > 1 || form.welcome ? el('button', { type: 'button', class: 'back', onclick: () => { this.path.pop(); this.save(); this.path.length ? this.show(this.path.at(-1)) : this.intro(); } }, 'Back') : null), this.failure);
     // How far through is unknown on a branching form, so the bar eases towards full.
     this.setProgress(last ? 92 : Math.min(85, Math.round(100 * (1 - Math.pow(0.78, this.path.length)))));
     this.swap(step, focus);
+    if (!restored) this.track(ref);
     if (last && this.challenge) this.mountChallenge(this.challenge);
+  }
+
+  // Counts how many visitors reach each screen, so the questions that lose people can be
+  // found. Only the screen's name is sent, once per visit: no answers, no cookies, no id.
+  track(ref) {
+    const endpoint = this.getAttribute('endpoint');
+    if (!endpoint || navigator.doNotTrack === '1') return;
+    const key = `web-form-seen-${this.getAttribute('form')}`;
+    let seen = [];
+    try { seen = JSON.parse(sessionStorage.getItem(key) || '[]'); } catch {}
+    if (seen.includes(ref)) return;
+    try { sessionStorage.setItem(key, JSON.stringify([...seen, ref])); } catch {}
+    // text/plain keeps this a simple request, so the browser sends it without a preflight.
+    fetch(`${endpoint}/step`, { method: 'POST', body: JSON.stringify({ ref }), headers: { 'Content-Type': 'text/plain' }, keepalive: true }).catch(() => {});
   }
 
   // Optional and never ticked in advance.
@@ -393,7 +460,7 @@ class WebForm extends HTMLElement {
 
   finished(...extra) {
     const form = this.form;
-    try { sessionStorage.removeItem(this.store); } catch {}
+    this.forget();
     this.setProgress(null);
     const mark = el('div');
     mark.innerHTML = this.form.mark || '';
@@ -402,7 +469,11 @@ class WebForm extends HTMLElement {
   }
 
   done() {
-    this.finished();
+    // Repeat the address back, as the Typeform did, so a typo can be spotted.
+    const field = this.form.fields.flatMap(questionsOf).find(q => q.type === 'email');
+    const email = String((field && this.answers[field.ref]) || '').trim();
+    const note = this.form.thanksNote;
+    this.finished(...(note && email ? [el('p', { class: 'lead' }, note.replace('{email}', () => email))] : []));
     this.reset();
     this.dispatchEvent(new CustomEvent('web-form-sent', { bubbles: true, detail: { form: this.getAttribute('form') } }));
   }
@@ -411,7 +482,7 @@ class WebForm extends HTMLElement {
     this.finished(
       el('p', { class: 'note' }, 'Preview: nothing was sent or saved. This is what the team would receive.'),
       el('dl', { style: 'text-align:left;margin-top:12px' }, ...rows.flatMap(r => [el('dt', {}, r.question), el('dd', {}, r.answer)]), ...(this.file ? [el('dt', {}, 'Résumé file'), el('dd', {}, this.file.name)] : [])),
-      el('div', { class: 'actions' }, el('button', { type: 'button', class: 'primary', onclick: () => { this.reset(); this.intro(); } }, 'Start again')));
+      el('div', { class: 'actions' }, el('button', { type: 'button', class: 'primary', onclick: () => { this.reset(); this.begin(); } }, 'Start again')));
     this.reset();
   }
 }

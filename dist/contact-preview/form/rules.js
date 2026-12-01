@@ -50,12 +50,34 @@ export function normalizeUrl(value) {
   } catch { return null; }
 }
 
+// Dates are kept as YYYY-MM-DD, or 'tbd' when the visitor is not sure yet.
+export const NOT_SURE = 'tbd';
+const isoDay = ms => new Date(ms).toISOString().slice(0, 10);
+const validDay = text => /^\d{4}-\d{2}-\d{2}$/.test(text) && isoDay(Date.parse(text + 'T00:00:00Z')) === text;
+// A day or two of slack covers visitors whose clock is behind ours.
+export const earliestDay = (now = Date.now()) => isoDay(now - 2 * 86_400_000);
+export const latestDay = (now = Date.now()) => isoDay(now + 6 * 365 * 86_400_000);
+export const showDay = value => value === NOT_SURE ? 'Not sure yet'
+  : new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(value + 'T00:00:00Z'));
+
 // Returns a message for the visitor, or '' when the answer is acceptable.
-export function problem(q, value, otherText = '', hasFile = false) {
+// `answers` lets a last day be checked against its first day.
+export function problem(q, value, otherText = '', hasFile = false, answers = {}) {
   if (q.upload && hasFile && isEmpty(value)) return '';
   if (isEmpty(value)) {
     if (!q.required) return '';
+    if (q.type === 'date') return q.flexible ? 'Pick a date, or tick Not sure yet.' : 'Please pick a date.';
     return q.upload ? 'Attach a PDF or paste a link.' : q.type === 'multiple_choice' || q.type === 'dropdown' ? 'Please choose an option.' : 'Please answer this one.';
+  }
+  if (q.type === 'date') {
+    if (typeof value !== 'string') return 'Please pick a date.';
+    if (value === NOT_SURE) return q.flexible ? '' : 'Please pick a date.';
+    if (!validDay(value)) return 'That date looks incomplete.';
+    if (value < earliestDay()) return 'That date has already passed.';
+    if (value > latestDay()) return 'That date is too far ahead.';
+    const first = q.notBefore && answers[q.notBefore];
+    if (typeof first === 'string' && validDay(first) && value < first) return 'That is before the first day.';
+    return '';
   }
   if (q.type === 'multiple_choice' || q.type === 'dropdown') {
     const allowed = new Set(q.choices.map(c => c.ref));
@@ -95,10 +117,10 @@ export function checkSubmission(form, { path, answers = {}, other = {} }, hasFil
     for (const q of questionsOf(field)) {
       if (q.upload) uploadAsked = true;
       const value = given[q.ref];
-      const message = problem(q, value, other[q.ref], q.upload && hasFile);
+      const message = problem(q, value, other[q.ref], q.upload && hasFile, given);
       if (message) { errors.push(q.ref); continue; }
       if (isEmpty(value) || (typeof value === 'string' && !value.trim())) continue;
-      const answer = list(value).map(v => v === OTHER ? `Other: ${String(other[q.ref]).trim()}` : q.choices?.find(c => c.ref === v)?.label ?? String(v).trim()).join(', ');
+      const answer = q.type === 'date' ? showDay(value) : list(value).map(v => v === OTHER ? `Other: ${String(other[q.ref]).trim()}` : q.choices?.find(c => c.ref === v)?.label ?? String(v).trim()).join(', ');
       rows.push({ ref: q.ref, type: q.type, question: plain(q.title), answer });
     }
   }
