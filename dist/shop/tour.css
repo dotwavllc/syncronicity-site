@@ -129,8 +129,21 @@ button.tr-step:hover{background:#262626}
 .tr-beats{position:relative;display:grid;grid-template-columns:repeat(8,1fr);align-items:end;gap:6px;height:120px;border:1px solid #333;background:#141414;padding:12px 12px 0;overflow:hidden}
 .tr-beats i{background:#5c5c5c;height:calc(34% + var(--lo) * 3.4%);transition:height .2s}
 .tr-beats i.hi{background:var(--accent);height:calc(58% + var(--hi) * 4.4%)}
-.tr-beats::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;opacity:.55;animation:tr-sweep 3.2s linear infinite}
-@keyframes tr-sweep{to{left:100%}}
+.tr-beats i.now{background:#fff}
+.tr-beats{height:96px}
+/* Sound controls for the previews */
+.tr-vol{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 10px;border:1px solid var(--tr-line);background:#141414}
+.tr-vol button{flex:none;min-width:86px;background:none;border:1px solid #666;color:#fff;font:inherit;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;cursor:pointer}
+.tr-vol button[aria-pressed="true"]{background:#f1f1f1;color:#111;border-color:#f1f1f1}
+.tr-vol input{flex:1;min-width:0;accent-color:#D2A641}
+.tr-clickrow{display:flex;gap:10px;align-items:end;margin-bottom:10px}
+.tr-pick{flex:1;min-width:0;display:grid;gap:5px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tr-dim)}
+.tr-pick select{width:100%;background:#101010;border:1px solid var(--tr-line);color:#fff;font:inherit;font-size:.9rem;letter-spacing:0;text-transform:none;padding:8px}
+.tr-clickrow .button{padding:10px 14px;white-space:nowrap}
+.tr-cues button.play{background:#3a331f;color:#fff;padding-left:22px;position:relative}
+.tr-cues button.play::before{content:"";position:absolute;left:8px;top:50%;transform:translateY(-50%);border-left:7px solid var(--accent);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.tr-cues button.play[aria-pressed="true"]{background:var(--accent);color:#000}
+.tr-cues button.play[aria-pressed="true"]::before{border-left-color:#000}
 .tr-fader{display:grid;grid-template-columns:auto 1fr 50px;white-space:nowrap;align-items:center;gap:10px;margin-top:12px;font-size:.74rem;color:#cfcfcf}
 .tr-fader input{width:100%;accent-color:#D2A641}
 .tr-fader output{text-align:right;color:#fff}
@@ -193,4 +206,4 @@ body[data-variation="v47"] #tools .card:has(.has-image){grid-column:1 / -1}
 .tr-step{padding:20px 18px}
 .tr-mini{padding:20px 16px}
 }
-@media(prefers-reduced-motion:reduce){.tr-row,.tr-tags span{animation:none}.tr-beats::after{animation:none;display:none}}
+@media(prefers-reduced-motion:reduce){.tr-row,.tr-tags span{animation:none}}

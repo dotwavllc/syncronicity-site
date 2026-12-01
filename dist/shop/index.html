@@ -69,19 +69,23 @@
 <div class="tr-head"><h2 class="hl-long">Or take one piece at a time.</h2>
 <p>The parts of the template that earn their keep in anyone’s session. Each is sold on its own and drops into the set you already run.</p></div>
 <div class="tr-trio">
-<article class="tr-mini"><small>Music Cue Rack · Stage Cue Rack</small><h3>Spoken cues, ready to place</h3><p>Count-ins and section calls for the band. Standbys and warnings for the crew. Same rack design, separate destinations.</p>
+<article class="tr-mini"><small>Music Cue Rack · Stage Cue Rack</small><h3>Spoken cues, ready to place</h3><p>Count-ins and section calls for the band. Standbys and warnings for the crew. Hear a few in each of the four voices.</p>
+<div class="tr-vol" role="group" aria-label="Preview volume"><button type="button" aria-pressed="false">Sound on</button><input type="range" min="0" max="100" value="80" aria-label="Volume"></div>
 <div class="tr-seg" role="group" aria-label="Rack"><button type="button" data-cueset="music" aria-pressed="true">Music cues</button><button type="button" data-cueset="stage" aria-pressed="false">Stage cues</button></div>
 <div class="tr-seg" role="group" aria-label="Voice"><button type="button" data-voice="1" aria-pressed="true">Voice 1</button><button type="button" data-voice="2" aria-pressed="false">Voice 2</button><button type="button" data-voice="3" aria-pressed="false">Voice 3</button><button type="button" data-voice="4" aria-pressed="false">Voice 4</button></div>
 <input class="tr-find" id="cue-find" type="search" placeholder="Find a cue" aria-label="Find a cue">
 <div class="tr-cues" id="cue-list"></div>
 <p class="tr-say" id="cue-say" aria-live="polite"></p>
 <div class="tr-end"><span id="cue-count"></span><button type="button" class="tr-link" id="cue-open" data-product="Music Cue Rack">Details</button></div></article>
-<article class="tr-mini"><small>Click Rack</small><h3>A click people can live with</h3><p>Choose the sound, shape its tone, then set how hard the downbeat lands against the rest of the bar.</p>
+<article class="tr-mini"><small>Click Rack</small><h3>A click people can live with</h3><p>Pick one of the 16 sounds, press play, then set how hard the downbeat lands against the rest of the bar.</p>
+<div class="tr-vol" role="group" aria-label="Preview volume"><button type="button" aria-pressed="false">Sound on</button><input type="range" min="0" max="100" value="80" aria-label="Volume"></div>
+<div class="tr-clickrow"><label class="tr-pick">Click select<select id="click-sound"></select></label><button type="button" class="button" id="click-play" aria-pressed="false">Play click</button></div>
 <div class="tr-beats" id="click-beats" aria-hidden="true"><i class="hi"></i><i></i><i></i><i></i><i class="hi"></i><i></i><i></i><i></i></div>
 <label class="tr-fader">High accent<input type="range" min="-6" max="6" step="1" value="2" data-accent="hi"><output></output></label>
 <label class="tr-fader">Low accent<input type="range" min="-6" max="6" step="1" value="-1" data-accent="lo"><output></output></label>
-<p class="tr-say">Accents move ±6 dB each. Tone frequency and a high shelf do the rest.</p>
-<div class="tr-end"><span>Click sounds as WAV</span><button type="button" class="tr-link" data-product="Click Rack">Details</button></div></article>
+<label class="tr-fader">Tempo<input type="range" min="60" max="180" step="1" value="120" id="click-bpm"><output id="click-bpm-out"></output></label>
+<p class="tr-say">Accents move ±6 dB each. The rack adds tone and high-shelf controls.</p>
+<div class="tr-end"><span>Supplied as WAV</span><button type="button" class="tr-link" data-product="Click Rack">Details</button></div></article>
 <article class="tr-mini"><small>Tune Clip Collection</small><h3>Auto-Tune that follows the song</h3><p>Clips that set Auto-Tune for you as the arrangement plays. Each is named with the value the plug-in will show.</p>
 <div class="tr-seg" role="group" aria-label="Auto-Tune edition"><button type="button" data-edition="Real-Time Advance" aria-pressed="true">RT Advance</button><button type="button" data-edition="Real-Time X" aria-pressed="false">RT X</button></div>
 <table class="tr-cc"><tbody id="cc-rows"><tr tabindex="0" data-cc="1" aria-selected="false"><td class="tr-mono">CC 1</td><td>Retune</td></tr><tr tabindex="0" data-cc="2" aria-selected="true"><td class="tr-mono">CC 2</td><td>Key</td></tr><tr tabindex="0" data-cc="3" aria-selected="false"><td class="tr-mono">CC 3</td><td>Scale</td></tr><tr tabindex="0" data-cc="4" aria-selected="false"><td class="tr-mono">CC 4</td><td>Flex-Tune</td></tr><tr tabindex="0" data-cc="5" aria-selected="false"><td class="tr-mono">CC 5</td><td>Humanize</td></tr><tr tabindex="0" data-cc="16" aria-selected="false"><td class="tr-mono">CC 16</td><td>Target notes on / off</td></tr></tbody></table>
@@ -89,6 +93,7 @@
 <div class="tr-end"><span>Needs Auto-Tune (not included)</span><button type="button" class="tr-link" data-product="Tune Clip Collection">Details</button></div></article>
 </div>
 <div class="tr-foot"><span class="tr-chip">Ableton Live 11.3 onward and Live 12</span><span class="tr-chip">Draft $16 each</span><span class="tr-chip">All included in the Core template</span></div>
+<p class="tr-fine">Previews on this page are compressed. The products are supplied as full-quality WAV.</p>
 </div></section>
 
 <section class="section" id="tools">
