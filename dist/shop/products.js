@@ -14,7 +14,7 @@ const products = [
     "imageAlt": "Set Architect auto stem mapping screen with stem channels selected",
     "format": "Independent app, with the Light Template",
     "compat": "Supported operating-system and Ableton Live versions to be confirmed.",
-    "included": "Set Architect and the Light Template. Point it at your own template or an existing set, or let it build the Light Template for you. Review stem matching and routing, check each song, then build the set.",
+    "included": "Set Architect and the Light Template. Point it at your own template or an existing set, or let it build its default Light Template, a lite version of the Advanced Template. The Light Template is not sold separately, for now. Review stem matching and routing, check each song, then build the set.",
     "delivery": "When available, access instructions will be sent by email. Release timing and download details are to be confirmed.",
     "license": "License and activation terms will be shown before purchase. Final terms are to be confirmed.",
     "slug": "set-architect"

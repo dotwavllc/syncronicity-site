@@ -268,3 +268,7 @@ html body .modal p:not(#x):not(.draft){font-size:1.1rem}
 @media(max-width:980px){.tr-deal{margin-top:28px;padding:22px 20px}.tr-vol input{flex:1}}
 @media(max-width:600px){.tr-list,.tr-plain{grid-template-columns:1fr}.tr-go{width:100%;justify-content:space-between}}
 #tools .card-acts button{padding:6px 0;margin:0;line-height:1.2}
+
+.tr-explain{margin-top:18px;padding:16px 20px;border:1px solid var(--accent);border-radius:10px;background:rgba(210,166,65,.07)}
+.tr-explain strong{display:block;font-weight:500;color:var(--accent);margin-bottom:6px}
+.tr-explain p{margin:0;font-size:var(--fs-normal);line-height:1.5}
