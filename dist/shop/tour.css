@@ -272,3 +272,6 @@ html body .modal p:not(#x):not(.draft){font-size:1.1rem}
 .tr-explain{margin-top:18px;padding:16px 20px;border:1px solid var(--accent);border-radius:10px;background:rgba(210,166,65,.07)}
 .tr-explain strong{display:block;font-weight:500;color:var(--accent);margin-bottom:6px}
 .tr-explain p{margin:0;font-size:var(--fs-normal);line-height:1.5}
+
+/* Notify sign-up is held until the form is ready (AJ, 2026-12-02): hide every Notify me trigger. */
+[data-notify]{display:none!important}
