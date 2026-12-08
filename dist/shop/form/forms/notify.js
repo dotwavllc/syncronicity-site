@@ -8,7 +8,7 @@
 const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const ALWAYS = { op: 'always' };
 
-const TOOLS = ['Everything in the shop', 'Set Architect', 'Advanced Template', 'Set Architect + Advanced Template', 'Music Cue Rack', 'Stage Cue Rack', 'Click Rack', 'Tune Clip Collection'];
+const TOOLS = ['Everything in the shop', 'Set Architect', 'Advanced Template', 'Set Architect + Advanced Template', 'Music Cue Rack', 'Stage Cue Rack', 'Click Rack', 'Tune Clip Collection', 'Bus Line Collection'];
 const WHICH = {
   ref: 'tools', type: 'multiple_choice', title: 'Which tools should we tell you about?', required: true, multiple: true,
   choices: TOOLS.map(label => ({ ref: `tools:${slug(label)}`, label })),

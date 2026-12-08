@@ -7,7 +7,7 @@ const products = [
     "type": "app",
     "label": "App + Lite Template",
     "price": "$128",
-    "availability": "In development. First release planned.",
+    "availability": "First to release. In development.",
     "description": "Builds an Ableton Live set from your song stems. Lite Template included.",
     "art": "app",
     "image": "https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/products/set-architect/sa-promo/sa-1x1-untitledconfigurationstemmapping.png",
@@ -114,14 +114,15 @@ const products = [
     "type": "asset",
     "label": "Rack / asset",
     "price": "$16",
-    "availability": "Draft listing — not yet available",
+    "availability": "Planned — not yet available",
     "description": "Line-count and bus cues. Planned.",
     "art": "rack",
     "format": "Digital asset collection",
     "compat": "To be confirmed.",
     "included": "Planned line-count and bus-identification cues. Final contents and file formats to be confirmed.",
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
-    "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed."
+    "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
+    "slug": "bus-line-collection"
   },
   {
     "name": "MIDI Clip Generator",
