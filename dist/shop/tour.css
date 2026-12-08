@@ -287,3 +287,5 @@ html body main .pp-top h1:not(#x){margin:12px 0 20px}
 .pp-shot{display:block;width:100%;height:auto}
 .pp-facts{margin:24px 0 8px}
 @media(max-width:800px){.pp-top{grid-template-columns:1fr;gap:28px;padding-block:24px 40px}}
+/* Sign-up dialog: Next stays in reach under the long list */
+.modal.notify web-form{--web-form-bg:#202020;--web-form-stick-bottom:-30px}
