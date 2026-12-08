@@ -1,0 +1,79 @@
+/* Syncronicity — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --brand-black: #000000; /* Header bar, Contact section and the field behind the white logo. Pure black, never tinted. */
+  --brand-carbon: #1c1c1c; /* The default dark section ground on syncronicity.live (What we do, About, Rentals panel). */
+  --brand-paper: #fafafa; /* Light section ground (Artists+Clients, Featured Work, Hire a human) and body text on carbon/black. */
+  --brand-white: #ffffff; /* Nav links, outlined buttons and inline links on dark grounds; the white logo. */
+  --brand-graphite: #727272; /* Display headings and client names on paper (4.6:1). On carbon it is 3.5:1, so only for type 24px and up. */
+  --brand-ink: #1b1b1b; /* Text and links on paper (Featured Work link, captions that need full strength). */
+  --scrim: rgba(28, 28, 28, 0.8); /* Carbon at 80% laid over photography so white type reads on images (hero, Rentals). */
+  --brand-ochre: #d2a641; /* Primary accent (yellow ochre, added 2026-11-26): the accent on dark grounds. Sparingly: the main call to action, a selected filter, highlights. Never a general background. Text on it is always black (9.3:1); white is 2.3:1 and fails. Only 2.2:1 against paper, so use teal on light grounds. */
+  --brand-teal: #2a7470; /* Secondary accent (muted deep turquoise, added 2026-11-27): the accent on light grounds. Text on it is always white (5.5:1); 5.3:1 against paper. Not for dark grounds (3.1:1 on carbon): use ochre there. */
+  --surface: var(--brand-carbon); /* Section ground. Alternate dark and light sections down a page; never two grey tones side by side. */
+  --surface-deep: var(--brand-black); /* Header and closing Contact section in both themes; the page always starts and ends on black. */
+  --surface-inverse: var(--brand-paper); /* The opposite section ground, for the next band down the page and for the Highlight marker band. */
+  --ink: var(--brand-paper); /* Body copy and headings on surface. 16.3:1 on carbon, 16.5:1 on paper. */
+  --ink-strong: var(--brand-white); /* Links, nav, button labels and borders, bold emphasis (people, trust) on surface and surface-deep. */
+  --ink-muted: var(--brand-graphite); /* Display headings at rest, client names, captions. On paper 4.6:1 (any size). On carbon 3.5:1 and on black 4.4:1: 24px+ only there. */
+  --ink-inverse: var(--brand-carbon); /* Text set on surface-inverse, e.g. inside the Highlight marker band. */
+  --hairline: var(--brand-paper); /* 1px rules between service rows and under section headings. Graphite on paper is 4.6:1. */
+  --focus: var(--brand-white); /* 2px solid focus outline, offset 3px. 18:1+ on every ground it lands on. */
+  --accent: var(--brand-ochre); /* The accent fill, following the section theme: ochre on dark grounds, teal on light. For the main call to action, a selected filter and the accent Highlight band. One accent moment per view; never a section ground. */
+  --ink-on-accent: var(--brand-black); /* Text on accent: black on ochre (9.3:1), white on teal (5.5:1). Never white on ochre or black on teal. */
+  --legacy-ground: #1a1a1a; /* LEGACY (Electronic Creatives Playback Template page). Page ground of the old system. Do not use for new Syncronicity work. */
+  --legacy-card: #1e1e1e; /* LEGACY. Feature-card fill on the old EC product page. */
+  --legacy-blue: #13aeff; /* LEGACY. EC 'Basic' tier: pill button and rule. 2.5:1 under white text, a source failure kept as found. */
+  --legacy-purple: #855fe8; /* LEGACY. EC 'Basic with Tune' tier: pill button and rule. 4.4:1 under white text: bold labels only. */
+  --legacy-orange: #f26c21; /* LEGACY. EC 'Ultimate' tier: pill button and rule. 3.0:1 under white text: bold 19px+ labels only. */
+}
+[data-theme="light"] {
+  --surface: var(--brand-paper);
+  --surface-deep: var(--brand-black);
+  --surface-inverse: var(--brand-carbon);
+  --ink: var(--brand-ink);
+  --ink-strong: var(--brand-ink);
+  --ink-muted: var(--brand-graphite);
+  --ink-inverse: var(--brand-paper);
+  --hairline: var(--brand-graphite);
+  --focus: var(--brand-ink);
+  --accent: var(--brand-teal);
+  --ink-on-accent: var(--brand-white);
+}
+:root {
+  --space-1: 8px; /* Scale step 1: tight gaps inside a group (label to value, icon to text). */
+  --space-2: 16px; /* Scale step 2: gaps between related items (paragraphs, list items, card caption). */
+  --space-3: 32px; /* Scale step 3: gaps between groups inside a section. */
+  --space-4: 64px; /* Scale step 4: section padding for new work. */
+  --space-5: 96px; /* Scale step 5: large separations between major sections or page margins for new work. */
+  --space-nav: 2px; /* Vertical padding on nav links (underline sits close). */
+  --space-button-x: 16px; /* Minimum horizontal padding inside the outlined button (vertical 10px). */
+  --space-list-indent: 40px; /* Left indent of bulleted lists (Rentals+builds). */
+  --space-section: 50px; /* Top and bottom padding of a section band. */
+  --space-gutter: 112px; /* Left/right page margin at desktop; content starts here. */
+  --radius-none: 0px; /* Every button, image, card and panel. */
+  --border-hairline: 1px; /* Rules between service rows and under headings, in hairline. */
+  --border-button: 2px; /* Outlined button stroke and focus outline, in ink-strong / focus. */
+  --size-button-h: 56px; /* Minimum height of the outlined button; long labels wrap and the button grows. */
+  --size-header-h: 174px; /* Desktop header bar height at 1470px: 94px logo with padding of 1.9vw + 12px above and below. About 100px on phones. */
+  --size-logo-h: 94px; /* Maximum header logo height on desktop and tablet. */
+  /* Adobe Fonts kit leb3nny: https://use.typekit.net/leb3nny.css. Set weights explicitly; area-normal 200 renders heavy, use area-normal-light. */
+  --font-display: area-normal, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text: area-normal, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text-light: area-normal-light, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-caps: itc-avant-garde-gothic-pro, "Century Gothic", sans-serif;
+  --text-display-xl: 700 99.32px/103.29px var(--font-display); /* H1 section and page titles. Live: clamp(46px, 5.6vw + 17px, 106px); phone min(11.4vw, 58px), line height 1.08 (44.5px at 390). */
+  --text-display-l: 800 58px/64.96px var(--font-display); /* H2 hero statement and sub-section titles. Live: clamp(30px, 3.2vw + 12px, 58px); phone min(7.8vw, 36px) (30.4px at 390). */
+  --text-display-m: 500 31.35px/31.35px var(--font-display); /* H3 and H4: kickers (23.6px on phones). */
+  --text-post-title: 500 42px/47.88px var(--font-display); /* Title at the top of a Work page post (class post-title). Live: clamp(28px, 2.2vw + 13px, 42px). Same size on every post; an H2 title keeps weight 800, an H3 title 500. */
+  --text-pagination-title: 800 30px/36px var(--font-display); /* Previous and next post links. Live: clamp(20px, 1.2vw + 14px, 30px). */
+  --text-card-title: 500 24px/29.28px var(--font-display); /* Work page card titles, centred under the photo. Live: clamp(19px, 0.9vw + 12px, 24px). */
+  --text-marquee: 200 27.82px/38.95px var(--font-text-light); /* Artist names in the Artists+Clients marquee: Area Light Italic (set font-style italic), in ink-muted. 21.4px on phones. */
+  --text-lead: 500 27.82px/36.17px var(--font-text); /* Large paragraph: pull lines, service titles. 21.4px on phones. */
+  --text-body: 400 22.29px/28.98px var(--font-text); /* Main section paragraph copy. 17.2px on phones. */
+  --text-body-s: 400 18.76px/24.39px var(--font-text); /* Regular paragraphs, service descriptions and lists. 15.1px on phones. */
+  --text-nav: 700 15.82px/26.99px var(--font-text); /* Header navigation, displayed in capitals. */
+  --text-button: 700 16.15px/21px var(--font-text); /* Button labels, displayed in capitals (13.6px on phones). */
+  --text-footer: 400 20.79px/27.03px var(--font-text); /* Footer contact text (16.7px on phones); footer links 18.3px (15.6px on phones). */
+  --text-caption: 400 14px/18.2px var(--font-text); /* Image credits and small captions. */
+  --text-footer-caps: 600 20.79px/27.03px var(--font-caps); /* Footer all-capitals lines, in Avant Garde Demi. 16.7px on phones. */
+}
