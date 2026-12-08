@@ -276,7 +276,7 @@
     const d = $('#dialog'); if (d && d.open) d.close();
     slot.textContent = '';
     const f = document.createElement('web-form');
-    f.setAttribute('form', 'notify');
+    f.setAttribute('form', 'notify'); f.setAttribute('sticky-actions', '');
     f.setAttribute('endpoint', 'https://syncro-forms.aj-261.workers.dev/api/forms/notify');
     f.setAttribute('turnstile-sitekey', '0x4AAAAAAGZG9A0hUsbRPNxm'); if (choice) f.setAttribute('preselect', choice);
     slot.append(f); notify.showModal();

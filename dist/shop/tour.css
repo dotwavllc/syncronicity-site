@@ -272,3 +272,20 @@ html body .modal p:not(#x):not(.draft){font-size:1.1rem}
 .tr-explain{margin-top:18px;padding:16px 20px;border:1px solid var(--accent);border-radius:10px;background:rgba(210,166,65,.07)}
 .tr-explain strong{display:block;font-weight:500;color:var(--accent);margin-bottom:6px}
 .tr-explain p{margin:0;font-size:var(--fs-normal);line-height:1.5}
+
+/* Product page */
+.pp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:48px 56px}
+.pp-say{min-width:0}
+.pp-back{display:inline-block;padding:12px 0;margin-bottom:20px;color:#bdbdb9;font-size:.9rem}
+html body main .pp-top h1:not(#x){margin:12px 0 20px}
+.pp-lead{max-width:34em;line-height:1.5;color:#e6e6e6}
+.pp-price{margin:24px 0;font-size:28px;font-weight:700}
+.pp-price span{display:block;font-size:.95rem;font-weight:400;color:#bdbdb9}
+.pp-acts{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.pp-acts .button{background:var(--accent);color:#000;border:0;cursor:pointer}
+.pp-acts .button:hover{background:#fff}
+.pp-shot{display:block;width:100%;height:auto}
+.pp-facts{margin:24px 0 8px}
+@media(max-width:800px){.pp-top{grid-template-columns:1fr;gap:28px;padding-block:24px 40px}}
+/* Sign-up dialog: Next stays in reach under the long list */
+.modal.notify web-form{--web-form-bg:#202020;--web-form-stick-bottom:-30px}
