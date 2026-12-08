@@ -40,11 +40,12 @@
   }
 
   function clearCookies() {
-    const root = location.hostname.split('.').slice(-2).join('.');
+    const parts = location.hostname.split('.');
+    const domains = ['', ...parts.map((_, i) => `; domain=.${parts.slice(i).join('.')}`)];  // browsers ignore the ones that don't apply
     document.cookie.split(';').map(c => c.split('=')[0].trim())
       .filter(name => /^(_ga|_gid|_fbp|_fbc)/.test(name))
       .forEach(name => {
-        for (const domain of ['', `; domain=.${root}`, `; domain=${location.hostname}`])
+        for (const domain of domains)
           document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
       });
   }
