@@ -105,7 +105,8 @@
     const settings = el('button', `${FONT};background:none;border:0;padding:0;color:#ccc;text-decoration:underline;cursor:pointer`, 'Cookie settings');
     settings.type = 'button';
     settings.onclick = ask;
-    bar.append(privacy, settings);
+    const linked = document.querySelector('a[href="/privacy/"], a[href="/privacy"]');  // the page's own footer may have one
+    bar.append(...(linked ? [settings] : [privacy, settings]));
     document.body.appendChild(bar);
   }
 
