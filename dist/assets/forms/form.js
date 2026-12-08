@@ -69,6 +69,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
 .secondary{background:transparent;border:1px solid currentColor;color:inherit;padding:13px 20px;display:inline-block}
 .back{background:none;border:0;color:var(--muted);padding:12px 0}
 .back:hover{color:inherit}
+:host([sticky-actions]) .actions.stick{position:sticky;bottom:var(--web-form-stick-bottom,0);z-index:1;margin-top:24px;padding:12px 0;background:var(--web-form-bg,#222)}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .center{text-align:center}
 .center svg{width:92px;height:80px;margin:0 auto 32px;display:block}
@@ -138,6 +139,7 @@ class WebForm extends HTMLElement {
     root.append(el('style', {}, CSS), this.frame);
     this.reset();
     this.restore();
+    if (this.path.length && this.addPreselect()) this.path.length = 1;
     this.path.length ? this.show(this.path.at(-1), false, true) : this.begin(false);
   }
 
@@ -194,6 +196,16 @@ class WebForm extends HTMLElement {
     this.progress.setAttribute('aria-valuenow', percent);
   }
 
+  addPreselect() {
+    const first = this.form.fields[0];
+    const hint = this.getAttribute('preselect');
+    const choice = hint && first.multiple && first.choices?.find(c => c.ref === hint || c.ref.endsWith(':' + hint));
+    const picked = [].concat(this.answers[first.ref] ?? []);
+    if (!choice || picked.includes(choice.ref)) return false;
+    this.answers[first.ref] = [...picked, choice.ref];
+    return true;
+  }
+
   begin(focus = true) { this.form.welcome ? this.intro(focus) : this.start(focus); }
 
   // The service the visitor most likely wants: set by the page they are on, or by the
@@ -204,7 +216,7 @@ class WebForm extends HTMLElement {
     this.path = [first.ref];
     const hint = this.getAttribute('preselect') || Object.entries(form.pageHints || {}).find(([path]) => location.pathname.startsWith(path))?.[1];
     const choice = hint && first.choices?.find(c => c.ref === hint || c.ref.endsWith(':' + hint));
-    if (choice && this.answers[first.ref] == null) this.answers[first.ref] = choice.ref;
+    if (choice && this.answers[first.ref] == null) this.answers[first.ref] = first.multiple ? [choice.ref] : choice.ref;
     this.show(first.ref, focus);
   }
 
@@ -225,6 +237,7 @@ class WebForm extends HTMLElement {
     const options = q.other ? [...q.choices, { ref: OTHER, label: 'Other' }] : q.choices;
     const list = el('div', { class: 'choices' + (options.length > 3 && options.every(o => o.label.length < 32) ? ' two' : ''), role: q.multiple ? 'group' : 'radiogroup', 'aria-labelledby': labelledBy });
     const other = el('input', { type: 'text', class: 'other', maxlength: 300, placeholder: 'Tell us what you mean', 'aria-label': 'Other', value: this.other[q.ref] || '', oninput: e => { this.other[q.ref] = e.target.value; this.save(); } });
+    if (q.multiple && this.answers[q.ref] != null) this.answers[q.ref] = [].concat(this.answers[q.ref]).filter(ref => options.some(o => o.ref === ref));
     const sync = () => {
       const picked = [].concat(this.answers[q.ref] ?? []);
       list.querySelectorAll('button').forEach((b, i) => {
@@ -379,7 +392,7 @@ class WebForm extends HTMLElement {
     }
     const submit = el('button', { type: 'submit', class: 'primary' }, last ? 'Send' : field.button || 'Next');
     this.failure = el('p', { class: 'error', role: 'alert' });
-    step.append(el('div', { class: 'actions' }, submit,
+    step.append(el('div', { class: last ? 'actions' : 'actions stick' }, submit,
       this.path.length > 1 || form.welcome ? el('button', { type: 'button', class: 'back', onclick: () => { this.path.pop(); this.save(); this.path.length ? this.show(this.path.at(-1)) : this.intro(); } }, 'Back') : null), this.failure);
     // How far through is unknown on a branching form, so the bar eases towards full.
     this.setProgress(last ? 92 : Math.min(85, Math.round(100 * (1 - Math.pow(0.78, this.path.length)))));
