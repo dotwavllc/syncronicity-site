@@ -9,7 +9,7 @@ import { OTHER, NOT_SURE, MAX_FILE_BYTES, earliestDay, latestDay, questionsOf, n
 
 const DRAFT_DAYS = 7;
 
-const AUTOCOMPLETE = { 'First name': 'given-name', 'Last name': 'family-name', 'Phone number': 'tel', Email: 'email', Company: 'organization' };
+const AUTOCOMPLETE = { 'Your name': 'name', 'First name': 'given-name', 'Last name': 'family-name', 'Phone number': 'tel', Email: 'email', Company: 'organization' };
 
 const CSS = `
 :host{display:block;width:100%}
@@ -57,7 +57,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
 .drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .file{position:absolute;width:1px;height:1px;opacity:0}
 .file:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}
-.error{color:var(--accent);font-size:15px;margin-top:8px}
+.error{color:var(--web-form-error,var(--accent));font-size:15px;margin-top:8px}
 .error:empty{margin:0}
 .actions{display:flex;align-items:center;gap:24px;margin-top:36px;flex-wrap:wrap}
 .primary,.secondary,.back{font-family:inherit;font-size:13px;font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:.07em;border-radius:0;cursor:pointer}
