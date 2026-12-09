@@ -67,3 +67,8 @@
   .hmw-cta{flex-direction:column;align-items:flex-start}
 }
 .hmw section[id]{scroll-margin-top:56px}
+.hmw-gallery{grid-template-columns:repeat(5,minmax(0,1fr))}
+.hmw-pair{display:grid;grid-template-columns:1fr 1fr;margin:0 0 40px}
+.hmw-pair .hmw-photo{margin:0}
+.hmw-pair img{aspect-ratio:4/3}
+@media(max-width:750px){.hmw-gallery{grid-template-columns:1fr 1fr}.hmw-gallery figure:first-child{grid-column:1/-1}.hmw-gallery figure:first-child img{aspect-ratio:4/3}.hmw-pair{grid-template-columns:1fr}}
