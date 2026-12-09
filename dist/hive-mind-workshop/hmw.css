@@ -139,3 +139,44 @@
 .hmw-row3 figcaption{color:#9c9c9c;font-size:.76rem;margin-top:10px}
 .hmw-photo-wide img{object-position:center 35%}
 @media(max-width:750px){.hmw-row3{grid-template-columns:1fr 1fr}.hmw-row3 figure:first-child{grid-column:1/-1}}
+/* Round 8: photos spread through the page, topics carousel, two big rig photos */
+.hmw-photo-tall img{aspect-ratio:16/10;object-position:center 45%}
+.hmw-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hmw-split .tr-head{margin:0}
+.hmw-split-text{display:block}
+.hmw-split-photo{margin:0}
+.hmw-split-photo img{aspect-ratio:4/5;object-position:center 40%}
+.hmw-pair-days{margin:8px 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hmw-pair-days figure{margin:0}
+.hmw-pair-days img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+.hmw-pair-days figcaption{color:#9c9c9c;font-size:.76rem;margin-top:10px}
+.hmw-carousel{margin-top:40px;border-top:1px solid #555;padding-top:28px}
+.hmw-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,560px);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;outline:none}
+.hmw-track::-webkit-scrollbar{display:none}
+.hmw-card{display:block;scroll-snap-align:start;border-top:0;padding:0;background:#151515}
+.hmw-card>img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.hmw-card>small{display:block;padding:22px 24px 0}
+.hmw-card>div{padding:8px 24px 28px}
+.hmw-card ul{columns:auto}
+.hmw-car-nav{display:flex;align-items:center;gap:18px;margin-top:22px}
+.hmw-car-nav button{width:44px;height:44px;border:1px solid #666;background:none;color:#fff;font-size:1.1rem;cursor:pointer}
+.hmw-car-nav button:hover{border-color:#fff}
+.hmw-car-nav button:disabled{opacity:.3;cursor:default}
+.hmw-car-nav span{font-size:.78rem;letter-spacing:.07em;color:#aaa;font-weight:700}
+.hmw-rigduo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:40px}
+.hmw-rigduo figure{margin:0}
+.hmw-rigduo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hmw-photo-first{margin:0 0 40px}
+.hmw-end{position:relative;overflow:hidden}
+.hmw-end-bg{position:absolute;inset:0;z-index:0}
+.hmw-end-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.38}
+.hmw-end .hero-content{position:relative;z-index:1}
+.hmw .story-art img{object-position:28% 35%}
+@media(max-width:750px){
+  .hmw-split{grid-template-columns:1fr;gap:28px}
+  .hmw-track{grid-auto-columns:86%}
+  .hmw-rigduo{grid-template-columns:1fr}
+  .hmw-rigduo img{aspect-ratio:4/3}
+  .hmw .story-art img{object-position:22% 30%}
+}
+.hmw-split .tr-head{display:block}.hmw-split .tr-head h2{margin-bottom:20px}
