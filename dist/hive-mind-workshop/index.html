@@ -10,10 +10,10 @@
 <!-- Hero visual: placeholder built from brand colour and type. Swap this one element for a real image or video later. -->
 <div class="hmw-visual hmw-visual-photo" aria-hidden="true"><img src="https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/hivemind-workshop/hmw-team-stage.jpg" alt="" fetchpriority="high"></div>
 <div class="hero-content">
-<div class="eyebrow">Syncronicity / Workshop</div>
+<div class="eyebrow">Syncronicity / Workshop series</div>
 <h1>The HiveMind Workshop</h1>
 <p class="intro">A live playback accelerator weekend</p>
-<p class="hmw-lede">Taught by the Syncronicity team: working playback engineers, programmers and music directors who run today’s tours.</p>
+<p class="hmw-lede">A series of workshops from a team of industry pros: the playback engineers, programmers and music directors running today’s tours. This weekend is the first.</p>
 <p class="hmw-when"><span data-event="where"></span> · <span data-event="when"></span></p>
 <div class="actions"><a class="button" data-register href="#register">Register on Luma</a><a class="textlink" href="#weekend">See the weekend</a></div></div></section>
 
@@ -26,7 +26,12 @@
 <figure><img src="https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/hivemind-workshop/hmw-team-laptop.jpg" alt="A Syncronicity engineer working on a laptop at the playback station"></figure>
 <figure><img src="https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/hivemind-workshop/hmw-team-engineer.jpg" alt="A Syncronicity playback engineer at her workstation side stage"></figure>
 </div>
-<div class="wrap"><p class="hmw-strip-cap">The Syncronicity team at work: side stage, behind the rig and at the playback desk.</p></div>
+<div class="hmw-strip hmw-strip-3">
+<figure><img src="https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/hivemind-workshop/hmw-team-sidestage-rig.jpg" alt="A Syncronicity engineer at a playback rig side stage before an arena show" loading="lazy"></figure>
+<figure><img src="https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/hivemind-workshop/hmw-team-arena-rigs.jpg" alt="Two Syncronicity engineers behind their playback rigs in an arena" loading="lazy"></figure>
+<figure><img src="https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/hivemind-workshop/hmw-team-stage-build.jpg" alt="A Syncronicity engineer building a playback rig on stage during load-in" loading="lazy"></figure>
+</div>
+<div class="wrap"><p class="hmw-strip-cap">The team teaching the series, at work: on stage, behind the rig and at the playback desk.</p></div>
 </section>
 
 <section class="tr" id="what">
@@ -34,10 +39,10 @@
 <div class="tr-bar"><span>01 / What it is</span><span></span></div>
 <div class="tr-head"><h2 class="hl-long">Part workshop, part state of the union.</h2>
 <div class="hmw-copy">
-<p>Three days in Los Angeles with the people who build and run playback for touring and pop artists. Everyone teaching is doing this work right now, on real shows, for real artists. We’ll take apart how professionals actually work right now: playback systems, live vocal effects, MIDI and audio networking, AI workflows, music direction, sound design and rigs.</p>
+<p>Three days in Los Angeles with a team of industry pros who build and run playback for touring and pop artists. Everyone teaching is doing this work right now, on real shows, for real artists. We’ll take apart how professionals actually work right now: playback systems, live vocal effects, MIDI and audio networking, AI workflows, music direction, sound design and rigs.</p>
 <p>Expect rig breakdowns, hands-on clinics, product and workflow demonstrations, and honest conversations between engineers and music directors about the choices that serve the music.</p>
 <p>The prep stays backstage all year. For one weekend, we’re putting it on the table.</p>
-<p>This is the first HiveMind Workshop in a series. Each one goes deep with a working room of professionals.</p></div></div>
+<p>This is the first HiveMind Workshop in a series. Each one is delivered by the same working team and goes deep on one part of the job, with a room of professionals.</p></div></div>
 </div></section>
 
 <section class="tr" id="weekend">
@@ -56,7 +61,7 @@
 <div class="hmw-day-col"><b>Hands-on</b><ul><li>Session workflows and case studies, worked through together</li><li>Sound design for playback that sits with a live band</li><li>Planning how it all fits your own rig</li></ul></div>
 <div class="hmw-day-col"><b>Talks</b><ul><li>Music directors on running the band and the playback</li><li>Roundtable: playback decisions in service of the music</li></ul></div></article>
 </div>
-<figure class="hmw-photo hmw-photo-wide" data-photo="room"><figcaption>A past Syncronicity studio session</figcaption></figure>
+<div class="hmw-pair hmw-pair-teach"><figure class="hmw-photo" data-photo="teach"><figcaption>Teaching a playback class, session up on the screen</figcaption></figure><figure class="hmw-photo" data-photo="studio"><figcaption>A Syncronicity studio session earlier this year</figcaption></figure></div>
 <p class="tr-fine">Working schedule: sessions and speakers are confirmed closer to the date. Partners and speakers are announced as they’re confirmed.</p>
 <div class="hmw-cta"><p>Seats go to working professionals. Registration is reviewed.</p><a class="button" data-register href="#register">Register on Luma</a></div>
 </div></section>
@@ -187,7 +192,8 @@ const EVENT = {
 
 // Photos: R2 URLs once AJ approves each picture. Empty slots stay hidden.
 const PHOTOS = {
-  room:    { src: 'https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/hivemind-workshop/hmw-session-ableton.jpg', alt: 'Workshop attendees following along in Ableton Live on their laptops' },
+  teach:   { src: 'https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/hivemind-workshop/hmw-aj-teaching.jpg', alt: 'A Syncronicity lead teaching a class, pointing to an Ableton Live session on the screen' },
+  studio:  { src: 'https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/hivemind-workshop/hmw-studio-session.jpg', alt: 'A Syncronicity engineer working in Ableton Live during a studio session' },
   people1: { src: 'https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/hivemind-workshop/hmw-session-laptop.jpg', alt: 'An engineer working on a laptop at a studio desk' },
   people2: { src: 'https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/hivemind-workshop/hmw-session-couch.jpg', alt: 'Session attendees on a sofa working on laptops' },
   rig1:    { src: 'https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/hivemind-workshop/hmw-rig-stack.jpg', alt: 'A Syncronicity playback rack with interfaces above a stage box' },

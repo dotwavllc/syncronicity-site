@@ -116,3 +116,9 @@
   .hmw-rigpoints{grid-template-columns:1fr}
   .hmw-strip2{grid-template-columns:1fr 1fr}
 }
+
+/* Second team row and the teaching pair (AJ, 2026-12-09) */
+.hmw-strip-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hmw-strip-3 img{aspect-ratio:4/3}
+.hmw-pair-teach{margin:40px 0 0;gap:8px}
+@media(max-width:750px){.hmw-strip-3{grid-template-columns:1fr 1fr}.hmw-strip-3 figure:last-child{grid-column:1/-1}}
