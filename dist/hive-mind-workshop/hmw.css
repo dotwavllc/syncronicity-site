@@ -128,3 +128,14 @@
 .hmw-roles p{margin:0;color:#bdbdbd;font-size:.9rem;line-height:1.5}
 .hmw-roles b{display:block;color:#fff;font-weight:600;margin-bottom:6px;letter-spacing:.01em}
 @media(max-width:750px){.hmw-roles{grid-template-columns:1fr;gap:16px}}
+/* Round 6: solo studio photo, evening row */
+.hmw-solo{margin:40px 0 0}
+.hmw-solo .hmw-photo{margin:0}
+.hmw-solo img{aspect-ratio:16/9}
+.hmw-day-eve .hmw-day-head small{color:#d2a641}
+.hmw-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:40px 0 0}
+.hmw-row3 figure{margin:0}
+.hmw-row3 img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hmw-row3 figcaption{color:#9c9c9c;font-size:.76rem;margin-top:10px}
+.hmw-photo-wide img{object-position:center 35%}
+@media(max-width:750px){.hmw-row3{grid-template-columns:1fr 1fr}.hmw-row3 figure:first-child{grid-column:1/-1}}
