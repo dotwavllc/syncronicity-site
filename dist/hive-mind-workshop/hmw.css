@@ -1,0 +1,25 @@
+/* Hive Mind Workshop page. Builds on /shop/shop.css and /shop/tour.css; only what this page adds. */
+/* One accent moment per view: the hero's Apply button. Section labels stay neutral here. */
+.hmw .tr-bar{color:#aaa}
+.hmw .tr-bar span:last-child{font-weight:400;letter-spacing:.04em;text-transform:none}
+.hmw-when{margin-top:18px;font-size:.95rem;letter-spacing:.04em;color:#d2d2d2}
+.hmw-copy p{color:#d2d2d2;line-height:1.5;max-width:560px}
+.hmw-copy p+p{margin-top:14px}
+.hmw-copy .actions{margin-top:28px}
+
+.hmw-topics,.hmw-days{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid #555}
+.hmw-topics{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.hmw-days{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hmw-topics li,.hmw-days li{padding:28px 28px 32px 0;border-bottom:1px solid #555}
+.hmw-topics h3,.hmw-days h3{font-weight:500;letter-spacing:-.018em;font-size:1.3rem;line-height:1.2;margin:0 0 10px}
+.hmw-topics p,.hmw-days p{color:#c8c8c8;font-size:.95rem;line-height:1.45;margin:0;max-width:340px}
+.hmw-days small{display:block;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#aaa;margin-bottom:12px}
+
+.hmw-end{min-height:0;padding-block:96px}
+.hmw-end-h{font-size:clamp(34px,5vw,64px);line-height:1.08;letter-spacing:-.035em;margin:0 0 28px}
+
+@media(max-width:750px){
+  .hmw-days{grid-template-columns:1fr}
+  .hmw-topics li,.hmw-days li{padding-right:0}
+  .hmw-end{padding-block:64px}
+}
