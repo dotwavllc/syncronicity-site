@@ -45,9 +45,9 @@ const products = [
     "art": "bundle",
     "format": "App + template bundle",
     "compat": "Supported operating-system and Ableton Live versions to be confirmed.",
-    "included": "Set Architect (with the Lite Template) and the Advanced Template. Planned: Oaktone Line Check Lite and Oaktone TAZ Lite. Final package to be confirmed.",
+    "included": "Set Architect (with the Lite Template) and the Advanced Template. Final package to be confirmed.",
     "delivery": "When available, access instructions will be sent by email. Release timing and delivery details are to be confirmed.",
-    "license": "Component and partner license terms will be shown before purchase. Final terms are to be confirmed.",
+    "license": "License terms will be shown before purchase. Final terms are to be confirmed.",
     "slug": "set-architect-advanced-template"
   },
   {
