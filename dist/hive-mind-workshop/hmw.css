@@ -210,3 +210,14 @@
 .hmw-pair-days img[src*="teaching-screen"]{object-position:50% 75%}
 .hmw-what .hmw-photo-tall img{object-position:60% 45%}
 .hmw-photo-band img{object-position:65% 40%}
+/* Round 13: JT photo left of the copy; arena shot full-bleed hero; one photo per day under its heading */
+.hmw-what{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+.hmw-what .hmw-photo-tall{order:-1;margin:8px 0 0}
+.hmw-bleed{width:100vw;max-width:none;margin:48px 0 0 calc(50% - 50vw)}
+.hmw-bleed img{aspect-ratio:auto;height:min(78vh,760px);width:100%;object-fit:cover;object-position:62% 42%}
+.hmw-day-photo{margin:22px 0 0}
+.hmw-day-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hmw-day-photo img[src*="handson-rig"]{object-position:35% 0%}
+.hmw-day-photo img[src*="teaching-screen"]{object-position:50% 70%}
+@media(max-width:900px){.hmw-what{grid-template-columns:1fr}.hmw-what .hmw-photo-tall{order:0}}
+@media(max-width:750px){.hmw-bleed img{height:auto;aspect-ratio:4/3}.hmw-day-photo img{aspect-ratio:4/3}}
