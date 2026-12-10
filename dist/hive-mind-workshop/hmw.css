@@ -193,3 +193,14 @@
 .hmw-what{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:56px;align-items:start}
 .hmw-what .hmw-photo-tall{margin:8px 0 0;max-width:none}
 @media(max-width:900px){.hmw-what{grid-template-columns:1fr;gap:32px}.hmw-what .hmw-photo-tall{max-width:460px}}
+/* Round 11 (2026-12-09): one shape system for photos. Portraits 4:5, people shots 3:2, wide bands 16:9 (3:2 on phones) */
+.hmw-strip img[src*="team-rig-v2"]{object-position:64% 50%}
+.hmw-photo-band img,.hmw-photo-wide img{aspect-ratio:16/9}
+.hmw-photo-band,.hmw-photo-wide{max-width:960px;margin-left:auto;margin-right:auto}
+.hmw-track{grid-auto-columns:min(78%,400px)}
+.hmw-card>img{aspect-ratio:4/5}
+.hmw-card>img[src*="engineer-silhouette"]{object-position:36% 50%}
+.hmw-pair-days img,.hmw-rigduo img{aspect-ratio:4/5}
+#who .hmw-photo img{aspect-ratio:3/2}
+@media(max-width:1024px){.hmw-photo-band img{aspect-ratio:16/9}.hmw-pair-days img{aspect-ratio:4/5}}
+@media(max-width:750px){.hmw-photo-band img,.hmw-photo-wide img{aspect-ratio:3/2}.hmw-rigduo img,.hmw-pair-days img{aspect-ratio:4/5}.hmw-track{grid-auto-columns:80%}}
