@@ -180,3 +180,12 @@
   .hmw .story-art img{object-position:22% 30%}
 }
 .hmw-split .tr-head{display:block}.hmw-split .tr-head h2{margin-bottom:20px}
+/* Round 9: calmer photo scaling */
+.hmw-photo-tall{max-width:560px;margin-left:auto;margin-right:0}
+.hmw-photo-tall img{aspect-ratio:4/5;object-position:center 40%}
+.hmw-photo-band img{aspect-ratio:21/9;object-position:center 45%}
+.hmw-pair-days{max-width:880px;margin:16px auto}
+.hmw-pair-days img{aspect-ratio:4/5;object-position:center center}
+@media(max-width:1024px){.hmw-photo-band img{aspect-ratio:16/9}}
+@media(max-width:750px){.hmw-photo-tall{max-width:none}.hmw-pair-days img{aspect-ratio:3/4}}
+.hmw-photo-tall{max-width:460px}
