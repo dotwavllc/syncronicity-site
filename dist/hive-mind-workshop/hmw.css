@@ -221,3 +221,20 @@
 .hmw-day-photo img[src*="teaching-screen"]{object-position:50% 70%}
 @media(max-width:900px){.hmw-what{grid-template-columns:1fr}.hmw-what .hmw-photo-tall{order:0}}
 @media(max-width:750px){.hmw-bleed img{height:auto;aspect-ratio:4/3}.hmw-day-photo img{aspect-ratio:4/3}}
+
+/* Round 14: artists */
+.hmw-credits{margin:14px 0 0;font-size:1.02rem;line-height:1.45;color:#e9e9e9;max-width:640px}
+.hmw-credits a{color:#d2a641;text-decoration:underline;text-underline-offset:3px}
+.hmw-wall{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 0;font-size:clamp(1.35rem,2.6vw,2.25rem);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.hmw-wall li{color:#f2f2f2}
+.hmw-wall li:not(:last-child)::after{content:"/";color:#d2a641;margin:0 .45em;font-weight:400}
+.hmw-stories-head{display:flex;justify-content:space-between;align-items:baseline;margin:56px 0 18px;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#aaa}
+.hmw-stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hmw-story{display:block;color:inherit;text-decoration:none}
+.hmw-story img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:12px;transition:opacity .2s}
+.hmw-story:hover img{opacity:.85}
+.hmw-story small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#d2a641}
+.hmw-story span{display:block;margin-top:4px;font-size:1.05rem;line-height:1.3}
+.hmw-story:hover span{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.hmw-stories{grid-template-columns:1fr 1fr}}
+@media(max-width:750px){.hmw-wall{font-size:1.3rem}.hmw-stories{gap:14px}}
