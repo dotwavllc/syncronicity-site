@@ -1,0 +1,223 @@
+/* Hive Mind Workshop page. Builds on /shop/shop.css and /shop/tour.css; only what this page adds. */
+/* One accent moment per view: the hero's Apply button. Section labels stay neutral here. */
+.hmw .tr-bar{color:#aaa}
+.hmw .tr-bar span:last-child{font-weight:400;letter-spacing:.04em;text-transform:none}
+.hmw-when{margin-top:18px;font-size:.95rem;letter-spacing:.04em;color:#d2d2d2}
+.hmw-copy p{color:#d2d2d2;line-height:1.5;max-width:560px}
+.hmw-copy p+p{margin-top:14px}
+.hmw-copy .actions{margin-top:28px}
+
+.hmw-topics,.hmw-days{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid #555}
+.hmw-topics{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.hmw-days{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hmw-topics li,.hmw-days li{padding:28px 28px 32px 0;border-bottom:1px solid #555}
+.hmw-topics h3,.hmw-days h3{font-weight:500;letter-spacing:-.018em;font-size:1.3rem;line-height:1.2;margin:0 0 10px}
+.hmw-topics p,.hmw-days p{color:#c8c8c8;font-size:.95rem;line-height:1.45;margin:0;max-width:340px}
+.hmw-days small{display:block;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#aaa;margin-bottom:12px}
+
+.hmw-end{min-height:0;padding-block:96px}
+.hmw-end-h{font-size:clamp(34px,5vw,64px);line-height:1.08;letter-spacing:-.035em;margin:0 0 28px}
+
+@media(max-width:750px){
+  .hmw-days{grid-template-columns:1fr}
+  .hmw-topics li,.hmw-days li{padding-right:0}
+  .hmw-end{padding-block:64px}
+}
+
+/* Placeholder hero visual: one swappable element, brand neutrals only */
+.hmw-hero{position:relative;isolation:isolate}
+.hmw-visual{position:absolute;inset:0 0 0 auto;width:min(52%,720px);z-index:0;opacity:.9;pointer-events:none}
+.hmw-visual svg,.hmw-visual img,.hmw-visual video{width:100%;height:100%;display:block;object-fit:cover}
+.hmw-hero .hero-content{z-index:2}
+@media(max-width:750px){.hmw-visual{width:100%;opacity:.28}}
+
+/* Longer page: in-page nav, day lists, topic rows, steps, photos, repeated calls to action */
+.hmw-nav{top:0}
+.hmw-nav a b{color:#aaa}
+.hmw-days li>p{margin-bottom:14px}
+.hmw-days ul,.hmw-topic ul{margin:0;padding-left:1.1em;color:#c8c8c8;font-size:.95rem;line-height:1.5}
+.hmw-days ul li,.hmw-topic ul li{padding:0;border:0;margin:0 0 6px}
+.hmw-topic{display:grid;grid-template-columns:80px minmax(0,1fr);gap:24px;padding:36px 0;border-top:1px solid #555}
+.hmw-topic small,.hmw-steps small{font-size:.74rem;font-weight:700;letter-spacing:.07em;color:#aaa}
+.hmw-topic h3{font-weight:500;letter-spacing:-.018em;font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.15;margin:0 0 12px}
+.hmw-topic>div>p{color:#d2d2d2;max-width:640px;margin:0 0 16px;line-height:1.5}
+.hmw-topic ul{max-width:720px;columns:2 320px;column-gap:40px}
+.hmw-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:44px;padding:28px 0 0;border-top:1px solid #555}
+.hmw-cta p{margin:0;color:#d2d2d2}
+.hmw-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #555}
+.hmw-steps li{padding:28px 28px 28px 0;border-bottom:1px solid #555}
+.hmw-steps h3{font-weight:500;font-size:1.3rem;margin:10px 0 8px}
+.hmw-steps p{color:#c8c8c8;margin:0;font-size:.95rem;line-height:1.45}
+.hmw-note{margin:32px 0 0;max-width:680px;color:#d2d2d2;line-height:1.55}
+.hmw-note b{display:block;color:#f5f5f5;margin-bottom:4px}
+.hmw-fit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #555}
+.hmw-fit li{padding:24px 28px 24px 0;border-bottom:1px solid #555;color:#c8c8c8;line-height:1.5}
+.hmw-fit b{display:block;color:#f5f5f5;font-size:1.1rem;font-weight:500;margin-bottom:8px}
+.hmw-photo{margin:40px 0 0}
+.hmw-photo img{display:block;width:100%;height:auto;object-fit:cover}
+.hmw-photo figcaption{color:#9c9c9c;font-size:.76rem;margin-top:10px}
+.hmw-photo-wide img{aspect-ratio:21/9}
+.hmw-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.hmw-gallery .hmw-photo{margin:0}
+.hmw-gallery img{aspect-ratio:4/5}
+@media(max-width:750px){
+  .hmw-topic{grid-template-columns:1fr;gap:8px;padding:28px 0}
+  .hmw-steps,.hmw-fit{grid-template-columns:1fr}
+  .hmw-gallery{grid-template-columns:1fr 1fr}
+  .hmw-cta{flex-direction:column;align-items:flex-start}
+}
+.hmw section[id]{scroll-margin-top:56px}
+.hmw-gallery{grid-template-columns:repeat(5,minmax(0,1fr))}
+.hmw-pair{display:grid;grid-template-columns:1fr 1fr;margin:0 0 40px}
+.hmw-pair .hmw-photo{margin:0}
+.hmw-pair img{aspect-ratio:4/3}
+@media(max-width:750px){.hmw-gallery{grid-template-columns:1fr 1fr}.hmw-gallery figure:first-child{grid-column:1/-1}.hmw-gallery figure:first-child img{aspect-ratio:4/3}.hmw-pair{grid-template-columns:1fr}}
+/* Round 4: hero photo, team strip, day-by-day with hands-on and talks */
+.hmw-visual-photo{opacity:1}
+.hmw-visual-photo img{object-position:center 40%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.hmw-lede{margin-top:14px;max-width:520px;color:#d2d2d2;line-height:1.5}
+.hmw-team{background:#111}
+.hmw-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.hmw-strip figure{margin:0}
+.hmw-strip img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hmw-strip-cap{color:#9c9c9c;font-size:.76rem;margin:10px 0 0;padding-bottom:4px}
+.hmw-daylist{border-top:1px solid #555}
+.hmw-day{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding:32px 0;border-bottom:1px solid #555}
+.hmw-day-head small{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#aaa}
+.hmw-day-head h3{font-weight:500;letter-spacing:-.018em;font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.15;margin:10px 0}
+.hmw-day-head p{color:#c8c8c8;margin:0;line-height:1.45}
+.hmw-day-col b{display:block;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#f5f5f5;margin:4px 0 12px}
+.hmw-day-col ul{margin:0;padding-left:1.1em;color:#c8c8c8;font-size:.95rem;line-height:1.5}
+.hmw-day-col li{margin:0 0 6px}
+@media(max-width:750px){
+  .hmw-visual-photo{opacity:.22}
+  .hmw-visual-photo img{-webkit-mask-image:none;mask-image:none}
+  .hmw-strip{grid-template-columns:1fr 1fr}
+  .hmw-day{grid-template-columns:1fr;gap:18px}
+}
+/* Round 5: rigs bento, rig points, small strip */
+.hmw-bento{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,300px));gap:8px}
+.hmw-bento figure{margin:0;position:relative;overflow:hidden}
+.hmw-bento img{display:block;width:100%;height:100%;object-fit:cover}
+.hmw-bento .hmw-b-big{grid-row:1/3}
+.hmw-bento figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:.76rem;color:#eee;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.hmw-rigpoints{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #555}
+.hmw-rigpoints li{padding:24px 24px 24px 0;border-bottom:1px solid #555}
+.hmw-rigpoints b{display:block;color:#f5f5f5;font-weight:500;font-size:1.15rem;margin-bottom:8px}
+.hmw-rigpoints p{margin:0;color:#c8c8c8;font-size:.95rem;line-height:1.45}
+.hmw-strip2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:32px}
+.hmw-strip2 figure{margin:0}
+.hmw-strip2 img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+@media(max-width:750px){
+  .hmw-bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .hmw-bento .hmw-b-big{grid-column:1/-1;grid-row:auto}
+  .hmw-bento .hmw-b-big img{aspect-ratio:4/5}
+  .hmw-bento figure:not(.hmw-b-big) img{aspect-ratio:1}
+  .hmw-rigpoints{grid-template-columns:1fr}
+  .hmw-strip2{grid-template-columns:1fr 1fr}
+}
+
+/* Second team row and the teaching pair (AJ, 2026-12-09) */
+.hmw-strip-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hmw-strip-3 img{aspect-ratio:4/3}
+.hmw-pair-teach{margin:40px 0 0;gap:8px}
+@media(max-width:750px){.hmw-strip-3{grid-template-columns:1fr 1fr}.hmw-strip-3 figure:last-child{grid-column:1/-1}}
+/* Team roles under the photo strips (2026-12-09) */
+.hmw-strip+.hmw-strip{margin-top:0}
+.hmw-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:22px 0 34px;border-top:1px solid #2a2a2a;margin-top:14px}
+.hmw-roles p{margin:0;color:#bdbdbd;font-size:.9rem;line-height:1.5}
+.hmw-roles b{display:block;color:#fff;font-weight:600;margin-bottom:6px;letter-spacing:.01em}
+@media(max-width:750px){.hmw-roles{grid-template-columns:1fr;gap:16px}}
+/* Round 6: solo studio photo, evening row */
+.hmw-solo{margin:40px 0 0}
+.hmw-solo .hmw-photo{margin:0}
+.hmw-solo img{aspect-ratio:16/9}
+.hmw-day-eve .hmw-day-head small{color:#d2a641}
+.hmw-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:40px 0 0}
+.hmw-row3 figure{margin:0}
+.hmw-row3 img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hmw-row3 figcaption{color:#9c9c9c;font-size:.76rem;margin-top:10px}
+.hmw-photo-wide img{object-position:center 35%}
+@media(max-width:750px){.hmw-row3{grid-template-columns:1fr 1fr}.hmw-row3 figure:first-child{grid-column:1/-1}}
+/* Round 8: photos spread through the page, topics carousel, two big rig photos */
+.hmw-photo-tall img{aspect-ratio:16/10;object-position:center 45%}
+.hmw-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hmw-split .tr-head{margin:0}
+.hmw-split-text{display:block}
+.hmw-split-photo{margin:0}
+.hmw-split-photo img{aspect-ratio:4/5;object-position:center 40%}
+.hmw-pair-days{margin:8px 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hmw-pair-days figure{margin:0}
+.hmw-pair-days img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+.hmw-pair-days figcaption{color:#9c9c9c;font-size:.76rem;margin-top:10px}
+.hmw-carousel{margin-top:40px;border-top:1px solid #555;padding-top:28px}
+.hmw-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,560px);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;outline:none}
+.hmw-track::-webkit-scrollbar{display:none}
+.hmw-card{display:block;scroll-snap-align:start;border-top:0;padding:0;background:#151515}
+.hmw-card>img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.hmw-card>small{display:block;padding:22px 24px 0}
+.hmw-card>div{padding:8px 24px 28px}
+.hmw-card ul{columns:auto}
+.hmw-car-nav{display:flex;align-items:center;gap:18px;margin-top:22px}
+.hmw-car-nav button{width:44px;height:44px;border:1px solid #666;background:none;color:#fff;font-size:1.1rem;cursor:pointer}
+.hmw-car-nav button:hover{border-color:#fff}
+.hmw-car-nav button:disabled{opacity:.3;cursor:default}
+.hmw-car-nav span{font-size:.78rem;letter-spacing:.07em;color:#aaa;font-weight:700}
+.hmw-rigduo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:40px}
+.hmw-rigduo figure{margin:0}
+.hmw-rigduo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hmw-photo-first{margin:0 0 40px}
+.hmw-end{position:relative;overflow:hidden}
+.hmw-end-bg{position:absolute;inset:0;z-index:0}
+.hmw-end-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.38}
+.hmw-end .hero-content{position:relative;z-index:1}
+.hmw .story-art img{object-position:28% 35%}
+@media(max-width:750px){
+  .hmw-split{grid-template-columns:1fr;gap:28px}
+  .hmw-track{grid-auto-columns:86%}
+  .hmw-rigduo{grid-template-columns:1fr}
+  .hmw-rigduo img{aspect-ratio:4/3}
+  .hmw .story-art img{object-position:22% 30%}
+}
+.hmw-split .tr-head{display:block}.hmw-split .tr-head h2{margin-bottom:20px}
+/* Round 9: calmer photo scaling */
+.hmw-photo-tall{max-width:560px;margin-left:auto;margin-right:0}
+.hmw-photo-tall img{aspect-ratio:4/5;object-position:center 40%}
+.hmw-photo-band img{aspect-ratio:21/9;object-position:center 45%}
+.hmw-pair-days{max-width:880px;margin:16px auto}
+.hmw-pair-days img{aspect-ratio:4/5;object-position:center center}
+@media(max-width:1024px){.hmw-photo-band img{aspect-ratio:16/9}}
+@media(max-width:750px){.hmw-photo-tall{max-width:none}.hmw-pair-days img{aspect-ratio:3/4}}
+.hmw-photo-tall{max-width:460px}
+/* Round 10: table photo beside the What it is copy */
+.hmw-what{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:56px;align-items:start}
+.hmw-what .hmw-photo-tall{margin:8px 0 0;max-width:none}
+@media(max-width:900px){.hmw-what{grid-template-columns:1fr;gap:32px}.hmw-what .hmw-photo-tall{max-width:460px}}
+/* Round 11 (2026-12-09): one shape system for photos. Portraits 4:5, people shots 3:2, wide bands 16:9 (3:2 on phones) */
+.hmw-strip img[src*="team-rig-v2"]{object-position:64% 50%}
+.hmw-photo-band img,.hmw-photo-wide img{aspect-ratio:16/9}
+.hmw-photo-band,.hmw-photo-wide{max-width:960px;margin-left:auto;margin-right:auto}
+.hmw-track{grid-auto-columns:min(78%,400px)}
+.hmw-card>img{aspect-ratio:4/5}
+.hmw-card>img[src*="engineer-silhouette"]{object-position:36% 50%}
+.hmw-pair-days img,.hmw-rigduo img{aspect-ratio:4/5}
+#who .hmw-photo img{aspect-ratio:3/2}
+@media(max-width:1024px){.hmw-photo-band img{aspect-ratio:16/9}.hmw-pair-days img{aspect-ratio:4/5}}
+@media(max-width:750px){.hmw-photo-band img,.hmw-photo-wide img{aspect-ratio:3/2}.hmw-rigduo img,.hmw-pair-days img{aspect-ratio:4/5}.hmw-track{grid-auto-columns:80%}}
+/* Round 12: photos line up with the text's left edge instead of floating centered; subject-first framing */
+.hmw-photo-band,.hmw-photo-wide,.hmw-pair-days{max-width:960px;margin-left:0;margin-right:auto}
+.hmw-pair-days img[src*="handson-rig"]{object-position:35% 0%}
+.hmw-pair-days img[src*="teaching-screen"]{object-position:50% 75%}
+.hmw-what .hmw-photo-tall img{object-position:60% 45%}
+.hmw-photo-band img{object-position:65% 40%}
+/* Round 13: JT photo left of the copy; arena shot full-bleed hero; one photo per day under its heading */
+.hmw-what{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+.hmw-what .hmw-photo-tall{order:-1;margin:8px 0 0}
+.hmw-bleed{width:100vw;max-width:none;margin:48px 0 0 calc(50% - 50vw)}
+.hmw-bleed img{aspect-ratio:auto;height:min(78vh,760px);width:100%;object-fit:cover;object-position:62% 42%}
+.hmw-day-photo{margin:22px 0 0}
+.hmw-day-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hmw-day-photo img[src*="handson-rig"]{object-position:35% 0%}
+.hmw-day-photo img[src*="teaching-screen"]{object-position:50% 70%}
+@media(max-width:900px){.hmw-what{grid-template-columns:1fr}.hmw-what .hmw-photo-tall{order:0}}
+@media(max-width:750px){.hmw-bleed img{height:auto;aspect-ratio:4/3}.hmw-day-photo img{aspect-ratio:4/3}}
