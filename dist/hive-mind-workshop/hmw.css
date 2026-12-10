@@ -189,3 +189,7 @@
 @media(max-width:1024px){.hmw-photo-band img{aspect-ratio:16/9}}
 @media(max-width:750px){.hmw-photo-tall{max-width:none}.hmw-pair-days img{aspect-ratio:3/4}}
 .hmw-photo-tall{max-width:460px}
+/* Round 10: table photo beside the What it is copy */
+.hmw-what{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:56px;align-items:start}
+.hmw-what .hmw-photo-tall{margin:8px 0 0;max-width:none}
+@media(max-width:900px){.hmw-what{grid-template-columns:1fr;gap:32px}.hmw-what .hmw-photo-tall{max-width:460px}}
