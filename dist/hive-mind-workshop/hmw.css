@@ -225,9 +225,6 @@
 /* Round 14: artists */
 .hmw-credits{margin:14px 0 0;font-size:1.02rem;line-height:1.45;color:#e9e9e9;max-width:640px}
 .hmw-credits a{color:#d2a641;text-decoration:underline;text-underline-offset:3px}
-.hmw-wall{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 0;font-size:clamp(1.35rem,2.6vw,2.25rem);font-weight:500;letter-spacing:-.02em;line-height:1.2}
-.hmw-wall li{color:#f2f2f2}
-.hmw-wall li:not(:last-child)::after{content:"/";color:#d2a641;margin:0 .45em;font-weight:400}
 .hmw-stories-head{display:flex;justify-content:space-between;align-items:baseline;margin:56px 0 18px;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#aaa}
 .hmw-stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .hmw-story{display:block;color:inherit;text-decoration:none}
@@ -237,4 +234,80 @@
 .hmw-story span{display:block;margin-top:4px;font-size:1.05rem;line-height:1.3}
 .hmw-story:hover span{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.hmw-stories{grid-template-columns:1fr 1fr}}
-@media(max-width:750px){.hmw-wall{font-size:1.3rem}.hmw-stories{gap:14px}}
+@media(max-width:750px){.hmw-stories{gap:14px}}
+
+/* Round 15 (2026-12-10): bigger type and more drama; strip leads; arena photo behind the weekend heading;
+   day rows photo-left; artists as a marquee after the days and stories at the bottom; topics run off the right edge */
+main#main{overflow-x:clip}
+.hmw-visual-photo img{object-position:50% 62%}
+.hmw-strip{gap:4px}
+.hmw-strip img{aspect-ratio:2/3}
+.hmw-roles{border-top:0;margin-top:0;padding-top:28px}
+.hmw-mega{margin:28px 0 0;max-width:none}
+html body main h2.hmw-mega:not(#x):not(#y){font-size:clamp(46px,6.6vw,100px)!important;line-height:.96!important}
+@media(max-width:767px){html body main h2.hmw-mega:not(#x):not(#y){font-size:clamp(38px,11vw,56px)!important}}
+.hmw-big{margin:44px 0 0;max-width:1040px;font-size:clamp(1.5rem,2.9vw,2.6rem);line-height:1.16;letter-spacing:-.022em;font-weight:500;color:#f4f4f4}
+.hmw-big span{color:#9d9d9d}
+.hmw-sub{margin:28px 0 0;max-width:620px;color:#bdbdbd;font-size:1.05rem;line-height:1.55}
+#what{padding-bottom:96px}
+/* The weekend: dimmed arena photo behind the heading */
+.hmw-weekend{padding-top:0}
+.hmw-arc{position:relative;isolation:isolate;margin-bottom:8px}
+.hmw-arc-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hmw-arc-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 42%;opacity:.3}
+.hmw-arc-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#222 0%,rgba(34,34,34,0) 22%,rgba(34,34,34,.15) 55%,#222 100%),linear-gradient(90deg,rgba(34,34,34,.85) 0%,rgba(34,34,34,.35) 55%,rgba(34,34,34,0) 80%)}
+.hmw-arc>.wrap{display:flex;flex-direction:column;min-height:min(88vh,860px);padding-top:68px;padding-bottom:72px}
+.hmw-arc .hmw-mega{margin-top:auto}
+.hmw-arc .hmw-sub{color:#d6d6d6}
+/* Day rows: photo first column, heading across the other two, lists under it */
+.hmw-day{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"photo head head" "photo hands talks";column-gap:40px;row-gap:26px;align-items:start;padding:40px 0}
+.hmw-day>.hmw-day-photo{grid-area:photo;margin:0}
+.hmw-day>.hmw-day-photo img{aspect-ratio:4/5}
+.hmw-day-eve>.hmw-day-photo img{aspect-ratio:1/1}
+.hmw-day-eve>.hmw-day-photo img{object-position:50% 45%}
+.hmw-day-head{grid-area:head}
+.hmw-day>.hmw-day-col:nth-child(3){grid-area:hands}
+.hmw-day>.hmw-day-col:nth-child(4){grid-area:talks}
+.hmw-day-eve{grid-template-areas:"photo head head" "photo hands hands"}
+.hmw-day-head h3{font-size:clamp(1.8rem,3.3vw,2.9rem);line-height:1.04;letter-spacing:-.035em;margin:12px 0 14px}
+.hmw-day-head p{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.4;color:#d6d6d6;max-width:640px}
+.hmw-day-col{border-top:1px solid #444;padding-top:16px}
+/* Artists: a slim marquee, like the home page */
+.hmw-marquee{overflow:hidden;padding:56px 0 36px}
+.hmw-marquee-label{margin-bottom:16px;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#aaa}
+.hmw-marquee-run{display:flex;width:max-content;animation:hmw-marq 110s linear infinite}
+.hmw-marquee:hover .hmw-marquee-run{animation-play-state:paused}
+.hmw-marquee-run ul{display:flex;list-style:none;margin:0;padding:0;white-space:nowrap;font-size:clamp(1.5rem,2.8vw,2.4rem);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.hmw-marquee-run li::after{content:"/";color:#d2a641;margin:0 .5em;font-weight:400}
+@keyframes hmw-marq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .hmw-marquee-run{animation:none;width:auto;overflow-x:auto;padding:0 5%;scrollbar-width:none}
+  .hmw-marquee-run ul[aria-hidden]{display:none}
+}
+/* Topics: the row runs to the right edge of the window; two cards whole, the third cut off */
+.hmw-track{margin-right:calc((100% - 100vw)/2);grid-auto-columns:calc((100% - 48px)/2.4)}
+.hmw-card>img{aspect-ratio:4/3}
+.hmw-card h3{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+/* Rigs */
+.hmw-rigduo img[src*="rig-tower"]{object-position:50% 70%}
+/* Bottom: the team that runs it, with the artists and the work stories */
+.hmw-behind-credits{font-weight:600;color:#171717}
+.story .hmw-behind-stories{display:block;margin-top:72px}
+.story .hmw-stories-head{color:#555}
+.story .hmw-stories-head .textlink{color:#171717;border-color:#222}
+.story .hmw-story small{color:#7a5c14}
+.story .hmw-story span{color:#171717}
+.story .hmw-story img{aspect-ratio:1/1}
+@media(max-width:900px){
+  .hmw-day{grid-template-columns:1fr 1fr;grid-template-areas:"photo head" "hands talks";column-gap:28px}
+  .hmw-day-eve{grid-template-areas:"photo head" "hands hands"}
+  .hmw-track{grid-auto-columns:calc((100% - 24px)/1.6)}
+}
+@media(max-width:750px){
+  .hmw-strip img{aspect-ratio:3/4}
+  .hmw-day,.hmw-day-eve{grid-template-columns:1fr;grid-template-areas:"photo" "head" "hands" "talks";row-gap:20px}
+  .hmw-day>.hmw-day-photo img{aspect-ratio:4/3}
+  .hmw-arc>.wrap{min-height:72vh;padding-top:56px;padding-bottom:48px}
+  .hmw-track{grid-auto-columns:80%}
+  .hmw-big{margin-top:32px}
+}
