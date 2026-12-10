@@ -204,3 +204,9 @@
 #who .hmw-photo img{aspect-ratio:3/2}
 @media(max-width:1024px){.hmw-photo-band img{aspect-ratio:16/9}.hmw-pair-days img{aspect-ratio:4/5}}
 @media(max-width:750px){.hmw-photo-band img,.hmw-photo-wide img{aspect-ratio:3/2}.hmw-rigduo img,.hmw-pair-days img{aspect-ratio:4/5}.hmw-track{grid-auto-columns:80%}}
+/* Round 12: photos line up with the text's left edge instead of floating centered; subject-first framing */
+.hmw-photo-band,.hmw-photo-wide,.hmw-pair-days{max-width:960px;margin-left:0;margin-right:auto}
+.hmw-pair-days img[src*="handson-rig"]{object-position:35% 0%}
+.hmw-pair-days img[src*="teaching-screen"]{object-position:50% 75%}
+.hmw-what .hmw-photo-tall img{object-position:60% 45%}
+.hmw-photo-band img{object-position:65% 40%}
