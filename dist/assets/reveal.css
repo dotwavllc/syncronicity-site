@@ -1,0 +1,4 @@
+/* Site-wide fade-in, the same 900ms fade the homepage used. Content is hidden only after reveal.js marks it, so it stays visible if the script never runs. */
+.site-reveal-target{transition:opacity 900ms linear}
+.site-reveal-target.site-reveal-pending{opacity:0 !important}
+@media (prefers-reduced-motion: reduce){.site-reveal-target{transition:none}}
