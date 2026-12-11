@@ -34,7 +34,7 @@ async function audit(p) {
       const br = b.getBoundingClientRect(); const cr = contentRect(b, win);
       const txt = (b.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 40) || (b.querySelector('img') ? '[img]' : '[?]');
       const cls = [...b.classList].find(c => c.startsWith('fe-block-') ) || '';
-      items.push({cls, bt: br.top - sr.top, bb: br.bottom - sr.top, ct: cr ? cr.top - sr.top : null, cb: cr ? cr.bottom - sr.top : null, txt});
+      items.push({cls, bt: br.top - sr.top, bb: br.bottom - sr.top, ct: cr ? cr.top - sr.top : null, cb: cr ? cr.bot - sr.top : null, txt});
     });
     log += `-- section ${si} id=${sid} h=${W(sr.height)} top=${W(sr.top + win.scrollY)} fe=${fe ? [...fe.classList][1] : 'none'}\n`;
     items.sort((a, b) => (a.ct ?? a.bt) - (b.ct ?? b.bt));
