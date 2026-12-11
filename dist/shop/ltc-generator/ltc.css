@@ -79,6 +79,7 @@
   .ltc-col{padding:40px}
   .ltc-out{border-left:1px solid var(--ltc-line);background:#161616;position:sticky;top:0}
   .ltc-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ltc-sum div:first-child{grid-column:1/-1}
   .ltc-page .ltc-top .pp-lead{max-width:44em}
 }
 @media (max-width:1099px){.ltc-col{gap:inherit}}
