@@ -75,3 +75,24 @@
 /* Studio: more room between the FAQ and the studio photos */
 section[data-section-id="68ee9f49c9e838032ab9223c"]{padding-bottom:96px !important}
 @media(max-width:767px){section[data-section-id="68ee9f49c9e838032ab9223c"]{padding-bottom:64px !important}}
+
+/* Phone layout fixes (Dec 11): tighten the gaps and stop overlaps in the stacked mobile grid.
+   Text blocks span a single auto-sized row, so their height follows the text at any phone width. */
+@media (max-width:767px){
+  /* Home hero: keep "Let's work together" clear of the photo under it */
+  .fe-68ed36f3d120a911535ae4ad > .fe-block-e7bae957464a34475193{grid-area:35/2/38/8 !important;margin-top:0 !important}
+  /* Home "Artists+ Clients": no dead space between the heading and the names */
+  .fe-68ed383892ee030d00a886fb{grid-template-rows:repeat(7,minmax(24px,auto)) !important}
+  .fe-68ed383892ee030d00a886fb > .fe-block-yui_3_17_2_1_1760375998228_3859{grid-area:1/2/2/10 !important}
+  .fe-68ed383892ee030d00a886fb > .fe-block-6ca3a9923e172203d327{grid-area:2/1/4/11 !important}
+  .fe-68ed383892ee030d00a886fb > .fe-block-49b7bbfe91916620cba5{grid-area:4/1/6/11 !important}
+  .fe-68ed383892ee030d00a886fb > .fe-block-9206da090f36d369ee6a{grid-area:6/1/8/11 !important}
+  /* Home "Hire a human": the section ends with the heading, no empty block under it */
+  .fe-68ef4705d07e593070ed7425{grid-template-rows:minmax(24px,auto) !important}
+  .fe-68ef4705d07e593070ed7425 > .fe-block-1fcf9b24202afe1f8964{grid-area:1/2/2/10 !important}
+  /* Studio FAQs: the two question groups follow each other with normal spacing */
+  .fe-68ee9f49c9e838032ab9223b{grid-template-rows:repeat(3,minmax(24px,auto)) !important}
+  .fe-68ee9f49c9e838032ab9223b > .fe-block-4d92b55d6d18a7ece34e{grid-area:1/2/2/10 !important}
+  .fe-68ee9f49c9e838032ab9223b > .fe-block-9f8d1b6cdfad12eaaf04{grid-area:2/2/3/10 !important}
+  .fe-68ee9f49c9e838032ab9223b > .fe-block-b2c2e0fa941526de80da{grid-area:3/2/4/10 !important;margin-top:8px}
+}
