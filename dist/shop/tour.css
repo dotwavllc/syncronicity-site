@@ -451,3 +451,6 @@ main #tools .card .art.has-image img[src*="/shop-media/"]{width:100%;height:100%
 .pp-photo.wide .pp-photo-img:has(img[src$="/tune-clips-lanes.gif"]){aspect-ratio:3.890}.pp-photo.wide .pp-photo-img img[src$="/tune-clips-lanes.gif"]{object-fit:cover;object-position:0.0% 14.3%;transform:scale(1.163);transform-origin:0.0% 14.3%}
 @media (min-width:701px){.pp-photo-row:has(img[src$="/master-template-tone-device.gif"]){grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* CROPS END */
+/* product box as lead image: keep it a comfortable size beside the intro */
+.pp-boxshot{max-width:400px!important;width:100%;height:auto;display:block;margin-inline:auto}
+@media (max-width:750px){.pp-boxshot{max-width:300px!important}}
