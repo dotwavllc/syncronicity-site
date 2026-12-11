@@ -173,7 +173,8 @@ const EVENT = {
   exactDates: null,           // e.g. 'March 26 to 28, 2027', once final
   price: '$999',              // shown in the FAQ only, never up front
   showPrice: true,
-  lumaUrl: null               // the Luma event link, once AJ says it may be shared
+  lumaUrl: 'https://luma.com/d9l6xp3p',  // AJ, 2026-12-11: register through Luma's checkout on this page
+  lumaEventId: 'evt-4IZJTRwFvJKYtjb'      // opens Luma's checkout over this page; the link above is the fallback
 };
 
 // Photos: R2 URLs once AJ approves each picture. Empty slots stay hidden.
@@ -199,9 +200,15 @@ const PHOTOS = {
   };
   document.querySelectorAll('[data-event]').forEach(n => { n.textContent = text[n.dataset.event]; });
   document.querySelectorAll('[data-register]').forEach(a => {
-    if (EVENT.lumaUrl) { a.href = EVENT.lumaUrl; a.target = '_blank'; a.rel = 'noopener'; }
+    if (EVENT.lumaUrl && EVENT.lumaEventId) { a.href = EVENT.lumaUrl; a.dataset.lumaAction = 'checkout'; a.dataset.lumaEventId = EVENT.lumaEventId; }
+    else if (EVENT.lumaUrl) { a.href = EVENT.lumaUrl; a.target = '_blank'; a.rel = 'noopener'; }
     else { a.href = '#register'; a.textContent = 'Registration soon'; }
   });
+  // Luma's checkout script, loaded once: it opens registration in an overlay, so visitors stay on this page
+  if (EVENT.lumaUrl && EVENT.lumaEventId) {
+    const s = document.createElement('script'); s.id = 'luma-checkout'; s.src = 'https://embed.lu.ma/checkout-button.js'; s.async = true;
+    document.body.appendChild(s);
+  }
   const note = document.querySelector('[data-register-note]');
   if (note && EVENT.lumaUrl) note.textContent = 'Registration is open.';
   document.querySelectorAll('[data-photo]').forEach(f => {
