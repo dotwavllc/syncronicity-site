@@ -1,7 +1,18 @@
-// Shop catalog: one object per product. type: template | asset | app | bundle. art: core | rack | app | bundle.
+// Tools catalog (the section was Shop until 2026-12-10): one object per product. type: template | asset | app | bundle | free.
+// A free tool has no slug (no notify sign-up), a page, and cta for its link. art: core | rack | app | bundle.
 // Optional image (public URL) and imageAlt replace the placeholder art. slug: the product's choice in the notify form.
 // Names and prices follow the lineup approved on 2026-12-01 (Notion: AJ & Eric meeting).
 const products = [
+  {
+    "name": "LTC Generator",
+    "type": "free",
+    "label": "Free web tool",
+    "price": "Free",
+    "description": "SMPTE timecode audio files for any start, length and frame rate, made in your browser.",
+    "art": "app",
+    "page": "/tools/ltc-generator/",
+    "cta": "Open the generator"
+  },
   {
     "name": "Set Architect",
     "type": "app",
@@ -18,7 +29,7 @@ const products = [
     "delivery": "When available, access instructions will be sent by email. Release timing and download details are to be confirmed.",
     "license": "License and activation terms will be shown before purchase. Final terms are to be confirmed.",
     "slug": "set-architect",
-    "page": "/shop/set-architect/"
+    "page": "/tools/set-architect/"
   },
   {
     "name": "Advanced Template",

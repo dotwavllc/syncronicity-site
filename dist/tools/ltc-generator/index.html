@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Free LTC Timecode Generator — SYNCRONICITY</title><meta name="description" content="Free LTC timecode generator: SMPTE linear timecode WAV files for any start time, length and frame rate (23.976, 24, 25, 29.97 drop and non-drop, 30). Made in your browser."><link rel="canonical" href="https://www.syncronicity.live/tools/ltc-generator/"><meta property="og:type" content="website"><meta property="og:title" content="Free LTC Timecode Generator — SYNCRONICITY"><meta property="og:description" content="Free LTC timecode generator: SMPTE linear timecode WAV files for any start time, length and frame rate (23.976, 24, 25, 29.97 drop and non-drop, 30). Made in your browser."><meta property="og:url" content="https://www.syncronicity.live/tools/ltc-generator/"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="https://use.typekit.net/leb3nny.css"><link rel="stylesheet" href="/tools/shop.css"><link rel="stylesheet" href="/tools/tour.css"><link rel="stylesheet" href="/tools/ltc-generator/ltc.css"><link rel="stylesheet" href="/assets/reveal.css"><script src="/assets/reveal.js" defer></script></head>
+<body data-variation="v47" class="pp ltc-page"><a class="skip" href="#main">Skip to content</a>
+<div class="banner">COMING SOON · SET ARCHITECT + RACKS</div>
+<header class="site-header"><a class="logo" href="https://www.syncronicity.live" aria-label="Syncronicity home"><img src="https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/18e4b60df2f3-Artboard-68-copy-16.png" alt="Syncronicity: live playback and music direction"></a><nav class="site-nav" aria-label="Main"><a href="https://www.syncronicity.live/about">About</a><a href="https://www.syncronicity.live/work">Work</a><a href="https://www.syncronicity.live/studio">Studio</a><a href="https://www.syncronicity.live/rigs">Rigs</a><a href="/tools/" aria-current="page">Tools</a><a href="https://www.syncronicity.live/contact">Contact</a></nav><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobilemenu"><span></span><span></span></button></header>
+<nav class="mobile-menu" id="mobilemenu" aria-label="Mobile" hidden><a href="https://www.syncronicity.live/about">About</a><a href="https://www.syncronicity.live/work">Work</a><a href="https://www.syncronicity.live/studio">Studio</a><a href="https://www.syncronicity.live/rigs">Rigs</a><a href="/tools/" aria-current="page">Tools</a><a href="https://www.syncronicity.live/contact">Contact</a></nav>
+<main id="main">
+<section class="wrap pp-top ltc-top">
+<div class="pp-say"><a class="pp-back" href="/tools/">&larr; All tools</a>
+<div class="eyebrow">Free web tool</div>
+<h1>LTC Generator</h1>
+<p class="pp-lead">SMPTE linear timecode as a WAV file, for any start, length and frame rate. It is made in your browser when you press Download: nothing is uploaded, and there is nothing to sign up for.</p></div>
+</section>
+
+<section class="wrap ltc">
+<form id="form" class="ltc-panel" novalidate>
+<div class="ltc-row"><label>Frame rate<select id="rate" name="rate"></select></label></div>
+<div class="slot-field"><span class="slot-label" id="start-label">Start</span><input id="start" name="start" type="hidden" value="01:00:00:00"></div>
+<p class="ltc-hint">Tap a reel and type, or use the arrows. Two digits fill a reel and move to the next, so 01000000 is 01:00:00:00.</p>
+<fieldset class="ltc-until"><legend>Stop</legend>
+<label class="choice"><input type="radio" name="until" value="length" checked> After a length</label>
+<label class="choice"><input type="radio" name="until" value="end"> At an end time</label></fieldset>
+<div class="ltc-row ltc-three" id="length-row">
+<label>Hours<input id="hours" name="hours" type="number" min="0" max="3" step="1" value="0" inputmode="numeric"></label>
+<label>Minutes<input id="minutes" name="minutes" type="number" min="0" max="59" step="1" value="10" inputmode="numeric"></label>
+<label>Seconds<input id="seconds" name="seconds" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"></label></div>
+<div class="slot-field" id="end-row" hidden><span class="slot-label">End <small>the file stops just before this time</small></span><input id="end" name="end" type="hidden" value="02:00:00:00"></div>
+<fieldset class="ltc-format"><legend>Audio</legend>
+<div class="ltc-row ltc-three">
+<label>Sample rate<select id="sr" name="sr"><option value="44100">44.1 kHz</option><option value="48000" selected>48 kHz</option><option value="88200">88.2 kHz</option><option value="96000">96 kHz</option></select></label>
+<label>Bit depth<select id="bits" name="bits"><option value="16" selected>16-bit</option><option value="24">24-bit</option></select></label>
+<label>Level (dBFS)<input id="level" name="level" type="number" min="-40" max="0" step="0.5" value="-10" inputmode="decimal"></label></div></fieldset>
+<dl class="ltc-sum" aria-live="polite">
+<div><dt>Runs</dt><dd id="runs">—</dd></div>
+<div><dt>Length</dt><dd id="real">—</dd></div>
+<div><dt>File size</dt><dd id="size">—</dd></div>
+<div class="wide"><dt>File name</dt><dd id="name">—</dd></div></dl>
+<p id="problem" class="ltc-problem" role="alert" hidden></p>
+<div class="ltc-actions"><button id="make" class="button" type="submit">Download WAV</button><button id="stop" class="ltc-cancel" type="button" hidden>Cancel</button></div>
+<div class="ltc-progress" id="progress" hidden><progress id="bar" max="1" value="0"></progress><span id="pct" role="status">0 %</span></div>
+</form>
+</section>
+
+<section class="section tr">
+<div class="wrap">
+<div class="tr-bar"><span>How to use it</span><span></span></div>
+<ol class="ltc-steps">
+<li><strong>Match the show.</strong><span>Pick the frame rate your lighting, video or playback system expects, and the start time of the first cue.</span></li>
+<li><strong>Set the length.</strong><span>Up to 3 hours a file. For a longer show, make one file an hour or one per set.</span></li>
+<li><strong>Drop it in your session.</strong><span>A mono WAV at the sample rate of your session. Send it to a dedicated output at a level the receiving desk reads cleanly.</span></li>
+</ol></div></section>
+
+<section class="wrap section faq">
+<h2>Questions</h2>
+<details><summary>Which frame rate should I use?</summary>
+<p>The one the receiving system is set to. Lighting and playback often run 30 fps; video for North American TV uses 29.97, film 24 or 23.976, and Europe 25. Ask whoever programs the desk.</p></details>
+<details><summary>What is drop frame?</summary>
+<p>At 29.97 drop frame, frame numbers 00 and 01 are skipped at the start of every minute except every tenth, so the timecode keeps pace with the clock. The reels will not take a skipped time.</p></details>
+<details><summary>What level should it be?</summary>
+<p>-10 dBFS suits most desks and interfaces. Lower it if timecode bleeds into other channels; raise it if the receiving device drops out.</p></details>
+<details><summary>Is it really free?</summary>
+<p>Yes. No account and no email. The file is generated on your device, so it works offline once the page has loaded.</p></details>
+<details><summary>Need a hand?</summary>
+<p>Reach the Syncronicity team through the <a class="under" href="https://www.syncronicity.live/contact">contact page</a>.</p></details>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div class="f-contact"><p><a href="https://www.syncronicity.live/contact">info@syncronicity.live</a></p><p><strong>LA / NY / WORLDWIDE</strong></p><p><strong>© 2026 SYNCRONICITY</strong></p><p><a href="/privacy/">Privacy</a></p></div>
+<p class="f-links"><a href="https://www.syncronicity.live/about">About</a> &nbsp;&nbsp; <a href="https://www.syncronicity.live/work">Work</a> &nbsp;&nbsp; <a href="https://www.syncronicity.live/rigs">Rigs</a> &nbsp;&nbsp; <a href="https://www.syncronicity.live/studio">Studio</a> &nbsp;&nbsp;&nbsp; <a href="https://www.syncronicity.live/contact">Contact</a></p>
+<hr>
+<a class="f-logo" href="https://www.syncronicity.live"><img src="https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/9999c642701b-Artboard-68-copy-16.png" width="4642" height="883" alt="Syncronicity home"></a>
+</div></footer>
+<script src="/tools/products.js"></script>
+<script src="/tools/shop.js"></script>
+<script src="/tools/ltc-generator/ltc.js"></script>
+<script src="/tools/ltc-generator/ltcreel.js"></script>
+<script src="/tools/ltc-generator/ltcgen.js"></script>
+</body></html>

@@ -135,7 +135,7 @@
     stage: '1 MINUTE|2 MINUTES|3 MINUTES|4 MINUTES|5 MINUTES|5 SECONDS|10 MINUTES|10 SECONDS|15 MINUTES|15 SECONDS|20 MINUTES|25 MINUTES|30 MINUTES|30 SECONDS|45 MINUTES|45 SECONDS|60 MINUTES|ABORT|ALL CALL|ARMED|ARTIST|AUDIENCE|AUTOMATION|BACK|BACKSTAGE|BAND|BAND CALL|BLACKOUT|BLINDERS|BOWS|CAST|CATWALK|CAUTION|CENTER STAGE|CHECK|CLEAR|CO2|CONFETTI|CREW|CROSS|CURTAIN DOWN|CURTAIN UP|DANCERS|DISARMED|DOORS|DOWN STAGE|DRUMMER|ELEVATOR|FEATURE|FENCE|FLAMES|FLY RAIL|FOLLOW SPOT|FREEZE|FRONT OF HOUSE|GERBS|GOODNIGHT|GRID|HAVE A GOOD SHOW|HAZE|HOT|HOUSE LEFT|HOUSE LIGHTS|HOUSE RIGHT|IMAG|INTERMISSION|KABUKI|LASERS|LIFT|LIGHTS|LINE CHECK|MOVE|MUTE|OFF STAGE|ON STAGE|PLACES|PLAYER|PROPS|PYRO|QUICK CHANGE|READY|RISER|RUN|SAFE|SCREENS|SECURITY|SFX|SINGERS|SPARKS|SPLIT|STAGE|STAGE LEFT|STAGE RIGHT|STANDBY|STREAMERS|STROBES|TALENT|THRUST|TOP OF SHOW|TURNTABLE|UNMUTE|UP STAGE|VIDEO|WALK|WALK IN|WALK OUT|WALL|WARDROBE|WARNING|WASH|WATERFALL|WINGS'.split('|')
   };
   // Sound: one audio context and one volume for the cue and click previews.
-  // Files in /shop/audio are short compressed copies of the product's own recordings.
+  // Files in /tools/audio are short compressed copies of the product's own recordings.
   const audio = { ctx: null, out: null, vol: 0.8, muted: false, cache: new Map() };
   function ctx() {
     if (!audio.ctx) {
@@ -161,7 +161,7 @@
   setVol();
   function load(path) {
     if (!audio.cache.has(path)) {
-      audio.cache.set(path, fetch('/shop/audio/' + path).then(r => { if (!r.ok) throw new Error(path); return r.arrayBuffer(); })
+      audio.cache.set(path, fetch('/tools/audio/' + path).then(r => { if (!r.ok) throw new Error(path); return r.arrayBuffer(); })
         .then(d => new Promise((ok, no) => audio.ctx.decodeAudioData(d, ok, no))));
     }
     return audio.cache.get(path);

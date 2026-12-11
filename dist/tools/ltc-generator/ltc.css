@@ -1,0 +1,73 @@
+/* LTC Generator page (Tools). Builds on /tools/shop.css and /tools/tour.css; only what this page adds.
+   Brand book (dotwavllc/brands, syncronicity): Area, square, no shadows, outlined capital buttons, one accent moment
+   (the ochre download button on this dark page), 2px white focus with a 3px offset. */
+.ltc-page .ltc-top{grid-template-columns:minmax(0,1fr);padding-block:48px 32px}
+.ltc{--ltc-ink:#fafafa;--ltc-soft:#c6c6c6;--ltc-line:#555;--ltc-reel:#000;--ltc-dim:#727272}
+.ltc-panel{max-width:760px;border:1px solid var(--ltc-line);padding:32px;display:grid;gap:32px;min-width:0;color:var(--ltc-ink);font-family:var(--sans)}
+.ltc-row{display:grid;grid-template-columns:minmax(0,360px);gap:16px}
+.ltc-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ltc-row[hidden]{display:none}
+.ltc label{display:grid;gap:8px;font-size:14px;color:var(--ltc-soft);min-width:0;letter-spacing:.008em}
+.ltc select,.ltc input[type=number]{font:16px var(--sans);width:100%;min-height:48px;padding:0 12px;color:var(--ltc-ink);background:#000;border:1px solid var(--ltc-line);border-radius:0}
+.ltc select{appearance:none;-webkit-appearance:none;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2l8 8 8-8' fill='none' stroke='%23fafafa' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center/14px 9px;padding-right:40px}
+.ltc fieldset{border:0;padding:0;margin:0;min-width:0}
+.ltc legend{font-size:14px;color:var(--ltc-soft);padding:0;margin-bottom:8px}
+.ltc-until{display:flex;flex-wrap:wrap;gap:4px 24px}
+.ltc-until legend{width:100%}
+.ltc label.choice{display:flex;align-items:center;gap:10px;color:var(--ltc-ink);font-size:16px;min-height:44px}
+.ltc label.choice input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.ltc-hint{margin:-20px 0 0;font-size:14px;color:var(--ltc-soft);max-width:34em}
+.ltc-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:16px 0 0;border-top:1px solid var(--ltc-ink)}
+.ltc-sum div{min-width:0}.ltc-sum .wide{grid-column:1/-1}
+.ltc-sum dt{font-size:13px;color:var(--ltc-soft)}
+.ltc-sum dd{margin:4px 0 0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ltc-problem{margin:0;padding:12px 16px;border:1px solid #f59a96;color:#f59a96;font-size:15px}
+.ltc-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.ltc-actions .button{flex:1 1 240px;min-height:56px;margin:0;border:2px solid var(--accent);background:var(--accent);color:#000;font:700 15px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;border-radius:0}
+.ltc-actions .button:hover{opacity:.7}
+.ltc-actions .button:disabled{opacity:.4;cursor:default}
+.ltc-cancel{min-height:56px;padding:10px 16px;border:2px solid var(--ltc-ink);background:transparent;color:var(--ltc-ink);font:700 15px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;border-radius:0}
+.ltc-progress{display:flex;align-items:center;gap:12px}
+.ltc-progress[hidden]{display:none}
+.ltc-progress progress{flex:1;height:8px;accent-color:var(--accent)}
+.ltc-progress span{font-size:14px;min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.ltc :focus-visible,.ltc-page main :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ltc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.ltc-steps li{border-top:1px solid #fafafa;padding-top:16px;display:grid;gap:8px}
+.ltc-steps strong{font-size:1.25rem}
+.ltc-steps span{color:#c6c6c6;line-height:1.5}
+
+/* Slot reels for a timecode: black windows, the value between two white rules (ochre while typing), its neighbours dimmed. */
+.slot-field{display:grid;gap:8px}
+.slot-field[hidden]{display:none}
+.slot-label{font-size:14px;color:var(--ltc-soft)}.slot-label small{font-size:13px}
+.slot{--slot-cell:64px;--slot-peek:calc(var(--slot-cell) * .4);display:flex;align-items:center;gap:6px;padding:12px;background:var(--ltc-reel);border:2px solid #3a3a3a;width:max-content;max-width:100%;touch-action:none}
+.slot.bad{border-color:#d03b3b}
+.slot-reel{display:grid;justify-items:center;gap:4px}
+.slot-window{position:relative;width:74px;height:calc(var(--slot-cell) + 2 * var(--slot-peek));overflow:hidden;background:var(--ltc-reel);color:var(--ltc-ink);cursor:ns-resize;user-select:none;-webkit-user-select:none}
+.slot-window::before,.slot-window::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:1}
+.slot-window::before{top:0;bottom:0;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)) top/100% var(--slot-peek) no-repeat,linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)) bottom/100% var(--slot-peek) no-repeat}
+.slot-window::after{top:var(--slot-peek);height:var(--slot-cell);border-top:2px solid var(--ltc-ink);border-bottom:2px solid var(--ltc-ink);box-sizing:border-box}
+.slot-window.typing::after{border-width:3px;border-color:var(--accent)}
+.slot-window:has(.slot-field-input:focus-visible){outline:2px solid #fff;outline-offset:3px}
+.slot-field-input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;border:0;padding:0;margin:0;font-size:16px;caret-color:transparent;z-index:2;pointer-events:none}
+.slot-strip{display:flex;flex-direction:column;transition:transform .32s cubic-bezier(.2,1.25,.4,1);will-change:transform}
+.slot-strip span{height:var(--slot-cell);display:flex;align-items:center;justify-content:center;font:700 48px/1 var(--sans);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+.slot-sep{font:700 38px/1 var(--sans);color:var(--ltc-dim);align-self:center;margin-top:-22px}
+.slot-step{display:flex;align-items:center;justify-content:center;width:74px;height:34px;border:1px solid #3a3a3a;background:var(--ltc-reel);color:var(--ltc-ink);cursor:pointer;padding:0;border-radius:0}
+.slot-step svg{width:16px;height:10px}
+.slot-step:hover{opacity:.7}
+.slot-name{font:700 11px/1 var(--sans);color:var(--ltc-soft);letter-spacing:.07em;text-transform:uppercase;margin-top:2px}
+
+@media (max-width:700px){
+  .ltc-panel{padding:20px 16px;gap:24px}
+  .ltc-steps{grid-template-columns:1fr;gap:24px}
+  .ltc-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){.ltc-format .ltc-three{grid-template-columns:1fr 1fr}.ltc-format .ltc-three label:last-child{grid-column:1/-1}}
+@media (max-width:420px){
+  .ltc-three{gap:10px}
+  .slot{--slot-cell:48px;gap:2px;padding:8px}.slot-window,.slot-step{width:54px}.slot-strip span{font-size:34px}.slot-sep{font-size:26px;margin-top:-18px}
+}
+@media (pointer:coarse){.slot-step{height:44px}}
+@media (prefers-reduced-motion:reduce){.slot-strip{transition:none}}
