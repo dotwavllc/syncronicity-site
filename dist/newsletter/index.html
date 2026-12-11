@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Newsletter | SYNCRONICITY</title><meta name="description" content="SYNCRONICITY news, workshops and offers, by email."><link rel="canonical" href="https://www.syncronicity.live/newsletter/"><link rel="icon" type="image/x-icon" href="https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/4c67daab9ff7-favicon.ico"><link rel="stylesheet" href="https://use.typekit.net/leb3nny.css"><link rel="stylesheet" href="/shop/shop.css"><link rel="stylesheet" href="/newsletter/newsletter.css"></head>
+<body data-variation="v47" class="nl"><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="logo" href="https://www.syncronicity.live" aria-label="Syncronicity home"><img src="https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/18e4b60df2f3-Artboard-68-copy-16.png" alt="Syncronicity: live playback and music direction"></a><nav class="site-nav" aria-label="Main"><a href="https://www.syncronicity.live/work/">Work</a><a href="https://www.syncronicity.live/studio/">Studio</a><a href="https://www.syncronicity.live/rigs/">Rigs</a><a href="https://www.syncronicity.live/contact/">Contact</a></nav><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobilemenu"><span></span><span></span></button></header>
+<nav class="mobile-menu" id="mobilemenu" aria-label="Mobile" hidden><a href="https://www.syncronicity.live/work/">Work</a><a href="https://www.syncronicity.live/studio/">Studio</a><a href="https://www.syncronicity.live/rigs/">Rigs</a><a href="https://www.syncronicity.live/contact/">Contact</a></nav>
+<main id="main">
+<section class="hero nl-hero">
+<div class="hero-content">
+<h1>Newsletter</h1>
+<p class="intro">SYNCRONICITY news, workshops and offers, by email.</p>
+<!-- A standard form post, as Buttondown asks: its own page handles the check for robots, a mistyped address
+     and an address that is already on the list. This site stores nothing from this form. -->
+<form class="nl-form" action="https://buttondown.com/api/emails/embed-subscribe/DOTWAV" method="post">
+<label for="nl-email">Email address</label>
+<div class="nl-row"><input id="nl-email" type="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"><input type="hidden" name="embed" value="1"><button class="button" type="submit">Subscribe</button></div>
+<p class="nl-note">Our list is run by Buttondown. They send one email to confirm your address; you are on the list once you click the link in it. You can unsubscribe at any time. <a href="/privacy/">Privacy notice</a></p>
+</form>
+</div></section>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div class="f-contact"><p><a href="https://www.syncronicity.live/contact/">info@syncronicity.live</a></p><p><strong>LA / NY / WORLDWIDE</strong></p><p><strong>© 2026 SYNCRONICITY</strong></p><p><a href="/newsletter/">Newsletter</a> &nbsp;&nbsp; <a href="/privacy/">Privacy</a></p></div>
+<p class="f-links"><a href="https://www.syncronicity.live/work/">Work</a> &nbsp;&nbsp; <a href="https://www.syncronicity.live/rigs/">Rigs</a> &nbsp;&nbsp; <a href="https://www.syncronicity.live/studio/">Studio</a> &nbsp;&nbsp;&nbsp; <a href="https://www.syncronicity.live/contact/">Contact</a></p>
+<hr>
+<a class="f-logo" href="https://www.syncronicity.live"><img src="https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/media/9999c642701b-Artboard-68-copy-16.png" width="4642" height="883" alt="Syncronicity home"></a>
+</div></footer>
+<script>
+// Phone menu, as on the shop pages
+(() => {
+  const button = document.querySelector('.burger');
+  const menu = document.querySelector('.mobile-menu');
+  if (!button || !menu) return;
+  const header = document.querySelector('.site-header');
+  function toggle(open) {
+    if (open) menu.style.top = `${Math.max(0, header.getBoundingClientRect().bottom)}px`;
+    menu.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  button.addEventListener('click', () => toggle(menu.hidden));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); button.focus(); } });
+  matchMedia('(min-width: 800px)').addEventListener('change', e => { if (e.matches) toggle(false); });
+})();
+
+// Show that the form is on its way, and put the button back if the visitor returns with Back.
+(() => {
+  const form = document.querySelector('.nl-form');
+  const button = form.querySelector('button');
+  form.addEventListener('submit', () => { button.disabled = true; button.textContent = 'Sending'; });
+  addEventListener('pageshow', () => { button.disabled = false; button.textContent = 'Subscribe'; });
+})();
+</script>
+</body></html>
