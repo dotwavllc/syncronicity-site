@@ -404,3 +404,10 @@ dialog.takeover::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
 @media(max-width:980px){.sa-grid,.ltc-hero-grid{grid-template-columns:1fr}.sa-hero .tr-demo{min-height:0}#tour-architect .tr-body{grid-template-columns:1fr}#tour-architect .tr-body .tr-demo{border-left:0;border-top:1px solid var(--tr-line)}.pp-flowpath{grid-template-columns:1fr 1fr;gap:28px}.pp-flowpath li:nth-child(2)::after{display:none}}
 @media(max-width:600px){.pp-flowpath{grid-template-columns:1fr;gap:26px}.pp-flowpath li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%)}.pp-flowpath li:nth-child(2)::after{display:block}dialog.takeover{padding:0}.takeover-panel{border:0}}
 .art.has-image img[src*="-box.webp"]{object-fit:contain;padding:12px;background:#1b1b1b}
+/* real Ableton screenshots and loops */
+.pp-photo-row{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.pp-photo.wide{grid-column:1/-1}
+.pp-photo-img{display:block;background:#141414;border:1px solid #2c2c2c;overflow:hidden}
+.pp-photo-img img{display:block;width:100%;height:auto}
+.pp-photo-img:hover{border-color:var(--accent)}
+@media (max-width:700px){.pp-photo-row{grid-template-columns:1fr}}
