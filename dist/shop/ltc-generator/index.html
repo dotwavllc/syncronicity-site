@@ -13,6 +13,7 @@
 
 <section class="wrap ltc">
 <form id="form" class="ltc-panel" novalidate>
+<div class="ltc-col ltc-in">
 <div class="ltc-row"><label>Frame rate<select id="rate" name="rate"></select></label></div>
 <div class="slot-field"><span class="slot-label" id="start-label">Start</span><input id="start" name="start" type="hidden" value="01:00:00:00"></div>
 <p class="ltc-hint">Tap a reel and type, or use the arrows. Two digits fill a reel and move to the next, so 01000000 is 01:00:00:00.</p>
@@ -24,6 +25,8 @@
 <label>Minutes<input id="minutes" name="minutes" type="number" min="0" max="59" step="1" value="10" inputmode="numeric"></label>
 <label>Seconds<input id="seconds" name="seconds" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"></label></div>
 <div class="slot-field" id="end-row" hidden><span class="slot-label">End <small>the file stops just before this time</small></span><input id="end" name="end" type="hidden" value="02:00:00:00"></div>
+</div>
+<div class="ltc-col ltc-out">
 <fieldset class="ltc-format"><legend>Audio</legend>
 <div class="ltc-row ltc-three">
 <label>Sample rate<select id="sr" name="sr"><option value="44100">44.1 kHz</option><option value="48000" selected>48 kHz</option><option value="88200">88.2 kHz</option><option value="96000">96 kHz</option></select></label>
@@ -37,6 +40,7 @@
 <p id="problem" class="ltc-problem" role="alert" hidden></p>
 <div class="ltc-actions"><button id="make" class="button" type="submit">Download WAV</button><button id="stop" class="ltc-cancel" type="button" hidden>Cancel</button></div>
 <div class="ltc-progress" id="progress" hidden><progress id="bar" max="1" value="0"></progress><span id="pct" role="status">0 %</span></div>
+</div>
 </form>
 </section>
 

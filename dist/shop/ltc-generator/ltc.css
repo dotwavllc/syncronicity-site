@@ -71,3 +71,14 @@
 }
 @media (pointer:coarse){.slot-step{height:44px}}
 @media (prefers-reduced-motion:reduce){.slot-strip{transition:none}}
+
+/* Wide screens (AJ, 2026-12-11): settings on the left, audio, summary and download on the right, using the full width. */
+.ltc-col{display:grid;gap:32px;min-width:0;align-content:start}
+@media (min-width:1100px){
+  .ltc-panel{max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;padding:0}
+  .ltc-col{padding:40px}
+  .ltc-out{border-left:1px solid var(--ltc-line);background:#161616;position:sticky;top:0}
+  .ltc-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ltc-page .ltc-top .pp-lead{max-width:44em}
+}
+@media (max-width:1099px){.ltc-col{gap:inherit}}
