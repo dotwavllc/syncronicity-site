@@ -279,10 +279,10 @@
     const sizes = {
       4: { o: ['TRACKS L', 'TRACKS R', 'CLICK', 'TIMECODE'], s: 'The whole show on one stereo pair, plus click and timecode. For fly dates and small rigs.' },
       8: { o: ['TRACKS L', 'TRACKS R', 'MUSIC L', 'MUSIC R', 'VOCALS L', 'VOCALS R', 'CLICK', 'TIMECODE'], s: 'Tracks, music and vocals on their own pairs, so front of house can ride the vocals.' },
-      12: { o: [], s: 'More stem families on their own pairs for front of house.' },
-      16: { o: [], s: 'More stem families on their own pairs for front of house.' },
-      24: { o: [], s: 'Kicks on their own pair, snares and percussion on another.' },
-      32: { o: [], s: 'The full split, for arena rigs.' }
+      12: { o: [], s: 'Layout listed here before launch.' },
+      16: { o: [], s: 'Layout listed here before launch.' },
+      24: { o: [], s: 'Kicks get their own pair, and snares and percussion share another. Full layout listed here before launch.' },
+      32: { o: [], s: 'Layout listed here before launch.' }
     };
     function showSize(n) {
       $$('button', sizeBox).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === String(n))));

@@ -347,4 +347,6 @@ html body .pp-art .art-inner strong:not(#x){font-size:clamp(30px,4vw,56px);max-w
 .pp-end .pp-acts{justify-content:center}
 @media(max-width:980px){.pp-feats,.pp-feats:has(article:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.pp-feats article,.pp-feats:has(article:nth-child(3):last-child) article{border-bottom:1px solid var(--tr-line)}.pp-feats article:nth-child(2n){border-right:0}.pp-feats article:nth-child(2n+1){border-right:1px solid var(--tr-line)}.pp-listen{grid-template-columns:1fr}.pp-listen .tr-mini{border-right:0;border-bottom:1px solid var(--tr-line)}}
 @media(max-width:700px){.pp-feats,.pp-feats:has(article:nth-child(3):last-child){grid-template-columns:1fr}.pp-feats article{border-right:0!important}.pp-box{grid-template-columns:1fr}.pp-files li{grid-template-columns:1fr;gap:4px}.pp-outs{grid-template-columns:repeat(4,minmax(0,1fr))}.pp-sizes{padding:16px}}
+.pp-outs span:not(.named){min-height:34px}
+@media(max-width:700px){.pp-outs:is([data-n="12"],[data-n="16"],[data-n="24"],[data-n="32"]){grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.pp-outs span:not(.named){min-height:28px;padding:4px}}
 @media(prefers-reduced-motion:reduce){.pp-outs span{animation:none}}
