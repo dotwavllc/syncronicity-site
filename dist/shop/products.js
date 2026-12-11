@@ -14,14 +14,14 @@ const products = [
     "imageAlt": "Set Architect auto stem mapping screen with stem channels selected",
     "format": "Independent app, with the Lite Template",
     "compat": "Supported operating-system and Ableton Live versions to be confirmed.",
-    "included": "Set Architect and the Lite Template. Point it at your own template or an existing set, or let it build its default Lite Template, a lighter version of the Advanced Template. The Lite Template is not sold separately, for now. It includes a simple click; cue racks and the full Click Rack come with the Advanced Template. Review stem matching and routing, check each song, then build the set.",
+    "included": "Set Architect and the Lite Template. Point it at your own template or an existing set, or let it build its default Lite Template, a lighter version of the Master Template. The Lite Template is not sold separately, for now. It includes a simple click; cue racks and the full Click Rack come with the Master Template. Review stem matching and routing, check each song, then build the set.",
     "delivery": "When available, access instructions will be sent by email. Release timing and download details are to be confirmed.",
     "license": "License and activation terms will be shown before purchase. Final terms are to be confirmed.",
     "slug": "set-architect",
     "page": "/shop/set-architect/"
   },
   {
-    "name": "Advanced Template",
+    "name": "Master Template",
     "type": "template",
     "label": "Template",
     "price": "$96",
@@ -33,10 +33,10 @@ const products = [
     "included": "A playback session template with music and vocal stem tracks, bus and output routing, band reference parts, navigation and tuning automation, plus the Music Cue Rack, Stage Cue Rack, Click Rack and Tune Clip elements. Final contents to be confirmed.",
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
     "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
-    "slug": "advanced-template"
+    "slug": "master-template"
   },
   {
-    "name": "Set Architect + Advanced Template",
+    "name": "Set Architect + Master Template",
     "type": "bundle",
     "label": "Bundle · save $72",
     "price": "$152",
@@ -45,10 +45,10 @@ const products = [
     "art": "bundle",
     "format": "App + template bundle",
     "compat": "Supported operating-system and Ableton Live versions to be confirmed.",
-    "included": "Set Architect (with the Lite Template) and the Advanced Template. Final package to be confirmed.",
+    "included": "Set Architect (with the Lite Template) and the Master Template. Final package to be confirmed.",
     "delivery": "When available, access instructions will be sent by email. Release timing and delivery details are to be confirmed.",
     "license": "License terms will be shown before purchase. Final terms are to be confirmed.",
-    "slug": "set-architect-advanced-template"
+    "slug": "set-architect-master-template"
   },
   {
     "name": "Music Cue Rack",
