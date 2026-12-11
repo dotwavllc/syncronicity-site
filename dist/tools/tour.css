@@ -294,7 +294,7 @@ html body main .pp-top h1:not(#x){margin:12px 0 20px}
 .pp-boxshot{max-width:560px;margin-inline:auto;filter:drop-shadow(0 30px 40px #0008)}
 .pp-art{height:auto;aspect-ratio:1/1;margin:0}
 .pp-art .art-inner{inset:12%}
-.pp-art .art-inner strong{font-size:clamp(30px,4vw,56px)}
+html body .pp-art .art-inner strong:not(#x){font-size:clamp(30px,4vw,56px);max-width:none;overflow-wrap:normal;-webkit-line-clamp:unset}
 .pp-art .art-inner span{font-size:.8rem;letter-spacing:.06em;color:var(--accent)}
 .pp-proof{border-block:1px solid var(--tr-line);background:#141414}
 .pp-proof p{padding-block:22px;font-size:var(--fs-normal);line-height:1.5;color:#e6e6e6;max-width:none}
