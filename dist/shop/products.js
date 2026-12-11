@@ -76,8 +76,8 @@ const products = [
   },
   {
     "name": "Stage Cue Rack",
-    "image": "https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/products/stage-cue-rack/shop-media/stage-cue-rack-device.png",
-    "imageAlt": "The Stage Cue Rack in Ableton Live",
+    "image": "https://pub-d5ed5e2b96684f8ca98bd9817f6707dc.r2.dev/products/stage-cue-rack/shop-media/stage-cue-rack-cue-list.png",
+    "imageAlt": "The Stage Cue Rack cue list in Ableton Live",
     "type": "asset",
     "label": "Rack / asset",
     "price": "$16",
