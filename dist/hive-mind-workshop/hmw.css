@@ -311,3 +311,42 @@ html body main h2.hmw-mega:not(#x):not(#y){font-size:clamp(46px,6.6vw,100px)!imp
   .hmw-track{grid-auto-columns:80%}
   .hmw-big{margin-top:32px}
 }
+
+/* Round 16 (AJ, 2026-12-11): contrast, icons, happy hour as a mention, artists on two rows */
+.hmw-ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;vertical-align:-.2em}
+/* 01 What it is: a light band, so it no longer reads grey on grey */
+.hmw-light{background:#ececec;color:#171717;border-bottom:0}
+.hmw-light .tr-bar{color:#555;border-color:#c9c9c9}
+.hmw-light .hmw-big{color:#171717}
+.hmw-light .hmw-big span{color:#5a5a5a}
+.hmw-light .hmw-sub{color:#333}
+.hmw-icons{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #171717}
+.hmw-icons li{display:flex;flex-direction:column;gap:14px;padding:22px 16px 0 0;font-size:.95rem;font-weight:500;line-height:1.25}
+.hmw-icons .hmw-ic{width:34px;height:34px;stroke-width:1.4}
+@media(max-width:1024px){.hmw-icons{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}}
+@media(max-width:750px){.hmw-icons{grid-template-columns:1fr 1fr}.hmw-icons .hmw-ic{width:28px;height:28px}}
+/* 02 The weekend: near-black ground, brighter photo and type */
+.hmw-weekend{background:#0d0d0d}
+.hmw-arc-bg img{opacity:.5}
+.hmw-arc-bg::after{background:linear-gradient(180deg,#0d0d0d 0%,rgba(13,13,13,0) 22%,rgba(13,13,13,.1) 55%,#0d0d0d 100%),linear-gradient(90deg,rgba(13,13,13,.85) 0%,rgba(13,13,13,.3) 55%,rgba(13,13,13,0) 80%)}
+.hmw-weekend .hmw-big,.hmw-weekend .hmw-big span{color:#fff}
+.hmw-weekend .hmw-sub,.hmw-day-head p{color:#e4e4e4}
+.hmw-day-col ul{color:#dcdcdc}
+.hmw-day-col,.hmw-daylist,.hmw-day{border-color:#3a3a3a}
+.hmw-day-col b{display:flex;align-items:center;gap:8px}
+.hmw-day-col b .hmw-ic{width:18px;height:18px}
+.hmw-day-head small{color:#fff}
+.hmw-eve{display:flex;align-items:center;gap:14px;margin:0;padding:22px 0;border-top:1px solid #3a3a3a;font-size:1.05rem;color:#e4e4e4}
+.hmw-eve b{color:#fff;font-weight:600}
+.hmw-eve .hmw-ic{width:26px;height:26px;color:#fff}
+.hmw-daylist{border-top:0}
+/* Topic cards: icon beside the number */
+.hmw-card>small{display:flex;align-items:center;gap:10px;color:#fff}
+.hmw-card>small .hmw-ic{width:22px;height:22px}
+/* Artists: the 20 biggest, two rows running opposite ways */
+.hmw-marquee{background:#0d0d0d}
+.hmw-marquee-run{animation-duration:80s}
+.hmw-marquee-run+.hmw-marquee-run{margin-top:10px}
+.hmw-rev{animation-direction:reverse}
+.hmw-marquee-run.hmw-rev ul{color:#bdbdbd}
+@media(prefers-reduced-motion:reduce){.hmw-marquee-run ul[aria-hidden]{display:none}.hmw-marquee-run ul{flex-wrap:wrap;white-space:normal}}
