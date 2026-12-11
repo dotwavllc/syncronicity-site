@@ -29,7 +29,7 @@ const products = [
     "label": "Template",
     "price": "$96",
     "availability": "Coming later",
-    "description": "Our full playback session for Ableton Live.",
+    "description": "Our full playback session for Ableton Live. All six rig sizes, 4 to 32 channels, for one price.",
     "art": "core",
     "format": "Ableton Live template",
     "compat": "Intended for Ableton Live 11.3 onward and Live 12. Final version and system requirements to be confirmed.",
