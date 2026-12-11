@@ -417,3 +417,4 @@ main #tools .card .art.has-image:has(img[src*="-box.webp"]){height:240px!importa
 @media (max-width:750px){main #tools .card .art.has-image:has(img[src*="-box.webp"]){height:320px!important}}
 main #tools .card .art{height:240px!important}
 @media (max-width:750px){main #tools .card .art{height:320px!important}}
+@media (max-width:750px){main #tools .card .art,main #tools .card .art.has-image:has(img[src*="-box.webp"]){height:260px!important}main #tools .card .art.has-image img{height:100%!important}}
