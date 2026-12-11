@@ -95,7 +95,7 @@
       tags: ['DRUMS', 'BASS', 'KEYS', 'GUITAR', 'OTHER', 'BGV'] },
     { n: '~ BUSES', c: '#D2A641', at: [1], t: 'Buses', p: 'Tracks sum into buses before they leave the computer. 808 and bass, keys and synths, electric and acoustic guitars each have their own. To change the output layout you reroute a few buses, not every stem.',
       tags: ['~BGVS/CHOIR/ADLIBS'] },
-    { n: '* OUTPUTS', c: '#c9c9c9', at: [2, 3], t: 'Physical outputs', p: 'The last stop before your interface. The beta is routed for 12 channels. Separate 16 and 32 channel versions are planned.', tags: [] },
+    { n: '* OUTPUTS', c: '#c9c9c9', at: [2, 3], t: 'Physical outputs', p: 'The last stop before your interface. The session comes in 4, 8, 12, 16, 24 and 32 channel sizes; only these outputs and the buses feeding them change.', tags: [] },
     { n: 'CLICK + CUES', c: '#a05f7a', at: [0, 1], t: 'Click and spoken cues', p: 'Separate click paths for the artist and the band, music cues for the players, and a stage and crew cue bus of their own.',
       tags: ['CLICK RACK', 'MUSIC CUE RACK', 'STAGE CUE RACK'] },
     { n: 'RETURNS', c: '#7a62a0', at: [1], t: 'Monitor and reference mixes', p: 'Each return is named for what is in it: with or without outputs 1–2, band click or artist click, the full lead or the lead doubles. Pick the one that fits the ears or the bounce.', tags: [] },
@@ -179,7 +179,7 @@
       music: ['INTRO', 'VERSE', 'CHORUS', 'BRIDGE', 'LAST TIME', 'VAMP'],
       stage: ['STANDBY', '30 SECONDS', 'PLACES', 'BLACKOUT', 'PYRO', 'HAVE A GOOD SHOW']
     };
-    const state = { set: 'music', voice: '1', cue: '' };
+    const state = { set: cueBox.dataset.set || 'music', voice: '1', cue: '' };
     const count = $('#cue-count');
     const names = { music: 'Music Cue Rack', stage: 'Stage Cue Rack' };
     let playing = null;
@@ -201,12 +201,14 @@
         cueBox.append(b);
       });
       count.textContent = `6 of ${cueSets[state.set].length} cues`;
+      const all = $('#cue-all');
+      if (all && !all.childElementCount) cueSets[state.set].forEach((c, n) => { const t = el('span', null, c); t.style.setProperty('--i', n % 24); all.append(t); });
     }
     $$('[data-cueset]').forEach(b => b.addEventListener('click', () => {
       state.set = b.dataset.cueset; state.cue = '';
       if (playing) { try { playing.stop(); } catch (e) {} }
       $$('[data-cueset]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      $('#cue-open').dataset.product = names[state.set];
+      const open = $('#cue-open'); if (open) open.href = `/tools/${slug(names[state.set])}/`;
       $('#cue-notify').dataset.notify = slug(names[state.set]);
       drawCues();
     }));
@@ -236,7 +238,7 @@
       });
       bank.append(b);
     });
-    $$('#tour-racks .tr-fader input[data-accent]').forEach(inp => {
+    $$('.tr-fader input[data-accent]').forEach(inp => {
       const out = inp.parentElement.querySelector('output');
       const set = () => { acc[inp.dataset.accent] = Number(inp.value); beats.style.setProperty('--' + inp.dataset.accent, inp.value); out.textContent = db(acc[inp.dataset.accent]); };
       inp.addEventListener('input', set); set();
@@ -267,6 +269,37 @@
     }
     go.addEventListener('click', () => (timer || go.getAttribute('aria-pressed') === 'true' ? stop() : start()));
     document.addEventListener('visibilitychange', () => { if (document.hidden && timer) stop(); });
+  }
+
+  // ---------- Master Template output sizes ----------
+  // 4 and 8 channel layouts: AJ, 2026-12-11. Larger layouts are listed before launch.
+  const sizeBox = $('#mt-sizes');
+  if (sizeBox) {
+    const outs = $('#mt-outs'), say = $('#mt-say');
+    const sizes = {
+      4: { o: ['TRACKS L', 'TRACKS R', 'CLICK', 'TIMECODE'], s: 'The whole show on one stereo pair, plus click and timecode. For fly dates and small rigs.' },
+      8: { o: ['TRACKS L', 'TRACKS R', 'MUSIC L', 'MUSIC R', 'VOCALS L', 'VOCALS R', 'CLICK', 'TIMECODE'], s: 'Tracks, music and vocals on their own pairs, so front of house can ride the vocals.' },
+      12: { o: [], s: 'More stem families on their own pairs for front of house.' },
+      16: { o: [], s: 'More stem families on their own pairs for front of house.' },
+      24: { o: [], s: 'Kicks on their own pair, snares and percussion on another.' },
+      32: { o: [], s: 'The full split, for arena rigs.' }
+    };
+    function showSize(n) {
+      $$('button', sizeBox).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === String(n))));
+      const z = sizes[n]; outs.textContent = '';
+      for (let i = 0; i < n; i++) {
+        const c = el('span', z.o[i] ? 'named' : null); c.style.setProperty('--i', i);
+        c.append(el('b', null, String(i + 1)), el('small', null, z.o[i] || ''));
+        outs.append(c);
+      }
+      outs.dataset.n = n;
+      say.textContent = `${n} outputs. ${z.s}`;
+    }
+    Object.keys(sizes).forEach(n => {
+      const b = el('button', null, `${n} ch`); b.type = 'button'; b.dataset.size = n;
+      b.addEventListener('click', () => showSize(Number(n))); sizeBox.append(b);
+    });
+    showSize(8);
   }
 
   // ---------- Links into the product list and the notify form ----------

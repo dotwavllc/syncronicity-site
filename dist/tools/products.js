@@ -1,7 +1,7 @@
 // Tools catalog (the section was Shop until 2026-12-10): one object per product. type: template | asset | app | bundle | free.
 // A free tool has no slug (no notify sign-up), a page, and cta for its link. art: core | rack | app | bundle.
 // Optional image (public URL) and imageAlt replace the placeholder art. slug: the product's choice in the notify form.
-// Names and prices follow the lineup approved on 2026-12-01 (Notion: AJ & Eric meeting).
+// Names and prices follow the lineup approved on 2026-12-01 (Notion: AJ & Eric meeting). Advanced Template renamed Master Template (AJ, 2026-12-11); its slug stays advanced-template, a stored notify-form value.
 const products = [
   {
     "name": "LTC Generator",
@@ -25,14 +25,14 @@ const products = [
     "imageAlt": "Set Architect auto stem mapping screen with stem channels selected",
     "format": "Independent app, with the Lite Template",
     "compat": "Supported operating-system and Ableton Live versions to be confirmed.",
-    "included": "Set Architect and the Lite Template. Point it at your own template or an existing set, or let it build its default Lite Template, a lighter version of the Advanced Template. The Lite Template is not sold separately, for now. It includes a simple click; cue racks and the full Click Rack come with the Advanced Template. Review stem matching and routing, check each song, then build the set.",
+    "included": "Set Architect and the Lite Template. Point it at your own template or an existing set, or let it build its default Lite Template, a lighter version of the Master Template. The Lite Template is not sold separately, for now. It includes a simple click; cue racks and the full Click Rack come with the Advanced Template. Review stem matching and routing, check each song, then build the set.",
     "delivery": "When available, access instructions will be sent by email. Release timing and download details are to be confirmed.",
     "license": "License and activation terms will be shown before purchase. Final terms are to be confirmed.",
     "slug": "set-architect",
     "page": "/tools/set-architect/"
   },
   {
-    "name": "Advanced Template",
+    "name": "Master Template",
     "type": "template",
     "label": "Template",
     "price": "$96",
@@ -41,13 +41,14 @@ const products = [
     "art": "core",
     "format": "Ableton Live template",
     "compat": "Intended for Ableton Live 11.3 onward and Live 12. Final version and system requirements to be confirmed.",
-    "included": "A playback session template with music and vocal stem tracks, bus and output routing, band reference parts, navigation and tuning automation, plus the Music Cue Rack, Stage Cue Rack, Click Rack and Tune Clip elements. Final contents to be confirmed.",
+    "included": "A playback session template in 4, 8, 12, 16, 24 and 32 channel sizes, with music and vocal stem tracks, bus and output routing, band reference parts, navigation and tuning automation, plus the Music Cue Rack, Stage Cue Rack, Click Rack and Tune Clip elements. Final contents to be confirmed.",
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
     "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
-    "slug": "advanced-template"
+    "slug": "advanced-template",
+    "page": "/tools/master-template/"
   },
   {
-    "name": "Set Architect + Advanced Template",
+    "name": "Set Architect + Master Template",
     "type": "bundle",
     "label": "Bundle · save $72",
     "price": "$152",
@@ -56,13 +57,15 @@ const products = [
     "art": "bundle",
     "format": "App + template bundle",
     "compat": "Supported operating-system and Ableton Live versions to be confirmed.",
-    "included": "Set Architect (with the Lite Template) and the Advanced Template. Final package to be confirmed.",
+    "included": "Set Architect (with the Lite Template) and the Master Template. Final package to be confirmed.",
     "delivery": "When available, access instructions will be sent by email. Release timing and delivery details are to be confirmed.",
     "license": "License terms will be shown before purchase. Final terms are to be confirmed.",
     "slug": "set-architect-advanced-template"
   },
   {
     "name": "Music Cue Rack",
+    "image": "/tools/img/music-cue-rack-box.webp",
+    "imageAlt": "Music Cue Rack product box",
     "type": "asset",
     "label": "Rack / asset",
     "price": "$16",
@@ -74,10 +77,13 @@ const products = [
     "included": "112 music cues in each of four voices, with voice selection, tone controls and the accompanying voice audio. Final contents to be confirmed.",
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
     "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
-    "slug": "music-cue-rack"
+    "slug": "music-cue-rack",
+    "page": "/tools/music-cue-rack/"
   },
   {
     "name": "Stage Cue Rack",
+    "image": "/tools/img/stage-cue-rack-box.webp",
+    "imageAlt": "Stage Cue Rack product box",
     "type": "asset",
     "label": "Rack / asset",
     "price": "$16",
@@ -89,10 +95,13 @@ const products = [
     "included": "112 stage cues in each of four voices, with voice and tone controls and the accompanying cue audio. Final contents to be confirmed.",
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
     "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
-    "slug": "stage-cue-rack"
+    "slug": "stage-cue-rack",
+    "page": "/tools/stage-cue-rack/"
   },
   {
     "name": "Click Rack",
+    "image": "/tools/img/click-rack-box.webp",
+    "imageAlt": "Click Rack product box",
     "type": "asset",
     "label": "Rack / asset",
     "price": "$16",
@@ -104,10 +113,13 @@ const products = [
     "included": "Selectable click sounds (WAV), tone and high-shelf controls, and separate high and low accent adjustment. Final contents to be confirmed.",
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
     "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
-    "slug": "click-rack"
+    "slug": "click-rack",
+    "page": "/tools/click-rack/"
   },
   {
     "name": "Tune Clip Collection",
+    "image": "/tools/img/tune-clip-collection-box.webp",
+    "imageAlt": "Tune Clip Collection product box",
     "type": "asset",
     "label": "Rack / asset",
     "price": "$16",
@@ -119,7 +131,8 @@ const products = [
     "included": "Ableton Live clips for automating Auto-Tune retune, key, scale, Flex-Tune, Humanize and target-note settings, with a settings reference image. Final contents to be confirmed.",
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
     "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
-    "slug": "tune-clip-collection"
+    "slug": "tune-clip-collection",
+    "page": "/tools/tune-clip-collection/"
   },
   {
     "name": "Bus Line Collection",
