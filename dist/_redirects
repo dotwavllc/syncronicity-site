@@ -2,5 +2,5 @@
 /about.html /about/ 301
 /about / 301
 /about/ / 301
-/shop /tools/ 301
-/shop/* /tools/:splat 301
+/tools /shop/ 301
+/tools/* /shop/:splat 301

@@ -1,4 +1,4 @@
-/* LTC Generator page (Tools). Builds on /tools/shop.css and /tools/tour.css; only what this page adds.
+/* LTC Generator page (Tools). Builds on /shop/shop.css and /shop/tour.css; only what this page adds.
    Brand book (dotwavllc/brands, syncronicity): Area, square, no shadows, outlined capital buttons, one accent moment
    (the ochre download button on this dark page), 2px white focus with a 3px offset. */
 .ltc-page .ltc-top{grid-template-columns:minmax(0,1fr);padding-block:48px 32px}

@@ -27,3 +27,71 @@ const grid=document.querySelector('#products');function render(filter='all'){if(
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); button.focus(); } });
   matchMedia('(min-width: 800px)').addEventListener('change', e => { if (e.matches) toggle(false); });
 })();
+
+// Full details open over the page you are on (AJ, 2026-12-11). On the Shop page, a product's own page loads into a
+// panel over it; a click outside the panel, Esc, the close button or Back returns to the Shop. Direct links still work.
+(() => {
+  if (!document.body.classList.contains('shop-home') || !window.fetch || !window.DOMParser) return;
+  const home = location.pathname;
+  const pages = new Set(products.filter(p => p.page && p.type !== 'free').map(p => p.page));
+  const dlg = document.createElement('dialog');
+  dlg.className = 'takeover'; dlg.setAttribute('aria-label', 'Product details');
+  dlg.innerHTML = '<div class="takeover-panel"><button class="takeover-close" type="button" aria-label="Close details">×</button><div class="takeover-body pp"></div></div>';
+  document.body.append(dlg);
+  const body = dlg.querySelector('.takeover-body');
+  const cache = new Map();
+  const homeTitle = document.title;
+  let pushed = false;
+
+  function quiet() {
+    body.querySelectorAll('#click-play[aria-pressed="true"]').forEach(b => b.click());
+  }
+  async function open(path, push) {
+    let html = cache.get(path);
+    try {
+      if (!html) { const r = await fetch(path); if (!r.ok) throw 0; html = await r.text(); cache.set(path, html); }
+    } catch (e) { location.href = path; return; }
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const main = doc.querySelector('main');
+    if (!main) { location.href = path; return; }
+    quiet();
+    body.innerHTML = main.innerHTML;
+    const p = products.find(x => x.page === path);
+    if (p) body.querySelectorAll('[data-fact]').forEach(n => { n.textContent = p[n.dataset.fact] || ''; });
+    body.querySelectorAll('.pp-back').forEach(a => { a.textContent = '← Back to the shop'; });
+    if (window.syncroInit) window.syncroInit(body);
+    document.title = doc.title;
+    if (push) {
+      // One history entry for the whole visit to the panel, so Back always returns to the Shop.
+      if (dlg.open && pushed) history.replaceState({ takeover: path }, '', path);
+      else { history.pushState({ takeover: path }, '', path); pushed = true; }
+    }
+    if (!dlg.open) dlg.showModal();
+    dlg.querySelector('.takeover-panel').scrollTop = 0;
+    dlg.scrollTop = 0;
+  }
+  function close() {
+    if (!dlg.open) return;
+    quiet(); dlg.close();
+  }
+  dlg.addEventListener('close', () => {
+    document.title = homeTitle;
+    if (location.pathname !== home) { if (pushed) { pushed = false; history.back(); } else history.replaceState(null, '', home); }
+  });
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.closest('.takeover-close') || e.target.closest('.pp-back')) { e.preventDefault(); close(); }
+  });
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]');
+    if (!a || a.closest('.pp-back')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !pages.has(url.pathname)) return;
+    e.preventDefault();
+    open(url.pathname, true);
+  });
+  window.addEventListener('popstate', () => {
+    if (pages.has(location.pathname)) { pushed = false; open(location.pathname, false); }
+    else if (dlg.open) { pushed = false; quiet(); dlg.close(); }
+  });
+})();

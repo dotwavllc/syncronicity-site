@@ -1,18 +1,8 @@
-// Tools catalog (the section was Shop until 2026-12-10): one object per product. type: template | asset | app | bundle | free.
+// Shop catalog (called Tools from 2026-12-10, Shop again from 2026-12-11): one object per product. type: template | asset | app | bundle | free.
 // A free tool has no slug (no notify sign-up), a page, and cta for its link. art: core | rack | app | bundle.
 // Optional image (public URL) and imageAlt replace the placeholder art. slug: the product's choice in the notify form.
 // Names and prices follow the lineup approved on 2026-12-01 (Notion: AJ & Eric meeting). Advanced Template renamed Master Template (AJ, 2026-12-11); its slug stays advanced-template, a stored notify-form value.
 const products = [
-  {
-    "name": "LTC Generator",
-    "type": "free",
-    "label": "Free web tool",
-    "price": "Free",
-    "description": "SMPTE timecode audio files for any start, length and frame rate, made in your browser.",
-    "art": "app",
-    "page": "/tools/ltc-generator/",
-    "cta": "Open the generator"
-  },
   {
     "name": "Set Architect",
     "type": "app",
@@ -29,10 +19,12 @@ const products = [
     "delivery": "When available, access instructions will be sent by email. Release timing and download details are to be confirmed.",
     "license": "License and activation terms will be shown before purchase. Final terms are to be confirmed.",
     "slug": "set-architect",
-    "page": "/tools/set-architect/"
+    "page": "/shop/set-architect/"
   },
   {
     "name": "Master Template",
+    "image": "/shop/img/master-template-box.webp",
+    "imageAlt": "Master Template product box",
     "type": "template",
     "label": "Template",
     "price": "$96",
@@ -45,10 +37,12 @@ const products = [
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
     "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
     "slug": "advanced-template",
-    "page": "/tools/master-template/"
+    "page": "/shop/master-template/"
   },
   {
     "name": "Set Architect + Master Template",
+    "image": "/shop/img/set-architect-master-template-bundle-box.webp",
+    "imageAlt": "Set Architect + Master Template product box",
     "type": "bundle",
     "label": "Bundle · save $72",
     "price": "$152",
@@ -64,7 +58,7 @@ const products = [
   },
   {
     "name": "Music Cue Rack",
-    "image": "/tools/img/music-cue-rack-box.webp",
+    "image": "/shop/img/music-cue-rack-box.webp",
     "imageAlt": "Music Cue Rack product box",
     "type": "asset",
     "label": "Rack / asset",
@@ -78,11 +72,11 @@ const products = [
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
     "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
     "slug": "music-cue-rack",
-    "page": "/tools/music-cue-rack/"
+    "page": "/shop/music-cue-rack/"
   },
   {
     "name": "Stage Cue Rack",
-    "image": "/tools/img/stage-cue-rack-box.webp",
+    "image": "/shop/img/stage-cue-rack-box.webp",
     "imageAlt": "Stage Cue Rack product box",
     "type": "asset",
     "label": "Rack / asset",
@@ -96,11 +90,11 @@ const products = [
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
     "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
     "slug": "stage-cue-rack",
-    "page": "/tools/stage-cue-rack/"
+    "page": "/shop/stage-cue-rack/"
   },
   {
     "name": "Click Rack",
-    "image": "/tools/img/click-rack-box.webp",
+    "image": "/shop/img/click-rack-box.webp",
     "imageAlt": "Click Rack product box",
     "type": "asset",
     "label": "Rack / asset",
@@ -114,11 +108,11 @@ const products = [
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
     "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
     "slug": "click-rack",
-    "page": "/tools/click-rack/"
+    "page": "/shop/click-rack/"
   },
   {
     "name": "Tune Clip Collection",
-    "image": "/tools/img/tune-clip-collection-box.webp",
+    "image": "/shop/img/tune-clip-collection-box.webp",
     "imageAlt": "Tune Clip Collection product box",
     "type": "asset",
     "label": "Rack / asset",
@@ -132,10 +126,12 @@ const products = [
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
     "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
     "slug": "tune-clip-collection",
-    "page": "/tools/tune-clip-collection/"
+    "page": "/shop/tune-clip-collection/"
   },
   {
     "name": "Bus Line Collection",
+    "image": "/shop/img/bus-line-collection-box.webp",
+    "imageAlt": "Bus Line Collection product box",
     "type": "asset",
     "label": "Rack / asset",
     "price": "$16",
@@ -148,5 +144,15 @@ const products = [
     "delivery": "After purchase, we’ll send an email with download or access instructions. Final timing and file details will be confirmed before launch.",
     "license": "License terms and permitted use will be shown before purchase. Final terms are to be confirmed.",
     "slug": "bus-line-collection"
+  },
+  {
+    "name": "LTC Generator",
+    "type": "free",
+    "label": "Free web tool",
+    "price": "Free",
+    "description": "SMPTE timecode audio files for any start, length and frame rate, made in your browser.",
+    "art": "app",
+    "page": "/shop/ltc-generator/",
+    "cta": "Open the generator"
   }
 ];

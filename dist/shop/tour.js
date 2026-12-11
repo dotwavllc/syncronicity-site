@@ -4,7 +4,53 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-
+  const cueSets = {
+    music: '1|1 BAR|2|2 BARS|3|3 BARS|4|4 BARS|5|6|7|8|8 BARS|A|ACAPELLA|ACOUSTIC|ALL|AND|B|BAND|BARS|BASS|BIG|BREAK|BREAKDOWN|BRIDGE|BUILD|C|CHOIR|CHORDS|CHORUS|CODA|CRASH|CUT|D|DOUBLE TIME|DOWN|DROP|DRUMS|E|ENCORE|ENDING|F|FADE|FILL|FULL BAND|G|GO|GUITAR|HALF TIME|HARMONIES|HATS|HITS|HOLD|HOOK|HORNS|IN|INSTRUMENTAL|INTERLUDE|INTRO|KEY CHANGE|KEYS|KICK|LAST TIME|LEAD|LINE|LOOP|NEXT|ON|ONLY|OPEN|OUT|OUTRO|PAD|PAUSE|PERCUSSION|PIANO|PICKUP|POST|PRE|PUSH|REPEAT|RIDE|RIFF|SECTION|SET|SHOW INTRO|SING|SLOW DOWN|SNARE|SOFT|SOLO|SPECIAL|SPEED UP|STOP|STRINGS|STRIPPED|SWELL|SYNTH|TAG|TEMPO CHANGE|TOMS|TOP|TRANSITION|TURNAROUND|UNISON|UP|VAMP|VERSE|VOCALS|WAIT|WATCH'.split('|'),
+    stage: '1 MINUTE|2 MINUTES|3 MINUTES|4 MINUTES|5 MINUTES|5 SECONDS|10 MINUTES|10 SECONDS|15 MINUTES|15 SECONDS|20 MINUTES|25 MINUTES|30 MINUTES|30 SECONDS|45 MINUTES|45 SECONDS|60 MINUTES|ABORT|ALL CALL|ARMED|ARTIST|AUDIENCE|AUTOMATION|BACK|BACKSTAGE|BAND|BAND CALL|BLACKOUT|BLINDERS|BOWS|CAST|CATWALK|CAUTION|CENTER STAGE|CHECK|CLEAR|CO2|CONFETTI|CREW|CROSS|CURTAIN DOWN|CURTAIN UP|DANCERS|DISARMED|DOORS|DOWN STAGE|DRUMMER|ELEVATOR|FEATURE|FENCE|FLAMES|FLY RAIL|FOLLOW SPOT|FREEZE|FRONT OF HOUSE|GERBS|GOODNIGHT|GRID|HAVE A GOOD SHOW|HAZE|HOT|HOUSE LEFT|HOUSE LIGHTS|HOUSE RIGHT|IMAG|INTERMISSION|KABUKI|LASERS|LIFT|LIGHTS|LINE CHECK|MOVE|MUTE|OFF STAGE|ON STAGE|PLACES|PLAYER|PROPS|PYRO|QUICK CHANGE|READY|RISER|RUN|SAFE|SCREENS|SECURITY|SFX|SINGERS|SPARKS|SPLIT|STAGE|STAGE LEFT|STAGE RIGHT|STANDBY|STREAMERS|STROBES|TALENT|THRUST|TOP OF SHOW|TURNTABLE|UNMUTE|UP STAGE|VIDEO|WALK|WALK IN|WALK OUT|WALL|WARDROBE|WARNING|WASH|WATERFALL|WINGS'.split('|')
+  };
+  // Sound: one audio context and one volume for the cue and click previews.
+  // Files in /shop/audio are short compressed copies of the product's own recordings.
+  const audio = { ctx: null, out: null, vol: 0.8, muted: false, cache: new Map() };
+  function ctx() {
+    if (!audio.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audio.ctx = new AC(); audio.out = audio.ctx.createGain(); audio.out.connect(audio.ctx.destination); setVol();
+    }
+    if (audio.ctx.state === 'suspended') audio.ctx.resume();
+    return audio.ctx;
+  }
+  function setVol() {
+    if (audio.out) audio.out.gain.value = audio.muted ? 0 : audio.vol * audio.vol;
+    $$('.tr-vol').forEach(v => {
+      const m = $('button', v), r = $('input', v);
+      m.setAttribute('aria-pressed', String(audio.muted)); m.textContent = audio.muted ? 'Muted' : 'Sound on';
+      r.value = Math.round(audio.vol * 100);
+    });
+  }
+  setVol();
+  function load(path) {
+    if (!audio.cache.has(path)) {
+      audio.cache.set(path, fetch('/shop/audio/' + path).then(r => { if (!r.ok) throw new Error(path); return r.arrayBuffer(); })
+        .then(d => new Promise((ok, no) => audio.ctx.decodeAudioData(d, ok, no))));
+    }
+    return audio.cache.get(path);
+  }
+  function fire(buf, when, gainDb) {
+    const s = audio.ctx.createBufferSource(), g = audio.ctx.createGain();
+    s.buffer = buf; g.gain.value = Math.pow(10, gainDb / 20); s.connect(g); g.connect(audio.out); s.start(when);
+    return s;
+  }
+  const slug = t => t.toLowerCase().replace(/ /g, '-');
+  // Runs once for the page, and again for each product opened over the page.
+  function init(R) {
+  const $ = (s, r = R) => r.querySelector(s);
+  const $$ = (s, r = R) => [...r.querySelectorAll(s)];
+  $$('.tr-vol').forEach(v => {
+    $('button', v).addEventListener('click', () => { audio.muted = !audio.muted; setVol(); });
+    $('input', v).addEventListener('input', e => { audio.vol = e.target.value / 100; audio.muted = false; setVol(); });
+  });
+  setVol();
   // ---------- 01 Set Architect ----------
   const steps = $$('#tour-architect .tr-step');
   const panes = $$('#tour-architect .tr-pane');
@@ -129,49 +175,35 @@
     showGroup(0);
   }
 
-  // ---------- 03 Racks and clips ----------
-  const cueSets = {
-    music: '1|1 BAR|2|2 BARS|3|3 BARS|4|4 BARS|5|6|7|8|8 BARS|A|ACAPELLA|ACOUSTIC|ALL|AND|B|BAND|BARS|BASS|BIG|BREAK|BREAKDOWN|BRIDGE|BUILD|C|CHOIR|CHORDS|CHORUS|CODA|CRASH|CUT|D|DOUBLE TIME|DOWN|DROP|DRUMS|E|ENCORE|ENDING|F|FADE|FILL|FULL BAND|G|GO|GUITAR|HALF TIME|HARMONIES|HATS|HITS|HOLD|HOOK|HORNS|IN|INSTRUMENTAL|INTERLUDE|INTRO|KEY CHANGE|KEYS|KICK|LAST TIME|LEAD|LINE|LOOP|NEXT|ON|ONLY|OPEN|OUT|OUTRO|PAD|PAUSE|PERCUSSION|PIANO|PICKUP|POST|PRE|PUSH|REPEAT|RIDE|RIFF|SECTION|SET|SHOW INTRO|SING|SLOW DOWN|SNARE|SOFT|SOLO|SPECIAL|SPEED UP|STOP|STRINGS|STRIPPED|SWELL|SYNTH|TAG|TEMPO CHANGE|TOMS|TOP|TRANSITION|TURNAROUND|UNISON|UP|VAMP|VERSE|VOCALS|WAIT|WATCH'.split('|'),
-    stage: '1 MINUTE|2 MINUTES|3 MINUTES|4 MINUTES|5 MINUTES|5 SECONDS|10 MINUTES|10 SECONDS|15 MINUTES|15 SECONDS|20 MINUTES|25 MINUTES|30 MINUTES|30 SECONDS|45 MINUTES|45 SECONDS|60 MINUTES|ABORT|ALL CALL|ARMED|ARTIST|AUDIENCE|AUTOMATION|BACK|BACKSTAGE|BAND|BAND CALL|BLACKOUT|BLINDERS|BOWS|CAST|CATWALK|CAUTION|CENTER STAGE|CHECK|CLEAR|CO2|CONFETTI|CREW|CROSS|CURTAIN DOWN|CURTAIN UP|DANCERS|DISARMED|DOORS|DOWN STAGE|DRUMMER|ELEVATOR|FEATURE|FENCE|FLAMES|FLY RAIL|FOLLOW SPOT|FREEZE|FRONT OF HOUSE|GERBS|GOODNIGHT|GRID|HAVE A GOOD SHOW|HAZE|HOT|HOUSE LEFT|HOUSE LIGHTS|HOUSE RIGHT|IMAG|INTERMISSION|KABUKI|LASERS|LIFT|LIGHTS|LINE CHECK|MOVE|MUTE|OFF STAGE|ON STAGE|PLACES|PLAYER|PROPS|PYRO|QUICK CHANGE|READY|RISER|RUN|SAFE|SCREENS|SECURITY|SFX|SINGERS|SPARKS|SPLIT|STAGE|STAGE LEFT|STAGE RIGHT|STANDBY|STREAMERS|STROBES|TALENT|THRUST|TOP OF SHOW|TURNTABLE|UNMUTE|UP STAGE|VIDEO|WALK|WALK IN|WALK OUT|WALL|WARDROBE|WARNING|WASH|WATERFALL|WINGS'.split('|')
-  };
-  // Sound: one audio context and one volume for the cue and click previews.
-  // Files in /tools/audio are short compressed copies of the product's own recordings.
-  const audio = { ctx: null, out: null, vol: 0.8, muted: false, cache: new Map() };
-  function ctx() {
-    if (!audio.ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      audio.ctx = new AC(); audio.out = audio.ctx.createGain(); audio.out.connect(audio.ctx.destination); setVol();
+
+  // ---------- Master Template: follow a stem ----------
+  // Track and bus names from the Master Template Manual (Notion, 2026-12-11). Outputs shown for the 8-channel size.
+  const flow = $('#flow');
+  if (flow) {
+    const stems = [
+      { f: '07 Bass Synth.wav', t: 'SYNTHS/PADS/ARPS', b: '~KEYS/SYNTHS', o: '* MUSIC L/R', n: 'A bass synth lands with the synths, not on the bass track.' },
+      { f: '05 808.wav', t: '808', b: '~808/BASS', o: '* MUSIC L/R', n: '808 and bass share a bus, so they move together.' },
+      { f: '12 BGVs.wav', t: 'BGVS', b: '~BGVS/CHOIR/ADLIBS', o: '* VOCALS L/R', n: 'BGVs, choir and ad-libs keep their own tracks and meet on one bus.' },
+      { f: '10 Gtr Acoustic.wav', t: 'GUITARS ACO', b: '~GUITARS', o: '* MUSIC L/R', n: 'Electric and acoustic guitars sum together before they leave.' },
+      { f: 'Our extra riser.wav', t: '@ SFX TONAL', b: '~SFX', o: '* MUSIC L/R', n: 'What you add for the show sits on @ tracks but feeds the same buses.' },
+      { f: 'Song 2TRACK.wav', t: '2TRACK', b: '~2TRACK', o: '* TRACKS L/R', n: 'The full stereo track has its own bus and its own pair.' }
+    ];
+    const pick = $('#flow-pick'), cells = $$('#flow-path [data-k]'), note = $('#flow-note');
+    let timers = [];
+    function show(i) {
+      const s = stems[i];
+      $$('button', pick).forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+      timers.forEach(clearTimeout); timers = [];
+      cells.forEach((c, n) => {
+        c.classList.remove('on');
+        $('b', c).textContent = s[c.dataset.k];
+        timers.push(setTimeout(() => c.classList.add('on'), 140 * n));
+      });
+      note.textContent = s.n;
     }
-    if (audio.ctx.state === 'suspended') audio.ctx.resume();
-    return audio.ctx;
+    stems.forEach((s, i) => { const b = el('button', null, s.t.replace('@ ', '')); b.type = 'button'; b.addEventListener('click', () => show(i)); pick.append(b); });
+    show(0);
   }
-  function setVol() {
-    if (audio.out) audio.out.gain.value = audio.muted ? 0 : audio.vol * audio.vol;
-    $$('.tr-vol').forEach(v => {
-      const m = $('button', v), r = $('input', v);
-      m.setAttribute('aria-pressed', String(audio.muted)); m.textContent = audio.muted ? 'Muted' : 'Sound on';
-      r.value = Math.round(audio.vol * 100);
-    });
-  }
-  $$('.tr-vol').forEach(v => {
-    $('button', v).addEventListener('click', () => { audio.muted = !audio.muted; setVol(); });
-    $('input', v).addEventListener('input', e => { audio.vol = e.target.value / 100; audio.muted = false; setVol(); });
-  });
-  setVol();
-  function load(path) {
-    if (!audio.cache.has(path)) {
-      audio.cache.set(path, fetch('/tools/audio/' + path).then(r => { if (!r.ok) throw new Error(path); return r.arrayBuffer(); })
-        .then(d => new Promise((ok, no) => audio.ctx.decodeAudioData(d, ok, no))));
-    }
-    return audio.cache.get(path);
-  }
-  function fire(buf, when, gainDb) {
-    const s = audio.ctx.createBufferSource(), g = audio.ctx.createGain();
-    s.buffer = buf; g.gain.value = Math.pow(10, gainDb / 20); s.connect(g); g.connect(audio.out); s.start(when);
-    return s;
-  }
-  const slug = t => t.toLowerCase().replace(/ /g, '-');
 
   const cueBox = $('#cue-list');
   if (cueBox) {
@@ -208,7 +240,7 @@
       state.set = b.dataset.cueset; state.cue = '';
       if (playing) { try { playing.stop(); } catch (e) {} }
       $$('[data-cueset]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      const open = $('#cue-open'); if (open) open.href = `/tools/${slug(names[state.set])}/`;
+      const open = $('#cue-open'); if (open) open.href = `/shop/${slug(names[state.set])}/`;
       $('#cue-notify').dataset.notify = slug(names[state.set]);
       drawCues();
     }));
@@ -302,6 +334,9 @@
     showSize(8);
   }
 
+  }
+  init(document);
+  window.syncroInit = init;
   // ---------- Links into the product list and the notify form ----------
   const notify = $('#notify'), slot = $('#notify-form');
   function openNotify(choice) {
