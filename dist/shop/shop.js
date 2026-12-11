@@ -36,7 +36,7 @@ const grid=document.querySelector('#products');function render(filter='all'){if(
   const pages = new Set(products.filter(p => p.page && p.type !== 'free').map(p => p.page));
   const dlg = document.createElement('dialog');
   dlg.className = 'takeover'; dlg.setAttribute('aria-label', 'Product details');
-  dlg.innerHTML = '<div class="takeover-panel"><button class="takeover-close" type="button" aria-label="Close details">×</button><div class="takeover-body pp"></div></div>';
+  dlg.innerHTML = '<div class="takeover-panel"><button class="takeover-close" type="button" aria-label="Close details">×</button><main class="takeover-body pp"></main></div>';
   document.body.append(dlg);
   const body = dlg.querySelector('.takeover-body');
   const cache = new Map();
