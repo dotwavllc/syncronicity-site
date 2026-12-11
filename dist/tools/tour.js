@@ -82,7 +82,7 @@
     build.dataset.done = '1'; build.textContent = 'Built';
     buildSay.textContent = 'Set built. Open it in Live and you are ready to rehearse.';
   });
-  showStep(0); buildState();
+  if (build) { showStep(0); buildState(); }
 
   // ---------- 02 Core template ----------
   const groups = [
