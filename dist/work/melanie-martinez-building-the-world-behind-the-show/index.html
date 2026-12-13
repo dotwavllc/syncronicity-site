@@ -83,6 +83,13 @@ html body .sp-stat-num{color:#D2A641;font-weight:800!important;letter-spacing:-.
 html body .sp-stat-label{text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;font-weight:700!important;color:rgba(255,255,255,.78);display:block;margin-top:8px}
 html body .sp-stats-foot{margin:30px 0 0!important;color:rgba(255,255,255,.78);font-size:.92rem}
 html body .sp-post h3.sp-head{font-size:clamp(24px,2.1vw,34px);line-height:1.16;font-weight:800!important;letter-spacing:-.02em;margin:0 0 20px;padding-top:18px;border-top:4px solid #D2A641}
+html body .sp-img{grid-column:1/6;overflow:hidden}
+html body .sp-row--flip .sp-img{grid-column:8/13}
+html body .sp-img img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/5}
+html body .sp-gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:11px;margin-top:clamp(44px,5.5vw,88px)}
+html body .sp-gallery .sp-img{grid-column:span 4}
+html body .sp-gallery .sp-img:nth-child(2){margin-top:clamp(24px,4vw,64px)}
+html body .sp-gallery .sp-img:nth-child(3){margin-top:clamp(48px,7vw,110px)}
 html body .sp-closing{margin-top:clamp(48px,6vw,90px);display:grid;grid-template-columns:repeat(12,1fr);gap:11px}
 html body .sp-closing-inner{grid-column:7/12}
 html body .sp-signoff{font-weight:700!important;font-size:1.1rem}
@@ -90,10 +97,20 @@ html body a.sp-button{display:inline-block;background:#D2A641;color:#000!importa
 html body .sp-draft-note{margin-top:44px;border:1.5px dashed #2A7470;padding:20px 22px;color:#333;font-size:.92rem;line-height:1.55}
 html body .sp-draft-note strong{text-transform:uppercase;letter-spacing:.1em;font-size:.74rem;color:#2A7470;display:block;margin-bottom:8px}
 @media(max-width:900px){
- html body .sp-hero,html body .sp-row,html body .sp-closing{display:block}
+ html body .sp-hero,html body .sp-row,html body .sp-img{grid-column:1/6;overflow:hidden}
+html body .sp-row--flip .sp-img{grid-column:8/13}
+html body .sp-img img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/5}
+html body .sp-gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:11px;margin-top:clamp(44px,5.5vw,88px)}
+html body .sp-gallery .sp-img{grid-column:span 4}
+html body .sp-gallery .sp-img:nth-child(2){margin-top:clamp(24px,4vw,64px)}
+html body .sp-gallery .sp-img:nth-child(3){margin-top:clamp(48px,7vw,110px)}
+html body .sp-closing{display:block}
  html body .sp-titlewrap{padding-left:0;margin-bottom:28px}
  html body .sp-media{min-height:62vw}
  html body .sp-panel{aspect-ratio:3/2;margin:34px 0}
+ html body .sp-gallery{display:block}
+ html body .sp-gallery .sp-img{margin:34px 0!important}
+ html body .sp-img{margin:34px 0}
  html body .sp-stats{margin:34px 0}
  html body .sp-row{margin-top:40px}
 }
@@ -1234,7 +1251,7 @@ html body .sp-draft-note strong{text-transform:uppercase;letter-spacing:.1em;fon
 
 
 
-<section class="sp-post"><div class="sp-wrap"><div class="sp-hero"><div class="sp-media sp-media--panel"><p class="sp-panel-kicker">Syncronicity / Work</p><div><p class="sp-panel-name">Melanie Martinez</p><p class="sp-panel-sub">Building the World Behind the Show</p></div><p class="sp-panel-note">Photo to come — media pick and credits still to confirm.</p></div><div class="sp-titlewrap"><p class="sp-eyebrow">Syncronicity / Work <span class="sp-draft-pill">Draft</span></p><h2 class="post-title">Melanie Martinez — Building the World Behind the Show</h2><p class="sp-standfirst">Some shows start with a <strong>handoff</strong>. For Melanie Martinez’s 2026 production, we started with AJ Ramirez on programming and early playback, building the foundation the show would stand on before it ever reached a stage.</p><p>Oscar Solis joined for the later rehearsals and the tour, carrying that work forward while George Kiladze supported the rig and rental side. The job passed from one part of the process to the next, and keeping the details clear between each handoff was the work itself.</p></div></div><div class="sp-row"><div class="sp-panel sp-panel--ochre"><p class="sp-panel-word">handoff.</p><p class="sp-panel-note">Photo to come — media pick and credits still to confirm.</p></div><div class="sp-text"><p>The same production also moved through a Toronto listening event and appearances on Jimmy Kimmel, at the Grammy Museum, and with Amazon. Different rooms, same approach: prepare carefully, stay close to the details, and let the artist step into a setup that is already waiting.</p><p>From early programming through rehearsals and the tour, the work stayed connected across the team. That is the part of a show we like being close to: the small decisions, the clean handoffs, and the quiet confidence of a stage that is ready before the lights come up.</p></div></div><div class="sp-closing"><div class="sp-closing-inner"><p class="sp-standfirst">Want to work together?</p><a class="sp-button" href="https://www.syncronicity.live/contact">Let’s work together</a><div class="sp-draft-note"><strong>Draft note — still to confirm</strong>Official tour title not yet confirmed (HADES: THE SACRIFICE vs THE HADES RITUAL). Confirm the Toronto listening event, Jimmy Kimmel, Grammy Museum, and Amazon appearances may be named publicly. Oscar Solis public credit wording needed. Media pick not yet made (2026-03-MELANIE SHOWS or 2026-05-MELANIE); rights and credits unverified.</div></div></div></div></section>
+<section class="sp-post"><div class="sp-wrap"><div class="sp-hero"><div class="sp-media sp-media--panel"><p class="sp-panel-kicker">Syncronicity / Work</p><div><p class="sp-panel-name">Melanie Martinez</p><p class="sp-panel-sub">Building the World Behind the Show</p></div><p class="sp-panel-note">Photo to come — media pick and credits still to confirm.</p></div><div class="sp-titlewrap"><p class="sp-eyebrow">Syncronicity / Work <span class="sp-draft-pill">Draft</span></p><h2 class="post-title">Melanie Martinez — Building the World Behind the Show</h2><p class="sp-standfirst">Some shows start with a <strong>handoff</strong>. For Melanie Martinez’s 2026 production, we started with AJ Ramirez on programming and early playback, building the foundation the show would stand on before it ever reached a stage.</p><p>Oscar Solis joined for the later rehearsals and the tour, carrying that work forward while George Kiladze supported the rig and rental side. The job passed from one part of the process to the next, and keeping the details clear between each handoff was the work itself.</p></div></div><div class="sp-row"><div class="sp-panel sp-panel--ochre"><p class="sp-panel-word">handoff.</p><p class="sp-panel-note">Photo to come — media pick and credits still to confirm.</p></div><div class="sp-text"><p>The same production also moved through a Toronto listening event and appearances on Jimmy Kimmel, at the Grammy Museum, and with Amazon. Different rooms, same approach: prepare carefully, stay close to the details, and let the artist step into a setup that is already waiting.</p><p>From early programming through rehearsals and the tour, the work stayed connected across the team. That is the part of a show we like being close to: the small decisions, the clean handoffs, and the quiet confidence of a stage that is ready before the lights come up.</p></div></div><div class="sp-closing"><div class="sp-closing-inner"><p class="sp-standfirst">Want to work together?</p><a class="sp-button" href="https://www.syncronicity.live/contact">Let’s work together</a><div class="sp-draft-note"><strong>Draft note — still to confirm</strong>Official tour title not yet confirmed (HADES: THE SACRIFICE vs THE HADES RITUAL). Confirm the Toronto listening event, Jimmy Kimmel, Grammy Museum, and Amazon appearances may be named publicly. Oscar Solis public credit wording needed. No clean single photo found Dec 13: the Instagram archive frame is a collage and the Dropbox Melanie folders hold video only, so the typographic panels stay until a clean photo is sourced. Rights and credits unverified.</div></div></div></div></section>
 
   
     
