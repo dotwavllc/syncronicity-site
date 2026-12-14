@@ -462,3 +462,6 @@ main #tools.section{padding-top:24px!important}
 #tour-architect[hidden]{display:none!important}
 main #tools.section{padding-top:48px!important}
 .tools-more[hidden]{display:none!important}
+/* Product lineup: all the boxes on one floor, between the Set Architect feature and More tools */
+.lineup{margin-block:0}
+.lineup img{display:block;width:100%;height:auto}
