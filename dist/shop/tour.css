@@ -474,3 +474,40 @@ main #tools.section{padding-top:48px!important}
 .mb-base{position:relative;height:clamp(9px,1.9vw,15px);margin:0 -4.5%;border-radius:0 0 22px 22px/0 0 14px 14px;background:linear-gradient(180deg,#e6e8eb 0%,#b4b7bc 55%,#8a8d93 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 .mb-base span{position:absolute;left:50%;top:0;width:15%;height:55%;transform:translateX(-50%);border-radius:0 0 12px 12px;background:linear-gradient(180deg,#8f9298,#c4c7cb)}
 @media(max-width:980px){.mb{padding:8px 4% 0;max-width:640px;margin-inline:auto;width:100%}}
+
+/* Dec 18: every tool gets its own laptop showcase (Set Architect, Master Template, the bundle, the Cue Racks). The product boxes move to a quiet section below. */
+.sc[hidden],#free[hidden],.ltc-strip[hidden],#boxes [hidden]{display:none!important}
+html body main .sc h2:not(#x){margin:10px 0 16px}
+@media(min-width:768px){html body main .sc h2:not(#x){font-size:clamp(32px,calc(3.6vw + 13px),64px)!important}}
+@media(max-width:767px){html body main .sc h2:not(#x){font-size:min(9vw,42px)!important}}
+.sc-flip .sa-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.sc-flip .mb{order:-1}
+.sc .pp-acts .button{white-space:nowrap}
+.sc .tr-fine{margin-top:22px}
+@media(max-width:980px){.sc-flip .sa-grid{grid-template-columns:1fr}.sc-flip .mb{order:0}}
+
+/* Free-tool strip at the very top: the LTC Generator is easy to miss otherwise (Miles' note, Dec 18) */
+.ltc-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:12px max(20px,calc((100vw - 1126px)/2));background:#141414;border-bottom:1px solid var(--accent);color:#e6e6e6;font-size:.95rem}
+.ltc-strip b{color:#000;background:var(--accent);padding:4px 10px;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase}
+.ltc-strip span{flex:1;min-width:220px;font-weight:400!important;font-size:.95rem!important;line-height:1.35}
+.ltc-strip u{color:var(--accent);text-underline-offset:4px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.78rem}
+.ltc-strip:hover u{color:#fff}
+
+/* The boxes: small, quiet, last */
+#boxes{padding-block:44px;background:#1a1a1a}
+#boxes .tr-bar{color:var(--tr-dim);margin-bottom:14px}
+.bx-intro{color:var(--tr-dim);font-size:var(--fs-small);max-width:560px;margin-bottom:26px}
+.bx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
+.bx{min-width:0;display:flex;flex-direction:column}
+.bx-art{height:150px;display:flex;align-items:center;justify-content:center;background:#222;margin-bottom:10px;overflow:hidden}
+.bx-art img{width:100%;height:100%;object-fit:contain;padding:8px;opacity:.88}
+.bx-plain{padding:14px;text-align:center;color:var(--tr-dim)}
+html body main .bx h3:not(#x){font-size:.95rem;line-height:1.2;margin:0 0 4px;color:#cfcfcf}
+.bx-meta{font-size:.74rem;color:#8d8d8d;margin-bottom:8px}
+.bx-acts{display:flex;gap:16px;margin-top:auto}
+.bx-acts .tr-link,.bx-acts button{font-size:.72rem;background:none;border:0;border-bottom:1px solid #666;padding:2px 0;color:#bdbdbd;cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+#boxes .tr-all{margin-top:36px}
+#boxes .tr-all .button{background:var(--accent);color:#000;border:0;cursor:pointer}
+@media(max-width:980px){.bx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.bx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.bx-art{height:130px}}
+.bx-acts .tr-link,.bx-acts button{font-weight:400!important;color:#bdbdbd!important;font-family:inherit}
