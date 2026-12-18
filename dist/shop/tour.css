@@ -534,3 +534,23 @@ html body main .pp-top h1:not(#x){margin:8px 0 12px}
 .pp-photo-img img{pointer-events:none;-webkit-user-drag:none}
 
 #boxes .lineup{margin:0 0 30px}#boxes .lineup img{opacity:.9}
+
+/* Dec 18 (round 3): quieter, more spacious shop */
+.ltc-mini{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid transparent}
+.ltc-mini:hover{border-color:var(--accent)}
+.sa-hero.sc{padding-block:56px 64px}
+.sc{padding-block:56px 64px}
+main #tool-bar.section{padding-block:40px 32px!important}
+.sc .sa-grid{gap:64px}
+.sc .sa-say>*+*{margin-top:18px}
+#free.tr{padding-block:40px}
+#boxes{padding-block:72px}
+.bx-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 16px}
+.bx-art{height:96px;margin-bottom:8px}
+.bx h3{font-size:.9rem}
+#boxes .lineup{max-width:620px;margin:0 auto 44px}
+#boxes .lineup img{opacity:.85}
+@media(max-width:980px){.bx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sc{padding-block:40px 44px}.sa-hero.sc{padding-block:40px 44px}}
+@media(max-width:600px){.bx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bx-art{height:90px}}
+.bx-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px}
+.bx-acts{flex-wrap:wrap;gap:4px 14px}
