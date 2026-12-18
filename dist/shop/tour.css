@@ -573,3 +573,16 @@ main #tool-bar.section{padding-block:40px 32px!important}
 .bx-grid{gap:40px 28px}
 .sa-hero.sc{padding-bottom:56px}
 #boxes .tr-all{margin-top:48px}
+
+/* Master Template: racks already built in; bundle gets its own spot */
+.bx-in{margin-top:12px;padding-top:10px;border-top:1px solid #333}
+.bx-in-row{display:flex;gap:4px;margin-bottom:8px}
+.bx-in-row img{width:30px;height:30px;object-fit:contain;opacity:.85}
+.bx-in p{font-size:.82rem;line-height:1.4;color:#bdbdb9;margin:0}
+#bundle{padding-block:48px 64px}
+#bundle[hidden]{display:none!important}
+#bundle .bd{display:flex;gap:40px;align-items:center}
+#bundle .bd img{width:240px;height:auto;flex:none}
+#bundle h3{font-size:1.25rem;margin-bottom:8px}
+#bundle p{max-width:46ch;margin-bottom:16px}
+@media(max-width:700px){#bundle .bd{flex-direction:column;align-items:flex-start;gap:20px}}

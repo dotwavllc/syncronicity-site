@@ -4,14 +4,15 @@ function openProduct(p){const img=document.querySelector('#modalimage');img.hidd
 const grid=document.querySelector('#boxgrid');
 // Shop home: the laptop showcases (.sc, data-type) and the free-tool band follow the filter; the boxes are a quiet grid of their own.
 function render(filter='all'){
-  document.querySelectorAll('.sc').forEach(s=>{s.hidden=!(filter==='all'||s.dataset.type===filter)});
+  document.querySelectorAll('.sc,#bundle').forEach(s=>{s.hidden=!(filter==='all'||s.dataset.type===filter)});const bxs=document.querySelector('#boxes');if(bxs)bxs.hidden=filter==='bundle';
   
   if(!grid)return;
   grid.innerHTML='';
-  products.filter(p=>filter==='all'?p.type!=='bundle':p.type===filter).forEach(p=>{
+  products.filter(p=>p.type!=='bundle'&&(filter==='all'||p.type===filter)).forEach(p=>{
     const c=document.createElement('article');c.className='bx';
     const art=p.image?`<div class="bx-art"><img src="${p.image}" alt="${p.imageAlt||p.name}" loading="lazy"></div>`:`<div class="bx-art bx-plain" aria-hidden="true"><strong>${p.name}</strong></div>`;
     c.innerHTML=`${art}<h3>${p.name}</h3><p class="bx-meta">${p.label} · ${p.price}</p><div class="bx-acts">${p.page?`<a class="tr-link" href="${p.page}">${p.cta||'Full details'}</a>`:'<button class="more" type="button">Details</button>'}${p.slug?`<button class="tr-link" type="button" data-notify="${p.slug}">Notify me</button>`:''}</div>`;
+    if(p.name==='Master Template'){const w=document.createElement('div');w.className='bx-in';w.innerHTML='<div class="bx-in-row">'+products.filter(q=>q.type==='asset'&&q.image).map(q=>`<img src="${q.image}" alt="${q.name}" title="${q.name}" loading="lazy">`).join('')+'</div><p>Comes loaded with both Cue Racks, Click Rack, Tune Clips and Bus Line clips.</p>';c.appendChild(w)}
     c.querySelector('button.more')?.addEventListener('click',()=>openProduct(p));grid.appendChild(c)})}
 render();
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true');render(b.dataset.filter)}));
