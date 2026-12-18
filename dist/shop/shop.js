@@ -2,16 +2,17 @@
 function openProduct(p){const img=document.querySelector('#modalimage');img.hidden=!p.image;if(p.image){img.src=p.image;img.alt=p.imageAlt||p.name}else{img.removeAttribute('src');img.alt=''};document.querySelector('#modaltype').textContent=p.label;document.querySelector('#modaltitle').textContent=p.name;document.querySelector('#modaldesc').textContent=p.description;document.querySelector('#modalprice').textContent=p.price;const nb=document.querySelector('#modalnotify');nb.hidden=!p.slug;nb.dataset.notify=p.slug||'';document.querySelector('#modalformat').textContent=p.format||p.label;for(const [id,key] of [['availability','availability'],['compat','compat'],['included','included'],['delivery','delivery'],['license','license']])document.querySelector('#modal'+id).textContent=p[key]||'To be confirmed';document.querySelector('#dialog').showModal()}
 
 const grid=document.querySelector('#boxgrid');
+const SUB={'set-architect':'Playback stem mapper and set builder','advanced-template':'Full playback session for Ableton Live','music-cue-rack':'Spoken cues for the band','stage-cue-rack':'Spoken cues for stage and crew','click-rack':'Selectable click sounds','tune-clip-collection':'Auto-Tune automation clips','bus-line-collection':'Line-count and bus cues','set-architect-advanced-template':'Set Architect plus Master Template'};
 // Shop home: the laptop showcases (.sc, data-type) and the free-tool band follow the filter; the boxes are a quiet grid of their own.
 function render(filter='all'){
-  document.querySelectorAll('.sc,#bundle').forEach(s=>{s.hidden=!(filter==='all'||s.dataset.type===filter)});const bxs=document.querySelector('#boxes');if(bxs)bxs.hidden=filter==='bundle';
-  
+  document.querySelectorAll('.sc,#bundle,#ltc').forEach(s=>{s.hidden=!(filter==='all'||s.dataset.type===filter)});const bxs=document.querySelector('#boxes');if(bxs)bxs.hidden=!(filter==='all'||filter==='asset');
   if(!grid)return;
   grid.innerHTML='';
-  products.filter(p=>p.type!=='bundle'&&(filter==='all'||p.type===filter)).forEach(p=>{
-    const c=document.createElement('article');c.className='bx';
+  products.filter(p=>p.type==='asset').sort((x,y)=>(y.slug==='tune-clip-collection')-(x.slug==='tune-clip-collection')).forEach(p=>{
+    const c=document.createElement('article');c.className='bx'+(p.slug==='tune-clip-collection'?' bx-feat':'');
     const art=p.image?`<div class="bx-art"><img src="${p.image}" alt="${p.imageAlt||p.name}" loading="lazy"></div>`:`<div class="bx-art bx-plain" aria-hidden="true"><strong>${p.name}</strong></div>`;
-    c.innerHTML=`${art}<h3>${p.name}</h3><p class="bx-meta">${p.label} · ${p.price}</p><div class="bx-acts">${p.page?`<a class="tr-link" href="${p.page}">${p.cta||'Full details'}</a>`:'<button class="more" type="button">Details</button>'}${p.slug?`<button class="tr-link" type="button" data-notify="${p.slug}">Notify me</button>`:''}</div>`;
+    c.innerHTML=`${art}<h3>${p.name}</h3><p class="bx-sub">${SUB[p.slug]||''}</p><p class="bx-meta">${p.label} · ${p.price}</p><div class="bx-acts">${p.page?`<a class="tr-link" href="${p.page}">${p.cta||'Full details'}</a>`:'<button class="more" type="button">Details</button>'}${p.slug?`<button class="tr-link" type="button" data-notify="${p.slug}">Notify me</button>`:''}</div>`;
+    if(c.classList.contains('bx-feat')){c.querySelector('h3').insertAdjacentHTML('beforebegin','<span class="tr-chip hot">Featured</span>');c.querySelector('.bx-meta').insertAdjacentHTML('afterend','<p class="bx-desc">'+p.description+' Pairs with the Master Template or any session you already have.</p>')}
     if(p.name==='Master Template'){const w=document.createElement('div');w.className='bx-in';w.innerHTML='<div class="bx-in-row">'+products.filter(q=>q.type==='asset'&&q.image).map(q=>`<img src="${q.image}" alt="${q.name}" title="${q.name}" loading="lazy">`).join('')+'</div><p>Comes loaded with both Cue Racks, Click Rack, Tune Clips and Bus Line clips.</p>';c.appendChild(w)}
     c.querySelector('button.more')?.addEventListener('click',()=>openProduct(p));grid.appendChild(c)})}
 render();
