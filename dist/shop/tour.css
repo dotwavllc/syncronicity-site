@@ -626,3 +626,4 @@ main #tool-bar.section{padding-block:40px 32px!important}
 .bx .bx-acts{margin-top:auto;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding-top:4px}
 .bx .bx-acts .tr-link{white-space:nowrap}
 .bx-feat .bx-sub{font-size:1rem}
+.bx-feat .bx-bold{font-weight:700;font-size:1.15rem;line-height:1.3;color:#fff;margin:0 0 4px;max-width:34ch}
