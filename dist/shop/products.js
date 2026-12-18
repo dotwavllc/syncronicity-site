@@ -40,7 +40,7 @@ const products = [
     "page": "/shop/master-template/"
   },
   {
-    "name": "Set Architect + Master Template",
+    "name": "Everything Bundle",
     "image": "/shop/img/set-architect-master-template-bundle-box.webp",
     "imageAlt": "Set Architect + Master Template product box",
     "type": "bundle",
