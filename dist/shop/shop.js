@@ -1,7 +1,21 @@
 // Renders the product cards and the product dialog from products.js
 function openProduct(p){const img=document.querySelector('#modalimage');img.hidden=!p.image;if(p.image){img.src=p.image;img.alt=p.imageAlt||p.name}else{img.removeAttribute('src');img.alt=''};document.querySelector('#modaltype').textContent=p.label;document.querySelector('#modaltitle').textContent=p.name;document.querySelector('#modaldesc').textContent=p.description;document.querySelector('#modalprice').textContent=p.price;const nb=document.querySelector('#modalnotify');nb.hidden=!p.slug;nb.dataset.notify=p.slug||'';document.querySelector('#modalformat').textContent=p.format||p.label;for(const [id,key] of [['availability','availability'],['compat','compat'],['included','included'],['delivery','delivery'],['license','license']])document.querySelector('#modal'+id).textContent=p[key]||'To be confirmed';document.querySelector('#dialog').showModal()}
 
-const grid=document.querySelector('#products');function render(filter='all'){if(!grid)return;const sah=document.querySelector('#tour-architect');if(sah)sah.hidden=filter!=='all';const tm=document.querySelector('.tools-more');if(tm)tm.hidden=filter!=='all';grid.innerHTML='';products.filter(p=>filter==='all'?p.page!=='/shop/set-architect/':p.type===filter).forEach(p=>{let c=document.createElement('article');c.className='card';const art=p.image?`<div class="art has-image"><img src="${p.image}" alt="${p.imageAlt||p.name}" loading="lazy"></div>`:`<div class="art ${p.art}" aria-hidden="true"><div class="art-inner"><small>Syncronicity / Digital tools</small><strong>${p.name}</strong></div></div>`;c.innerHTML=`${art}<div class="card-meta"><span>${p.label}</span><span>${p.price}</span></div><h3>${p.name}</h3><p>${p.description}</p><div class="card-acts">${p.page?`<a class="tr-link" href="${p.page}">${p.cta||'Full details'}</a>`:'<button class="more">Details</button>'}${p.slug?`<button class="tr-link" data-notify="${p.slug}">Notify me</button>`:''}</div>`;c.querySelector('button.more')?.addEventListener('click',()=>openProduct(p));grid.appendChild(c)})}render();document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true');render(b.dataset.filter)}));document.querySelector('#dialog .close')?.addEventListener('click',()=>document.querySelector('#dialog').close());
+const grid=document.querySelector('#boxgrid');
+// Shop home: the laptop showcases (.sc, data-type) and the free-tool band follow the filter; the boxes are a quiet grid of their own.
+function render(filter='all'){
+  document.querySelectorAll('.sc,#free').forEach(s=>{s.hidden=!(filter==='all'||s.dataset.type===filter)});
+  const strip=document.querySelector('.ltc-strip');if(strip)strip.hidden=filter!=='all';
+  if(!grid)return;
+  grid.innerHTML='';
+  products.filter(p=>filter==='all'?!!p.image:p.type===filter).forEach(p=>{
+    const c=document.createElement('article');c.className='bx';
+    const art=p.image?`<div class="bx-art"><img src="${p.image}" alt="${p.imageAlt||p.name}" loading="lazy"></div>`:`<div class="bx-art bx-plain" aria-hidden="true"><strong>${p.name}</strong></div>`;
+    c.innerHTML=`${art}<h3>${p.name}</h3><p class="bx-meta">${p.label} · ${p.price}</p><div class="bx-acts">${p.page?`<a class="tr-link" href="${p.page}">${p.cta||'Full details'}</a>`:'<button class="more" type="button">Details</button>'}${p.slug?`<button class="tr-link" type="button" data-notify="${p.slug}">Notify me</button>`:''}</div>`;
+    c.querySelector('button.more')?.addEventListener('click',()=>openProduct(p));grid.appendChild(c)})}
+render();
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true');render(b.dataset.filter)}));
+document.querySelector('#dialog .close')?.addEventListener('click',()=>document.querySelector('#dialog').close());
 
 // Product pages: facts come from the same catalog as the cards
 (() => {
