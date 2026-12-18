@@ -224,10 +224,10 @@
 
 /* Slow endless photo strip (AJ, 2026-12-18) */
 .hmw-marquee{display:block;overflow:hidden}
-.hmw-track{display:flex;width:max-content;animation:hmw-scroll 90s linear infinite}
+.hmw-track{display:flex;width:max-content;animation:hmw-scroll 130s linear infinite}
 .hmw-track:hover{animation-play-state:paused}
 .hmw-dup{display:contents}
-.hmw-marquee figure{flex:none;width:22vw;min-width:230px;max-width:340px;margin:0 4px 0 0}
+.hmw-marquee figure{flex:none;width:22vw;min-width:230px;max-width:340px;margin:0}
 .hmw-marquee img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 @keyframes hmw-scroll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.hmw-track{animation:none}.hmw-marquee{overflow-x:auto}}
@@ -254,3 +254,4 @@
 .hmw-marquee{contain:paint;width:100%;max-width:100%}
 html,body{overflow-x:hidden;overflow-x:clip}
 @media(max-width:900px){.hmw-day2 .hmw-day-photo,.hmw-day2 .hmw-day-photo img{max-height:380px}.hmw-day2 .hmw-day-photo img{aspect-ratio:16/10;width:100%;object-fit:cover}}
+.hmw-whatplain .wrap{padding-top:48px}.hmw-weekcopy{padding:28px 0 8px;max-width:60ch}.hmw-weekcopy p{margin:0}
