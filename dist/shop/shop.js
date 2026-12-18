@@ -5,7 +5,7 @@ const grid=document.querySelector('#boxgrid');
 // Shop home: the laptop showcases (.sc, data-type) and the free-tool band follow the filter; the boxes are a quiet grid of their own.
 function render(filter='all'){
   document.querySelectorAll('.sc,#free').forEach(s=>{s.hidden=!(filter==='all'||s.dataset.type===filter)});
-  const strip=document.querySelector('.ltc-strip');if(strip)strip.hidden=filter!=='all';
+  const bxs=document.querySelector('#boxes');if(bxs)bxs.hidden=filter!=='all';
   if(!grid)return;
   grid.innerHTML='';
   products.filter(p=>filter==='all'?!!p.image:p.type===filter).forEach(p=>{

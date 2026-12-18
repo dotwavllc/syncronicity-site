@@ -554,3 +554,14 @@ main #tool-bar.section{padding-block:40px 32px!important}
 @media(max-width:600px){.bx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bx-art{height:90px}}
 .bx-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px}
 .bx-acts{flex-wrap:wrap;gap:4px 14px}
+#boxes[hidden]{display:none!important}
+.rk-more{margin-top:48px;padding-top:28px;border-top:1px solid var(--tr-line)}
+.rk-more h3{font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--tr-dim);margin-bottom:18px}
+.rk-more ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.rk-more li{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.rk-more li span{color:#bdbdb9;font-size:.92rem;line-height:1.4;margin-bottom:6px}
+.rk-more .tr-link{background:none;border:0;padding:0;margin:0 0 2px;font:inherit;font-weight:400;color:#bdbdbd;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:800px){.rk-more ul{grid-template-columns:1fr}}
+.rk-more li{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+.rk-more li b,.rk-more li span{flex:0 0 100%}
+.rk-more .tr-link{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
