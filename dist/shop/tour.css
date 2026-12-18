@@ -565,3 +565,11 @@ main #tool-bar.section{padding-block:40px 32px!important}
 .rk-more li{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
 .rk-more li b,.rk-more li span{flex:0 0 100%}
 .rk-more .tr-link{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+
+/* Dec 18 (round 4): list of all tools right under Set Architect */
+#boxes{padding-block:56px 64px;background:#1a1a1a}
+#boxes .tr-bar{margin-bottom:28px}
+.bx-art{height:120px}
+.bx-grid{gap:40px 28px}
+.sa-hero.sc{padding-bottom:56px}
+#boxes .tr-all{margin-top:48px}
