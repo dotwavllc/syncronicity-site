@@ -249,3 +249,8 @@
 .hmw-day-eve .hmw-day-col:empty{display:none}
 @media(max-width:900px){.hmw-whatcopy{grid-template-columns:1fr}.hmw-day2,.hmw-day-eve{grid-template-columns:1fr!important;gap:20px!important}.hmw-day2 .hmw-day-cols{grid-template-columns:1fr}.hmw-day2 .hmw-day-photo,.hmw-day2 .hmw-day-photo img{min-height:0}.hmw-day2 .hmw-day-photo img{aspect-ratio:4/3}}
 .hmw-team{overflow:hidden}
+/* iPad fix: keep the scrolling strip from widening the page; cap tablet photo heights */
+.hmw-team{overflow:hidden;overflow:clip;contain:paint;max-width:100vw}
+.hmw-marquee{contain:paint;width:100%;max-width:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+@media(max-width:900px){.hmw-day2 .hmw-day-photo,.hmw-day2 .hmw-day-photo img{max-height:380px}.hmw-day2 .hmw-day-photo img{aspect-ratio:16/10;width:100%;object-fit:cover}}
