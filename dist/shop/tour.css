@@ -462,3 +462,15 @@ main #tools.section{padding-top:24px!important}
 #tour-architect[hidden]{display:none!important}
 main #tools.section{padding-top:48px!important}
 .tools-more[hidden]{display:none!important}
+
+/* Dec 18: Set Architect hero shows a laptop with a looping GIF on its screen (replaces the clickable demo).
+   The GIF is img/set-architect-demo.gif: replace that one file to change what plays. 16:10 fits the screen exactly. */
+.mb{margin:0;align-self:center;min-width:0;padding:0 4%;filter:drop-shadow(0 28px 36px rgba(0,0,0,.55))}
+.mb-lid{padding:2px 2px 0;border-radius:20px 20px 0 0;background:linear-gradient(180deg,#d9dbdf 0%,#9da0a6 100%)}
+.mb-bezel{position:relative;background:#050505;border-radius:18px 18px 0 0;padding:2.6% 2.3% 3.4%}
+.mb-screen{position:relative;aspect-ratio:16/10;background:#000;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px #1c1c1c}
+.mb-screen img{display:block;width:100%;height:100%;object-fit:cover}
+.mb-cam{position:absolute;left:50%;top:.85%;width:.9%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#2d3a52,#0b0e14 70%)}
+.mb-base{position:relative;height:clamp(9px,1.9vw,15px);margin:0 -4.5%;border-radius:0 0 22px 22px/0 0 14px 14px;background:linear-gradient(180deg,#e6e8eb 0%,#b4b7bc 55%,#8a8d93 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.mb-base span{position:absolute;left:50%;top:0;width:15%;height:55%;transform:translateX(-50%);border-radius:0 0 12px 12px;background:linear-gradient(180deg,#8f9298,#c4c7cb)}
+@media(max-width:980px){.mb{padding:8px 4% 0;max-width:640px;margin-inline:auto;width:100%}}
