@@ -9,8 +9,8 @@ const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|
 const ALWAYS = { op: 'always' };
 
 // Master Template was the Advanced Template (AJ, 2026-12-11): new label, same stored ref.
-const RENAMED = { 'Master Template': 'advanced-template', 'Set Architect + Master Template': 'set-architect-advanced-template' };
-const TOOLS = ['Everything in the shop', 'Set Architect', 'Master Template', 'Set Architect + Master Template', 'Music Cue Rack', 'Stage Cue Rack', 'Click Rack', 'Tune Clip Collection', 'Bus Line Collection'];
+const RENAMED = { 'Master Template': 'advanced-template', 'Everything Bundle': 'set-architect-advanced-template' };
+const TOOLS = ['Everything in the shop', 'Set Architect', 'Master Template', 'Everything Bundle', 'Music Cue Rack', 'Stage Cue Rack', 'Click Rack', 'Tune Clip Collection', 'Bus Line Collection'];
 const WHICH = {
   ref: 'tools', type: 'multiple_choice', title: 'Which tools should we tell you about?', required: true, multiple: true,
   choices: TOOLS.map(label => ({ ref: `tools:${RENAMED[label] || slug(label)}`, label })),
