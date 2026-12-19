@@ -224,13 +224,13 @@
 
 /* Slow endless photo strip (AJ, 2026-12-18) */
 .hmw-marquee{display:block;overflow:hidden}
-.hmw-track{display:flex;width:max-content;animation:hmw-scroll 130s linear infinite}
-.hmw-track:hover{animation-play-state:paused}
+.hmw-marquee .hmw-reel{display:flex;width:max-content;animation:hmw-scroll 130s linear infinite}
+.hmw-marquee .hmw-reel:hover{animation-play-state:paused}
 .hmw-dup{display:contents}
 .hmw-marquee figure{flex:none;width:22vw;min-width:230px;max-width:340px;margin:0}
 .hmw-marquee img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 @keyframes hmw-scroll{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.hmw-track{animation:none}.hmw-marquee{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){.hmw-marquee .hmw-reel{animation:none}.hmw-marquee{overflow-x:auto}}
 
 /* Dec 18 round: banner headline, two-column days */
 .hmw-whatbanner{position:relative;min-height:clamp(320px,38vw,480px);display:flex;align-items:flex-end;overflow:hidden}
