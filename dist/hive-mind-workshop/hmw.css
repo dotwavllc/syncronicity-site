@@ -255,3 +255,8 @@
 html,body{overflow-x:hidden;overflow-x:clip}
 @media(max-width:900px){.hmw-day2 .hmw-day-photo,.hmw-day2 .hmw-day-photo img{max-height:380px}.hmw-day2 .hmw-day-photo img{aspect-ratio:16/10;width:100%;object-fit:cover}}
 .hmw-whatplain .wrap{padding-top:48px}.hmw-weekcopy{padding:28px 0 8px;max-width:60ch}.hmw-weekcopy p{margin:0}
+/* Two days banner: middle 60% of the photo (20% trimmed top and bottom) */
+#weekend .hmw-whatbanner{min-height:0;aspect-ratio:2412/1085}
+#weekend .hmw-whatbanner>img{object-position:center}
+.hmw-bancopy{max-width:52ch;margin-top:12px}.hmw-bancopy p{margin:0;color:#e8e8e8}
+@media(max-width:900px){#weekend .hmw-whatbanner{aspect-ratio:auto;min-height:340px}}
